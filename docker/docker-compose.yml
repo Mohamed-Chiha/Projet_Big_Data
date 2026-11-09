@@ -76,6 +76,34 @@ services:
     networks: [hadoop]
     mem_limit: 3g
 
+  # ---------- SPARK ----------
+  historyserver:
+    image: globaltech/hadoop:1.0
+    container_name: historyserver
+    hostname: historyserver
+    command: ["historyserver"]
+    environment:
+      SPARK_DAEMON_MEMORY: "384m"
+    ports:
+      - "18080:18080" # interface web de l'historique Spark
+    depends_on: [namenode, datanode1, datanode2, datanode3]
+    networks: [hadoop]
+    mem_limit: 640m
+
+  client:
+    image: globaltech/hadoop:1.0
+    container_name: client
+    hostname: client
+    command: ["client"]
+    working_dir: /workspace
+    ports:
+      - "4040:4040"   # interface web d'un job Spark en cours
+    volumes:
+      - ..:/workspace # le dossier ~/projet-bigdata est visible dans /workspace
+    depends_on: [namenode, resourcemanager]
+    networks: [hadoop]
+    mem_limit: 1536m
+
 volumes:
   namenode:
   datanode1:

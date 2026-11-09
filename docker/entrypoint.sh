@@ -18,6 +18,18 @@ case "$1" in
   nodemanager)
     exec yarn nodemanager
     ;;
+  historyserver)
+    # Attendre que HDFS soit prêt, puis créer le dossier des logs Spark
+    until hdfs dfs -mkdir -p /spark-logs 2>/dev/null; do
+      echo "En attente de HDFS..."; sleep 5
+    done
+    hdfs dfs -chmod 1777 /spark-logs
+    exec /opt/spark/bin/spark-class org.apache.spark.deploy.history.HistoryServer
+    ;;
+  client)
+    # Le conteneur reste allumé : on s'y connecte pour travailler
+    exec sleep infinity
+    ;;
   *)
     exec "$@"
     ;;
