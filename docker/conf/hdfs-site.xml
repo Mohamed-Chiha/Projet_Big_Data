@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<configuration>
+  <!-- Chaque fichier sera copié sur 3 DataNodes -->
+  <property><name>dfs.replication</name><value>3</value></property>
+  <!-- Où le NameNode range son annuaire -->
+  <property><name>dfs.namenode.name.dir</name><value>file:///hadoop/dfs/name</value></property>
+  <!-- Où les DataNodes rangent les blocs (servira à l'étape 3) -->
+  <property><name>dfs.datanode.data.dir</name><value>file:///hadoop/dfs/data</value></property>
+  <!-- Écouter sur toutes les interfaces réseau du conteneur -->
+  <property><name>dfs.namenode.rpc-bind-host</name><value>0.0.0.0</value></property>
+  <property><name>dfs.namenode.http-bind-host</name><value>0.0.0.0</value></property>
+  <!-- Évite des erreurs de noms d'hôtes dans Docker -->
+  <property><name>dfs.namenode.datanode.registration.ip-hostname-check</name><value>false</value></property>
+</configuration>

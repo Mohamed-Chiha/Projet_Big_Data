@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<configuration>
+  <property><name>mapreduce.framework.name</name><value>yarn</value></property>
+  <property><name>yarn.app.mapreduce.am.env</name><value>HADOOP_MAPRED_HOME=/opt/hadoop</value></property>
+  <property><name>mapreduce.map.env</name><value>HADOOP_MAPRED_HOME=/opt/hadoop</value></property>
+  <property><name>mapreduce.reduce.env</name><value>HADOOP_MAPRED_HOME=/opt/hadoop</value></property>
+  <!-- Mémoire par tâche, adaptée à notre petit cluster -->
+  <property><name>yarn.app.mapreduce.am.resource.mb</name><value>768</value></property>
+  <property><name>mapreduce.map.memory.mb</name><value>768</value></property>
+  <property><name>mapreduce.reduce.memory.mb</name><value>768</value></property>
+</configuration>
+

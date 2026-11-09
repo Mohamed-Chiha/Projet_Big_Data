@@ -1,0 +1,5 @@
+<?xml version="1.0"?>
+<configuration>
+  <!-- Adresse de HDFS : tout le cluster saura où trouver le NameNode -->
+  <property><name>fs.defaultFS</name><value>hdfs://namenode:8020</value></property>
+</configuration>

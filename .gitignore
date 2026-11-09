@@ -1,0 +1,33 @@
+# --- Environnement Python ---
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.coverage
+htmlcov/
+
+# --- Données (trop lourdes pour Git) ---
+data/
+*.csv
+*.parquet
+
+# --- Fichiers créés par Spark en local ---
+spark-warehouse/
+metastore_db/
+derby.log
+checkpoints/
+
+# --- Notebooks ---
+.ipynb_checkpoints/
+
+# --- Secrets (mots de passe, clés) ---
+.env
+
+# --- Éditeurs et système ---
+.vscode/
+.idea/
+.DS_Store
+*.log
+
+# --- Ancienne version de référence du cluster ---
+docker-reference/
