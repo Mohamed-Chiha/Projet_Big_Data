@@ -1,34 +1,42 @@
-"""Ingestion bronze : copie les fichiers bruts d'un jour en Parquet partitionné.
+"""Ingestion bronze : copie une livraison (J1, J2 ou J3) en Parquet partitionné par jour.
 
 Usage (sur le cluster) :
     docker exec -e HADOOP_USER_NAME=etl client \
         spark-submit /workspace/src/bronze/ingestion.py --jour J1
 
-Rejouer le même jour remplace sa partition : aucun doublon n'est créé.
+Le bronze garde les données telles quelles : toutes les colonnes restent en texte.
+Les schémas explicites et les contrôles qualité sont faits en silver.
+Rejouer un même jour remplace sa partition : aucun doublon n'est créé.
+Les capteurs ne passent pas ici : stream_replay.py les dépose pour le streaming.
 """
 import argparse
 
 from pyspark.sql import SparkSession, functions as F
 
-# Une entrée par fichier reçu : nom de la table bronze -> (fichier, format)
+# Une entrée par source : nom de la table bronze -> format du fichier brut
 SOURCES = {
-    "transactions": ("transactions.csv", "csv"),
-    "products": ("products.csv", "csv"),
-    "customers": ("customers.csv", "csv"),
-    "events": ("events.jsonl", "json"),
+    "commandes": "csv",
+    "produits": "csv",
+    "clients": "csv",
+    "logs_web": "text",
 }
 
 
 def lire_brut(spark, chemin, fmt):
-    """Lit un fichier sans rien transformer (tout en texte pour les CSV)."""
+    """Lit un dossier sans rien transformer."""
     if fmt == "csv":
-        return spark.read.option("header", True).csv(chemin)
-    return spark.read.json(chemin)
+        return (spark.read
+                .option("header", True)
+                .option("quote", '"')
+                .option("escape", '"')
+                .csv(chemin))
+    # Logs Apache : une ligne brute par enregistrement, colonne « value »
+    return spark.read.text(chemin)
 
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--jour", required=True, help="ex. J1")
+    parser.add_argument("--jour", required=True, help="J1, J2 ou J3")
     parser.add_argument("--source", default="hdfs://namenode:8020/raw")
     parser.add_argument("--cible", default="hdfs://namenode:8020/bronze")
     args = parser.parse_args()
@@ -37,9 +45,9 @@ def main():
     # Seule la partition du jour traité est remplacée, les autres jours sont conservés
     spark.conf.set("spark.sql.sources.partitionOverwriteMode", "dynamic")
 
-    for table, (fichier, fmt) in SOURCES.items():
-        chemin = f"{args.source}/{args.jour}/{fichier}"
-        df = (lire_brut(spark, chemin, fmt)
+    for table, fmt in SOURCES.items():
+        entree = f"{args.source}/{args.jour}/{table}"
+        df = (lire_brut(spark, entree, fmt)
               .withColumn("ingest_date", F.lit(args.jour))
               .withColumn("source_file", F.input_file_name())
               .withColumn("ingest_ts", F.current_timestamp()))
