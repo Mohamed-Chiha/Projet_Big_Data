@@ -1,53 +1,76 @@
-# État du projet Big Data (mis à jour le 13 novembre 2026)
+# Ce que j'ai fait jusqu'ici
 
-Rendu final : 30 novembre 2026. Groupe de 4. Mohamed Chiha est l'architecte plateforme (lots 0, 1, 2).
+Le projet est une usine à données. Les fichiers bruts entrent d'un côté, ils sont rangés, nettoyés, puis transformés en indicateurs :
 
-## Environnement
+```
+fichiers reçus → /raw → /bronze → /silver → /gold
+```
 
-- Machine du cluster : Ubuntu 22.04, 15 Go de RAM, 79 Go de disque libre.
-- Le cluster tourne dans le compte Linux `bigdata` (sans sudo, membre du groupe docker), dans `/home/bigdata/projet-bigdata`.
-- Le développement se fait dans le compte `mohamed`, dans `~/projet-bigdata`. On ne committe jamais depuis le compte `bigdata` : on y fait seulement `git pull`.
-- Dépôt GitHub privé : `Mohamed-Chiha/Projet_Big_Data`. Le compte `bigdata` le lit avec une clé de déploiement en lecture seule.
-- Accès à distance des coéquipiers : Tailscale, adresse `100.82.24.101`, puis `ssh bigdata@100.82.24.101`.
+J'ai construit l'usine (le cluster) et j'ai fait entrer les premières données jusqu'au bronze. Le reste du projet part de là.
 
-## Le cluster (lot 1, terminé)
+## 1. Le cadrage (lot 0, à moitié)
 
-- Image unique `globaltech/hadoop:1.0` : Java 11, Hadoop 3.3.6, Spark 3.5.1, Python 3.10.
-- 9 conteneurs : namenode, datanode1 à 3 (réplication 3), resourcemanager, nodemanager1 et 2 (2,5 Go et 2 vCPU YARN chacun), historyserver, client.
-- Interfaces web : 9870 (HDFS), 8088 (YARN), 18080 (historique Spark), 4040 (job en cours).
-- Les jobs se lancent depuis le conteneur client, qui voit le projet dans `/workspace` :
-  `docker exec -e HADOOP_USER_NAME=etl client spark-submit /workspace/src/...`
-- Tests validés : réplication 3 vérifiée avec `fsck`, job MapReduce pi et job Spark pi sur YARN.
-- Guide de relance : `docker/GUIDE_CLUSTER.md`, avec une section Windows (WSL2).
-- Test de relance sous Windows : environ 30 minutes, dont la majeure partie pour télécharger Hadoop depuis archive.apache.org (lent). Bug trouvé et corrigé : `pull access denied`, réglé avec `pull_policy: never` et `docker compose build` avant `up`. Amélioration possible, non faite : publier l'image sur GHCR.
+J'ai écrit le document de cadrage : architecture, communication entre les nœuds, ressources, modèle en étoile, backlog et planning. Il reste à attribuer les rôles et à créer le Kanban, en réunion avec le groupe.
 
-## HDFS (lot 2, en cours)
+## 2. Le cluster (lot 1, terminé)
 
-Arborescence : `/raw`, `/bronze`, `/silver`, `/rejects`, `/gold`, `/checkpoints`. Tout appartient à l'utilisateur HDFS `etl` (droits 755) : seul `etl` écrit, les autres lisent. Test de refus validé avec `HADOOP_USER_NAME=analyste`.
+Le cluster tourne sur ma machine Ubuntu, dans 9 conteneurs Docker qui jouent le rôle de 9 ordinateurs.
 
-Quotas d'espace (ils comptent les 3 copies) : raw 15 Go, bronze 15 Go, silver 15 Go, rejects 3 Go, gold 5 Go, checkpoints 1 Go.
+| Conteneur | Son rôle |
+| --- | --- |
+| namenode | L'annuaire : il sait où se trouve chaque morceau de fichier |
+| datanode1, 2, 3 | Les disques : chaque bloc est stocké en 3 copies |
+| resourcemanager | Le chef d'équipe : il donne mémoire et CPU aux jobs |
+| nodemanager1, 2 | Les ouvriers : ils font les calculs |
+| historyserver | L'historique des jobs Spark |
+| client | Le poste de travail : c'est de là qu'on lance les scripts |
 
-Script `src/bronze/ingestion.py` écrit mais pas encore testé : il lit `/raw/<jour>/`, ajoute `ingest_date`, `source_file` et `ingest_ts`, écrit en Parquet partitionné par `ingest_date` avec `partitionOverwriteMode=dynamic` (le rejeu remplace la partition, donc pas de doublon), puis compare les comptes de lignes.
+Versions : Hadoop 3.3.6, Spark 3.5.1, Java 11.
 
-## Données
+Tests réussis : la réplication en 3 copies (vérifiée avec `fsck`), un job MapReduce et un job Spark sur YARN. Le cluster a aussi été relancé sous Windows en suivant le guide, ce qui a permis de corriger un bug.
 
-- Reçues : le kit de la prof (`transactions.csv` 200 000 lignes, `products.csv`, `customers.csv`, `events.jsonl`). Données propres : aucune anomalie, aucune version de produit, pas de skew, un seul lot.
-- L'énoncé parle d'un générateur J1, J2, J3 avec logs web, capteurs et anomalies. Question envoyée à la prof : le kit est-il la donnée du projet ? En attendant, on utilise le kit comme J1.
+## 3. Le partage avec le groupe
 
-## Organisation du groupe
+Le cluster tourne dans un compte Linux à part, `bigdata`, sans droits d'administrateur, pour que personne n'accède à mes fichiers personnels. Chacun peut s'y connecter à distance avec Tailscale et SSH. Ce compte lit le dépôt GitHub mais ne peut pas y écrire : on code et on pousse depuis son propre PC, et sur le cluster on fait seulement `git pull`.
 
-- Rôles : architecte (Mohamed : lots 1, 2, volet HDFS du 7, panne du 8), batch (lots 3, 4), streaming et performance (lot 5, volet Spark du 7), qualité et delivery (lots 0, 6, 8, 9). Les trois derniers ne sont pas encore attribués.
-- Méthode : chacun code en `.py` dans `src/` (notebook seulement pour explorer), teste en local sur un échantillon, pousse sur une branche `lot/tache`, pull request relue, puis `git pull` et exécution sur le cluster.
-- Doc de cadrage du lot 0 (architecture, communication entre nœuds, ressources, modèle en étoile, backlog, planning) : https://claude.ai/artifact/5jms2zqUo4mWi1tzfkaUB2
+## 4. Les dossiers HDFS (lot 2)
 
-## Prochaines étapes de Mohamed
+Un dossier par étape de l'usine. Chaque script lit un dossier et écrit dans le suivant.
 
-1. Copier les fichiers du kit dans `/raw/J1`, lancer `ingestion.py` deux fois et noter que les comptes ne doublent pas.
-2. Simuler la panne d'un DataNode et rédiger la fiche d'incident.
-3. Comparer réplication 3 et erasure coding (politique XOR-2-1).
-4. Remplir `docs/test_reproductibilite.md`.
+| Dossier | Contenu | Quota |
+| --- | --- | --- |
+| /raw | Zone de dépôt : les fichiers tels qu'on les reçoit | 15 Go |
+| /bronze | Les mêmes données en Parquet, rangées par jour | 15 Go |
+| /silver | Les données propres | 15 Go |
+| /rejects | Les lignes rejetées, avec leur motif | 3 Go |
+| /gold | Le modèle en étoile et les indicateurs | 5 Go |
+| /checkpoints | Les points de reprise du streaming | 1 Go |
 
-## À ne jamais faire
+`/raw` et `/bronze` forment une seule couche : `/raw` sert seulement à recevoir les fichiers, car Spark ne voit pas les fichiers de mon PC.
 
-- `docker compose down -v` dans `/home/bigdata/projet-bigdata/docker` : efface toutes les données HDFS.
-- `hdfs dfs -rm -r /` : même résultat.
+Les droits : tout appartient à l'utilisateur HDFS `etl`. Seul `etl` peut écrire, les autres lisent. Ces droits protègent les données contre les erreurs des scripts. Les quotas comptent les 3 copies : 15 Go correspondent à environ 5 Go de vraies données.
+
+## 5. Les données en bronze (lot 2, terminé pour J1)
+
+J'ai mis les fichiers du kit de la prof dans `/raw/J1`, puis le script `src/bronze/ingestion.py` les a convertis en Parquet dans `/bronze`.
+
+| Table | Lignes |
+| --- | --- |
+| transactions | 200 000 |
+| products | 1 000 |
+| customers | 5 000 |
+| events | 100 000 |
+
+Le script range chaque jour dans son propre dossier (`/bronze/transactions/ingest_date=J1/`). Le relancer remplace ce dossier au lieu d'ajouter des lignes. Je l'ai lancé 3 fois : les comptes n'ont jamais bougé, donc le rejeu ne crée pas de doublon.
+
+Pour J2 et J3, il suffira de déposer les fichiers dans `/raw/J2` et de relancer le même script avec `--jour J2`.
+
+## Comment lancer un script sur le cluster
+
+```bash
+ssh bigdata@100.82.24.101
+cd ~/projet-bigdata && git pull
+docker exec -e HADOOP_USER_NAME=etl client spark-submit /workspace/src/<dossier>/<script>.py
+```
+
+À ne jamais taper : `docker compose down -v` et `hdfs dfs -rm -r /`. Ces deux commandes effacent toutes les données.
