@@ -52,16 +52,18 @@ Les droits : tout appartient à l'utilisateur HDFS `etl`. Seul `etl` peut écrir
 
 ## 5. Les données en bronze (lot 2, terminé pour J1)
 
-J'ai mis les fichiers du kit de la prof dans `/raw/J1`, puis le script `src/bronze/ingestion.py` les a convertis en Parquet dans `/bronze`.
+J'ai mis l'échantillon de J1 du kit de la prof dans `/raw/J1`, puis le script `src/bronze/ingestion.py` l'a converti en Parquet dans `/bronze`. Les colonnes sont décrites dans `docs/kit_README.md`.
 
 | Table | Lignes |
 | --- | --- |
-| transactions | 200 000 |
-| products | 1 000 |
-| customers | 5 000 |
-| events | 100 000 |
+| commandes | 101 200 |
+| produits | 592 |
+| clients | 5 127 |
+| logs_web | 50 000 |
 
-Le script range chaque jour dans son propre dossier (`/bronze/transactions/ingest_date=J1/`). Le relancer remplace ce dossier au lieu d'ajouter des lignes. Je l'ai lancé 3 fois : les comptes n'ont jamais bougé, donc le rejeu ne crée pas de doublon.
+Le script range chaque jour dans son propre dossier (`/bronze/commandes/ingest_date=J1/`). Le relancer remplace ce dossier au lieu d'ajouter des lignes. Je l'ai lancé deux fois : les comptes n'ont pas bougé, donc le rejeu ne crée pas de doublon.
+
+Les capteurs ne passent pas par ce script : `tools/stream_replay.py` les dépose dans `/raw/capteurs` pour le streaming.
 
 Pour J2 et J3, il suffira de déposer les fichiers dans `/raw/J2` et de relancer le même script avec `--jour J2`.
 
