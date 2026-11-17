@@ -1,0 +1,2 @@
+# Fins de ligne Linux pour les scripts, même après un clone sous Windows
+*.sh text eol=lf
