@@ -1,0 +1,4 @@
+# Mêmes versions que le cluster (docker/Dockerfile)
+pyspark==3.5.1
+pytest>=7
+pyyaml

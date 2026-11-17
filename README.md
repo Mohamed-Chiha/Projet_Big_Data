@@ -38,7 +38,15 @@ docker exec -e HADOOP_USER_NAME=etl client spark-submit /workspace/src/bronze/in
 
 Résultat attendu : 101 200 commandes, 592 produits, 5 127 clients, 50 000 lignes de logs.
 
-Pour savoir ce qui est déjà fait : [ETAT_PROJET.md](ETAT_PROJET.md).
+Le contrôle « sans perte » s'affiche à la fin : `[OK] commandes : 101200 lignes attendues, 101200 en bronze (dont 56 mal formées)`.
+
+**5. Tests**
+
+```bash
+docker exec client bash /workspace/scripts/lancer_tests.sh
+```
+
+Suite du projet : [docs/GUIDE_LOT3_SILVER.md](docs/GUIDE_LOT3_SILVER.md).
 
 ## Lot 3
 
