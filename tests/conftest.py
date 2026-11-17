@@ -29,5 +29,7 @@ def ecrire(tmp_path):
         d.mkdir()
         for nom, contenu in fichiers.items():
             (d / nom).write_text(contenu, encoding="utf-8")
-        return str(d)
+        # « file:// » obligatoire : dans le conteneur client, un chemin sans préfixe
+        # est cherché dans HDFS (fs.defaultFS de core-site.xml), pas sur le disque local
+        return "file://" + str(d)
     return _ecrire
