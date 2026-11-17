@@ -9,11 +9,23 @@ Pas encore Docker ou Git ? Commencez par [Installation.md](Installation.md).
 
 **1. Code et données** ([où mettre les données](data/README.md))
 
+Téléchargez `Kit_BigData_Spark_Etudiants_v3.zip` sur Moodle, puis :
+
 ```bash
 git clone git@github.com:Mohamed-Chiha/Projet_Big_Data.git
 cd Projet_Big_Data
-mkdir -p data/raw && cp -r <chemin_du_kit>/skeleton/data/echantillon/J1 data/raw/
+
+# Dézipper le kit dans ~/kit
+# Linux : le zip est dans ~/Downloads
+# Windows (WSL) : il est dans /mnt/c/Users/<votre_nom_windows>/Downloads
+python3 -m zipfile -e ~/Downloads/Kit_BigData_Spark_Etudiants_v3.zip ~/kit
+
+# Copier les données J1 dans le projet
+mkdir -p data/raw && cp -r ~/kit/skeleton/data/echantillon/J1 data/raw/
+ls data/raw/J1
 ```
+
+Vous devez voir : `capteurs  clients  commandes  logs_web  produits`.
 
 **2. Cluster** (le premier build prend environ 30 min ; en cas de problème : [GUIDE_CLUSTER.md](docker/GUIDE_CLUSTER.md))
 
@@ -24,6 +36,8 @@ docker compose up -d --no-build --pull never
 ```
 
 **3. HDFS et données**
+
+`init_hdfs.sh` crée les dossiers HDFS avec leurs droits et quotas ; `charger_donnees.sh` copie `data/raw/J1` dans `/raw/J1`.
 
 ```bash
 docker exec client bash /workspace/scripts/init_hdfs.sh
