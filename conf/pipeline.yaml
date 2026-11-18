@@ -1,0 +1,18 @@
+# Configuration de la plateforme : aucun chemin ni reglage n'est ecrit en dur dans le code.
+hdfs: hdfs://namenode:8020
+
+chemins:
+  bronze: /bronze
+  silver: /silver
+  rejets: /rejects
+  audit: /silver/_audit     # le « _ » en tete : Spark ignore ce dossier quand il lit /silver
+
+# Periode de commandes attendue dans chaque livraison (debut inclus, fin exclue)
+livraisons:
+  J1: {debut: "2026-01-01", fin: "2026-02-01"}
+  J2: {debut: "2026-02-01", fin: "2026-03-01"}
+  J3: {debut: "2026-03-01", fin: "2026-04-01"}
+
+spark:
+  # 200 par defaut : beaucoup trop pour ~100 000 lignes. Valeur a justifier par mesure au lot 7.
+  shuffle_partitions: 16
