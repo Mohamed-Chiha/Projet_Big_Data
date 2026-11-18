@@ -1,2 +1,10 @@
-# Fins de ligne Linux pour les scripts, même après un clone sous Windows
-*.sh text eol=lf
+# Fins de ligne Linux (LF) pour tout le dépôt, même après un clone sous Windows :
+# le code tourne dans des conteneurs Linux et les scripts .sh plantent avec des CRLF.
+* text=auto eol=lf
+
+# Fichiers binaires : aucune conversion
+*.png  binary
+*.jpg  binary
+*.docx binary
+*.pdf  binary
+*.parquet binary
