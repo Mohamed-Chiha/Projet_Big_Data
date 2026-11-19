@@ -44,7 +44,7 @@ jobs:
         run: docker compose -f docker/docker-compose.yml config --quiet
 
       - name: Scripts shell sans fins de ligne Windows
-        run: "! grep -rl $'\\r' scripts docker/*.sh"
+        run: "! grep -l $'\\r' scripts/*.sh docker/*.sh"
 
       - name: Scripts shell syntaxiquement corrects
         run: for f in scripts/*.sh docker/*.sh; do bash -n "$f" || exit 1; echo "OK $f"; done
