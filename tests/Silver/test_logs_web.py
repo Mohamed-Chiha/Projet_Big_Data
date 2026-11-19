@@ -34,3 +34,9 @@ def test_lignes_malformees(df_texte):
     valides, rejets = traiter(df_texte, "", "192.0.2.7 - - [01/Jan/2026:", LIGNE)
     assert valides.count() == 1 and rejets.count() == 2
     assert {tuple(r["motifs_rejet"]) for r in rejets.collect()} == {("ligne_log_malformee",)}
+
+def test_horodatage_iso_sans_fuseau_recupere(df_texte):
+    ligne = LIGNE.replace("[07/Jan/2026:14:21:03 +0100]", "[2026-01-07 14:21:03]")
+    valides, rejets = traiter(df_texte, ligne)
+    assert rejets.count() == 0
+    assert valides.select(F.date_format("ts", "yyyy-MM-dd HH:mm:ss")).first()[0] == "2026-01-07 14:21:03"
