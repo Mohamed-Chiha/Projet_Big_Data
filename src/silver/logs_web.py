@@ -29,7 +29,8 @@ def normaliser(df, sel):
     return (p.select(
                 "brut", "_ok",
                 F.sha2(F.concat(F.lit(sel), F.col("ip")), 256).alias("ip_hash"),
-                F.to_timestamp("ts_brut", "dd/MMM/yyyy:HH:mm:ss Z").alias("ts"),
+                 F.coalesce(F.to_timestamp("ts_brut", "dd/MMM/yyyy:HH:mm:ss Z"),
+                           F.to_timestamp("ts_brut", "yyyy-MM-dd HH:mm:ss")).alias("ts"),
                 "methode", "url", "protocole",
                 F.col("statut").cast("int").alias("statut"),
                 F.when(F.col("octets").rlike(r"^\d+$"), F.col("octets").cast("long")).alias("octets"),
