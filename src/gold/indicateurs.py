@@ -24,7 +24,7 @@ def top_produits_par_pays(fait, dim_produit, n):
           .agg(F.sum("montant_ligne").alias("ca_eur"), F.sum("quantity").alias("quantite")))
     # row_number avec product_id en second critère : classement stable en cas d'égalité
     w = Window.partitionBy("code_pays").orderBy(F.desc("ca_eur"), F.asc("product_id"))
-    noms = dim_produit.filter("is_current AND product_sk >= 0").select("product_id", "product_name", "family")
+    noms = dim_produit.filter("is_current AND product_sk != -1").select("product_id", "product_name", "family")
     return (ca.withColumn("rang", F.row_number().over(w))
               .filter(F.col("rang") <= n)
               .join(F.broadcast(noms), "product_id", "left")

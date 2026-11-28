@@ -83,6 +83,19 @@ def test_commande_avant_la_premiere_version(spark, dim_p):
     assert r["product_sk"] == -1 and r["prix_catalogue_eur"] is None
 
 
+def test_product_sk_negatif_est_un_produit_connu(spark):
+    # En silver, product_sk vient de xxhash64 : il est négatif pour environ un produit sur deux
+    sk = -4956596098885394036
+    produits = spark.createDataFrame([
+        (sk, "P00004", "Câble", "Câblage", "Câble", D("10.00"), date(2025, 10, 1), None, True, 1, None, "J1"),
+    ], SCHEMA_PROD)
+    dim = DIM.dim_produit(spark, produits)
+    r = construire_fait(spark, dim, commande("O5", product_id="P00004", prix="10.00")).first()
+    assert r["product_sk"] == sk and r["prix_catalogue_eur"] == D("10.00")
+    top = K.top_produits_par_pays(construire_fait(spark, dim, commande("O6", product_id="P00004", prix="10.00")), dim, 5).first()
+    assert top["product_name"] == "Câble"
+
+
 def test_aucune_ligne_dupliquee_ni_perdue(spark, dim_p):
     lignes = [commande(f"O{i}", jour=date(2026, 1, 1) + timedelta(days=i)) for i in range(20)]
     assert construire_fait(spark, dim_p, *lignes).count() == 20

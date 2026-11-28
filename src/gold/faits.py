@@ -9,7 +9,8 @@ def fin_des_temps():
 
 
 def fait_ventes(commandes, dim_produit):
-    versions = (dim_produit.filter(F.col("product_sk") >= 0)
+    # product_sk est un hash (xxhash64) : il peut être négatif. Seul -1 désigne l'inconnu.
+    versions = (dim_produit.filter(F.col("product_sk") != -1)
                 .select("product_sk", F.col("product_id").alias("version_product_id"),
                         "prix_catalogue_eur", "valid_from", "valid_to"))
     # Jointure sur le produit ET sur l'intervalle de validité de la version :
