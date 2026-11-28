@@ -10,46 +10,152 @@ on:
 permissions:
   contents: read
 
-jobs:
-  validation:
-    name: Validation et tests
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
+# Un nouveau push sur la même branche annule l'exécution précédente devenue inutile
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
 
+jobs:
+  # ---------------------------------------------------------------------------
+  # Job 1 : vérifications rapides, sans Spark
+  # ---------------------------------------------------------------------------
+  verifications:
+    name: 1 · Vérifications statiques
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - name: Récupérer le dépôt
         uses: actions/checkout@v4
 
-      - name: Java 11 (même version que le cluster)
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: "11"
-
-      - name: Python 3.10
+      - name: Installer Python 3.10
         uses: actions/setup-python@v5
         with:
           python-version: "3.10"
-          cache: pip
 
-      - name: Installer les dépendances
-        run: pip install -r requirements.txt
+      - name: Syntaxe Python (src, tests, scripts)
+        run: python -m compileall -q src tests scripts
 
-      - name: Syntaxe Python
-        run: python -m compileall -q src tests
+      - name: Configuration YAML lisible
+        run: |
+          pip install -q pyyaml
+          python -c "import yaml; c = yaml.safe_load(open('conf/pipeline.yaml')); print('Clés :', sorted(c))"
 
       - name: Docker Compose valide
         run: docker compose -f docker/docker-compose.yml config --quiet
 
       - name: Scripts shell sans fins de ligne Windows
-        run: "! grep -rl $'\\r' scripts docker/*.sh"
+        run: "! grep -l $'\\r' scripts/*.sh docker/*.sh"
 
-      - name: Tests pytest
-        run: python -m pytest -v --junitxml=rapport-tests.xml
+      - name: Scripts shell syntaxiquement corrects
+        run: for f in scripts/*.sh docker/*.sh; do bash -n "$f" || exit 1; echo "OK $f"; done
 
-      - name: Publier le rapport de tests
-        if: always()
+  # ---------------------------------------------------------------------------
+  # Job 2 : tests pytest, une étape par couche du pipeline
+  # ---------------------------------------------------------------------------
+  tests:
+    name: 2 · Tests par couche
+    needs: verifications
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+
+      - name: Installer Java 11 (même version que le cluster)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "11"
+
+      - name: Installer Python 3.10
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+          cache: pip
+
+      - name: Installer les dépendances (PySpark 3.5.1, pytest)
+        id: installation
+        run: pip install -r requirements.txt
+
+      # Chaque étape de test s'exécute même si la précédente a échoué
+      # (!cancelled()), pour voir d'un coup d'œil toutes les couches en erreur.
+      # Une étape dont le fichier de test n'existe pas encore apparaît « skipped ».
+
+      - name: Bronze · ingestion sans perte
+        if: ${{ !cancelled() && steps.installation.outcome == 'success' && hashFiles('tests/test_bronze.py') != '' }}
+        run: python -m pytest tests/test_bronze.py -v --junitxml=rapports/1_bronze.xml
+
+      - name: Socle commun · normalisation
+        if: ${{ !cancelled() && steps.installation.outcome == 'success' && hashFiles('tests/test_normalisation.py') != '' }}
+        run: python -m pytest tests/test_normalisation.py -v --junitxml=rapports/2_normalisation.xml
+
+      - name: Silver · produits (SCD type 2)
+        if: ${{ !cancelled() && steps.installation.outcome == 'success' && hashFiles('tests/test_produits.py') != '' }}
+        run: python -m pytest tests/test_produits.py -v --junitxml=rapports/3_silver_produits.xml
+
+      - name: Silver · clients (pseudonymisation)
+        if: ${{ !cancelled() && steps.installation.outcome == 'success' && hashFiles('tests/test_clients.py') != '' }}
+        run: python -m pytest tests/test_clients.py -v --junitxml=rapports/4_silver_clients.xml
+
+      - name: Silver · commandes (qualité, rejets, doublons)
+        if: ${{ !cancelled() && steps.installation.outcome == 'success' && hashFiles('tests/test_commandes.py') != '' }}
+        run: python -m pytest tests/test_commandes.py -v --junitxml=rapports/5_silver_commandes.xml
+
+      - name: Silver · logs web
+        if: ${{ !cancelled() && steps.installation.outcome == 'success' && hashFiles('tests/test_logs_web.py') != '' }}
+        run: python -m pytest tests/test_logs_web.py -v --junitxml=rapports/6_silver_logs_web.xml
+
+      - name: Gold · modèle en étoile et indicateurs
+        if: ${{ !cancelled() && steps.installation.outcome == 'success' && hashFiles('tests/test_gold.py') != '' }}
+        run: python -m pytest tests/test_gold.py -v --junitxml=rapports/7_gold.xml
+
+      - name: Aucun fichier de test oublié
+        if: ${{ !cancelled() && steps.installation.outcome == 'success' }}
+        run: |
+          # Un nouveau fichier tests/test_*.py doit avoir sa propre étape ci-dessus
+          connus="test_bronze.py test_normalisation.py test_produits.py test_clients.py test_commandes.py test_logs_web.py test_gold.py"
+          oublies=""
+          for f in tests/test_*.py; do
+            case " $connus " in *" $(basename "$f") "*) ;; *) oublies="$oublies $f" ;; esac
+          done
+          if [ -n "$oublies" ]; then
+            echo "::error::Fichiers de test sans étape dans ci.yml :$oublies"
+            exit 1
+          fi
+          echo "Tous les fichiers de test ont leur étape."
+
+      - name: Résumé des tests
+        if: ${{ !cancelled() }}
+        run: |
+          python - <<'EOF'
+          import glob, os
+          import xml.etree.ElementTree as ET
+          NOMS = {"1_bronze": "Bronze", "2_normalisation": "Socle commun",
+                  "3_silver_produits": "Silver · produits", "4_silver_clients": "Silver · clients",
+                  "5_silver_commandes": "Silver · commandes", "6_silver_logs_web": "Silver · logs web",
+                  "7_gold": "Gold"}
+          lignes = ["| Couche | Tests | Réussis | Échecs | Erreurs | Durée |",
+                    "|---|---:|---:|---:|---:|---:|"]
+          total = [0, 0, 0, 0]
+          for f in sorted(glob.glob("rapports/*.xml")):
+              racine = ET.parse(f).getroot()
+              s = racine.find("testsuite") if racine.tag == "testsuites" else racine
+              t, e, fl, sk = (int(s.get(k, 0)) for k in ("tests", "errors", "failures", "skipped"))
+              ok = t - e - fl - sk
+              cle = os.path.basename(f)[:-4]
+              icone = "✅" if e + fl == 0 else "❌"
+              lignes.append(f"| {icone} {NOMS.get(cle, cle)} | {t} | {ok} | {fl} | {e} | {float(s.get('time', 0)):.1f} s |")
+              total = [a + b for a, b in zip(total, (t, ok, fl, e))]
+          lignes.append(f"| **Total** | **{total[0]}** | **{total[1]}** | **{total[2]}** | **{total[3]}** | |")
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as out:
+              out.write("## Résultats des tests\n\n" + "\n".join(lignes) + "\n")
+          print("\n".join(lignes))
+          EOF
+
+      - name: Publier les rapports de tests
+        if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v4
         with:
-          name: rapport-tests
-          path: rapport-tests.xml
+          name: rapports-tests
+          path: rapports/
+          if-no-files-found: ignore

@@ -4,6 +4,7 @@ hdfs: hdfs://namenode:8020
 chemins:
   bronze: /bronze
   silver: /silver
+  gold : /gold
   rejets: /rejects
   audit: /silver/_audit     # le « _ » en tete : Spark ignore ce dossier quand il lit /silver
 
@@ -16,3 +17,11 @@ livraisons:
 spark:
   # 200 par defaut : beaucoup trop pour ~100 000 lignes. Valeur a justifier par mesure au lot 7.
   shuffle_partitions: 16
+
+gold:
+  calendrier: {debut: "2025-10-01", fin: "2026-12-31"}   # bornes de dim_date
+  top_n: 5
+  fenetre_moyenne_mobile: 7          # jours
+  incident:
+    k_sigma: 3                       # z-score minimal (taux 5xx ET temps de réponse)
+    min_erreurs_5xx: 5               # garde-fou contre les heures creuses
