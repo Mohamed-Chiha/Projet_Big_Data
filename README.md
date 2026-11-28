@@ -5,6 +5,24 @@ Cluster Hadoop et Spark. Les données passent par `/raw → /bronze → /silver 
 Prérequis : 16 Go de RAM, Docker, Git, et le kit v3 téléchargé sur Moodle.
 Pas encore Docker ou Git ? Commencez par [Installation.md](Installation.md).
 
+## Organisation : le relais
+
+Il n'y a pas de serveur partagé. Chaque membre reconstruit toute la plateforme **sur sa propre machine**, à partir de Git et du kit. C'est notre test de reproductibilité.
+
+| Ordre | Qui | Lots | Ce qu'il relance avant de commencer |
+|---|---|---|---|
+| 1 | Mohamed | 0, 1, 2 | — |
+| 2 | Damien | 3, 4 | étapes 1 à 5 (cluster, HDFS, bronze, tests) |
+| 3 | 3e membre | 5, 6, 7 | étapes 1 à 7 (jusqu'au gold) |
+| 4 | 4e membre | 8, 9 | toutes les étapes |
+
+La règle :
+- Chacun termine sa partie, ouvre une pull request et la fait relire par le suivant.
+- Une fois la PR fusionnée, le suivant fait `git pull` et relance **toutes** les étapes ci-dessous.
+- Si une étape échoue chez le suivant, c'est un bug de reproductibilité. Le précédent le corrige.
+
+Seules les données du kit (Moodle) et le sel de pseudonymisation (`~/.globaltech_sel`) ne sont pas dans Git. Le sel se transmet à la main, jamais dans le dépôt.
+
 ## Démarrer
 
 **1. Code et données** ([où mettre les données](data/README.md))
@@ -60,14 +78,27 @@ Le contrôle « sans perte » s'affiche à la fin : `[OK] commandes : 101200 lig
 docker exec client bash /workspace/scripts/lancer_tests.sh
 ```
 
-Suite du projet : [docs/GUIDE_LOT3_SILVER.md](docs/GUIDE_LOT3_SILVER.md).
+**6. Silver** (lot 3, détails : [docs/GUIDE_LOT3_SILVER.md](docs/GUIDE_LOT3_SILVER.md))
 
-## Lot 3
+```bash
+docker exec -e HADOOP_USER_NAME=etl -e PSEUDO_SALT="$(cat ~/.globaltech_sel)" client bash /workspace/scripts/lancer_silver.sh J1
+docker exec -e HADOOP_USER_NAME=etl client spark-submit /workspace/scripts/verifier_silver.py
+```
 
-- Branche : `feat/lot3-...`, code dans `src/silver/`
-- Lire le bronze : `spark.read.parquet("hdfs://namenode:8020/bronze/commandes")`
-- Colonnes et règles métier : [docs/kit_README.md](docs/kit_README.md)
-- Lancer : `docker exec -e HADOOP_USER_NAME=etl client spark-submit /workspace/src/silver/<script>.py`
+Chaque contrôle doit afficher `[OK]`.
+
+**7. Gold** (lot 4, disponible une fois la branche `feat/lot4` fusionnée)
+
+```bash
+docker exec -e HADOOP_USER_NAME=etl client bash /workspace/scripts/lancer_gold.sh
+docker exec -e HADOOP_USER_NAME=etl client spark-submit /workspace/scripts/verifier_gold.py
+```
+
+Chaque contrôle doit afficher `[OK]`.
+
+Chaque nouveau lot ajoute ici son étape, avec sa commande et son contrôle.
+
+Colonnes et règles métier : [docs/kit_README.md](docs/kit_README.md).
 
 ## À savoir
 
