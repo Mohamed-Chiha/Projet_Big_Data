@@ -1,0 +1,2762 @@
+{
+  "meta": {
+    "source": "synthetique",
+    "date": "2026-12-06 18:08",
+    "graine": 7,
+    "produit_chaud": {
+      "id": "P00042",
+      "part": 0.3
+    },
+    "mois": 12,
+    "executeurs": "2",
+    "memoire_executeur": "768m",
+    "coeurs_executeur": "1",
+    "lignes": 20000000
+  },
+  "jeu": {
+    "csv": {
+      "description": "CSV brut, en-tête, en parts comme une livraison",
+      "taille_mo": 1772.4,
+      "fichiers": 601,
+      "ecriture_s": 84.1,
+      "lignes": 20000000
+    },
+    "parquet_snappy": {
+      "description": "Parquet, compression snappy (défaut de Spark)",
+      "taille_mo": 420.0,
+      "fichiers": 17,
+      "ecriture_s": 35.9,
+      "lignes": 20000000
+    },
+    "parquet_none": {
+      "description": "Parquet, sans compression",
+      "taille_mo": 689.3,
+      "fichiers": 17,
+      "ecriture_s": 28.4,
+      "lignes": 20000000
+    },
+    "parquet_gzip": {
+      "description": "Parquet, compression gzip",
+      "taille_mo": 326.7,
+      "fichiers": 17,
+      "ecriture_s": 37.6,
+      "lignes": 20000000
+    },
+    "parquet_zstd": {
+      "description": "Parquet, compression zstd",
+      "taille_mo": 282.1,
+      "fichiers": 17,
+      "ecriture_s": 28.4,
+      "lignes": 20000000
+    },
+    "orc_snappy": {
+      "description": "ORC, compression snappy",
+      "taille_mo": 369.1,
+      "fichiers": 17,
+      "ecriture_s": 33.6,
+      "lignes": 20000000
+    },
+    "parquet_mois_naif": {
+      "description": "Parquet partitionné par mois, écrit sans regrouper (beaucoup de petits fichiers)",
+      "taille_mo": 369.7,
+      "fichiers": 192,
+      "ecriture_s": 43.3,
+      "lignes": 20000000
+    },
+    "parquet_mois_compact": {
+      "description": "Parquet partitionné par mois, un fichier par mois",
+      "taille_mo": 278.3,
+      "fichiers": 12,
+      "ecriture_s": 40.0,
+      "lignes": 20000000
+    },
+    "parquet_mois_compact_zstd": {
+      "description": "Parquet partitionné par mois, un fichier par mois, zstd",
+      "taille_mo": 229.3,
+      "fichiers": 12,
+      "ecriture_s": 44.3,
+      "lignes": 20000000
+    }
+  },
+  "diagnostic": {
+    "200": {
+      "lignes": 4687080,
+      "cles": 600,
+      "cle_max": "P00042",
+      "part_cle_max": 0.3019340399566468,
+      "mediane_par_cle": 3876.0,
+      "ratio_par_cle": 365.11584107327144,
+      "cles_chaudes": [
+        "P00001",
+        "P00002",
+        "P00003",
+        "P00042"
+      ],
+      "partitions": 200,
+      "facteur_salage": 64,
+      "ratio_partitions_avant": 99.49529595556326,
+      "ratio_partitions_apres_salage": 5.254405230093467,
+      "plus_grosse_partition_avant": 1432981,
+      "plus_grosse_partition_apres_salage": 102876,
+      "mediane_partition": 14402.5
+    },
+    "16": {
+      "lignes": 4687080,
+      "cles": 600,
+      "cle_max": "P00042",
+      "part_cle_max": 0.3019340399566468,
+      "mediane_par_cle": 3876.0,
+      "ratio_par_cle": 365.11584107327144,
+      "cles_chaudes": [
+        "P00001",
+        "P00002",
+        "P00003",
+        "P00042"
+      ],
+      "partitions": 16,
+      "facteur_salage": 8,
+      "ratio_partitions_avant": 7.998209725804038,
+      "ratio_partitions_apres_salage": 2.4901394549359184,
+      "plus_grosse_partition_avant": 1577059,
+      "plus_grosse_partition_apres_salage": 595416,
+      "mediane_partition": 197176.5
+    },
+    "duree_s": 14.5
+  },
+  "reference": {
+    "0": [
+      [
+        "BE",
+        "P00042",
+        "20649111.49",
+        "21744903.60",
+        "683802",
+        "1"
+      ],
+      [
+        "BE",
+        "P00001",
+        "6412059.70",
+        "6754008.40",
+        "67271",
+        "2"
+      ],
+      [
+        "BE",
+        "P00002",
+        "2424655.64",
+        "2553876.00",
+        "26520",
+        "3"
+      ],
+      [
+        "BE",
+        "P00003",
+        "1706947.20",
+        "1796424.80",
+        "19484",
+        "4"
+      ],
+      [
+        "BE",
+        "P00004",
+        "1362099.27",
+        "1432682.20",
+        "16262",
+        "5"
+      ],
+      [
+        "CN",
+        "P00042",
+        "7015036.33",
+        "7383387.60",
+        "232182",
+        "1"
+      ],
+      [
+        "CN",
+        "P00001",
+        "2009930.83",
+        "2116130.80",
+        "21077",
+        "2"
+      ],
+      [
+        "CN",
+        "P00002",
+        "827163.50",
+        "870166.80",
+        "9036",
+        "3"
+      ],
+      [
+        "CN",
+        "P00003",
+        "587135.44",
+        "619215.20",
+        "6716",
+        "4"
+      ],
+      [
+        "CN",
+        "P00004",
+        "478408.45",
+        "504813.00",
+        "5730",
+        "5"
+      ],
+      [
+        "DE",
+        "P00042",
+        "62363600.31",
+        "65641051.20",
+        "2064184",
+        "1"
+      ],
+      [
+        "DE",
+        "P00001",
+        "18864898.78",
+        "19860224.40",
+        "197811",
+        "2"
+      ],
+      [
+        "DE",
+        "P00002",
+        "7391387.13",
+        "7786047.60",
+        "80852",
+        "3"
+      ],
+      [
+        "DE",
+        "P00003",
+        "5528637.05",
+        "5819571.80",
+        "63119",
+        "4"
+      ],
+      [
+        "DE",
+        "P00004",
+        "4368708.34",
+        "4601198.70",
+        "52227",
+        "5"
+      ],
+      [
+        "ES",
+        "P00042",
+        "34339261.40",
+        "36147409.80",
+        "1136711",
+        "1"
+      ],
+      [
+        "ES",
+        "P00001",
+        "10369468.10",
+        "10911271.20",
+        "108678",
+        "2"
+      ],
+      [
+        "ES",
+        "P00002",
+        "4062729.97",
+        "4274853.30",
+        "44391",
+        "3"
+      ],
+      [
+        "ES",
+        "P00003",
+        "3054112.61",
+        "3211326.00",
+        "34830",
+        "4"
+      ],
+      [
+        "ES",
+        "P00004",
+        "2539909.25",
+        "2674187.40",
+        "30354",
+        "5"
+      ],
+      [
+        "FR",
+        "P00042",
+        "121070386.04",
+        "127450456.80",
+        "4007876",
+        "1"
+      ],
+      [
+        "FR",
+        "P00001",
+        "36431021.66",
+        "38344065.20",
+        "381913",
+        "2"
+      ],
+      [
+        "FR",
+        "P00002",
+        "14506484.81",
+        "15271446.60",
+        "158582",
+        "3"
+      ],
+      [
+        "FR",
+        "P00003",
+        "10550157.32",
+        "11103738.20",
+        "120431",
+        "4"
+      ],
+      [
+        "FR",
+        "P00004",
+        "8511644.58",
+        "8965584.60",
+        "101766",
+        "5"
+      ],
+      [
+        "GB",
+        "P00042",
+        "27656285.46",
+        "29109815.40",
+        "915403",
+        "1"
+      ],
+      [
+        "GB",
+        "P00001",
+        "8339342.18",
+        "8779779.20",
+        "87448",
+        "2"
+      ],
+      [
+        "GB",
+        "P00002",
+        "3366459.03",
+        "3544803.00",
+        "36810",
+        "3"
+      ],
+      [
+        "GB",
+        "P00003",
+        "2350440.23",
+        "2475477.80",
+        "26849",
+        "4"
+      ],
+      [
+        "GB",
+        "P00004",
+        "1960368.04",
+        "2061451.90",
+        "23399",
+        "5"
+      ],
+      [
+        "IT",
+        "P00042",
+        "30916838.04",
+        "32542434.60",
+        "1023347",
+        "1"
+      ],
+      [
+        "IT",
+        "P00001",
+        "9358213.88",
+        "9850043.20",
+        "98108",
+        "2"
+      ],
+      [
+        "IT",
+        "P00002",
+        "3786729.92",
+        "3985760.70",
+        "41389",
+        "3"
+      ],
+      [
+        "IT",
+        "P00003",
+        "2745632.65",
+        "2890377.80",
+        "31349",
+        "4"
+      ],
+      [
+        "IT",
+        "P00004",
+        "2220450.31",
+        "2337557.30",
+        "26533",
+        "5"
+      ],
+      [
+        "NL",
+        "P00042",
+        "17373851.66",
+        "18286558.20",
+        "575049",
+        "1"
+      ],
+      [
+        "NL",
+        "P00001",
+        "5253144.36",
+        "5531136.40",
+        "55091",
+        "2"
+      ],
+      [
+        "NL",
+        "P00002",
+        "2041313.49",
+        "2149223.40",
+        "22318",
+        "3"
+      ],
+      [
+        "NL",
+        "P00003",
+        "1499620.29",
+        "1579017.20",
+        "17126",
+        "4"
+      ],
+      [
+        "NL",
+        "P00004",
+        "1177755.39",
+        "1240271.80",
+        "14078",
+        "5"
+      ],
+      [
+        "PL",
+        "P00042",
+        "13774643.76",
+        "14497015.80",
+        "455881",
+        "1"
+      ],
+      [
+        "PL",
+        "P00001",
+        "4226081.16",
+        "4451033.20",
+        "44333",
+        "2"
+      ],
+      [
+        "PL",
+        "P00002",
+        "1586330.05",
+        "1669842.00",
+        "17340",
+        "3"
+      ],
+      [
+        "PL",
+        "P00003",
+        "1199267.15",
+        "1262310.20",
+        "13691",
+        "4"
+      ],
+      [
+        "PL",
+        "P00004",
+        "1000099.70",
+        "1055526.10",
+        "11981",
+        "5"
+      ],
+      [
+        "US",
+        "P00042",
+        "10387409.95",
+        "10936465.20",
+        "343914",
+        "1"
+      ],
+      [
+        "US",
+        "P00001",
+        "3028789.66",
+        "3190912.80",
+        "31782",
+        "2"
+      ],
+      [
+        "US",
+        "P00002",
+        "1180883.62",
+        "1241884.80",
+        "12896",
+        "3"
+      ],
+      [
+        "US",
+        "P00003",
+        "917840.45",
+        "966440.40",
+        "10482",
+        "4"
+      ],
+      [
+        "US",
+        "P00004",
+        "712631.66",
+        "750612.00",
+        "8520",
+        "5"
+      ]
+    ],
+    "1": [
+      [
+        "Automates",
+        "189945437.83",
+        "408551"
+      ],
+      [
+        "Capteurs",
+        "144806455.64",
+        "379633"
+      ],
+      [
+        "Câbles",
+        "179837601.44",
+        "400215"
+      ],
+      [
+        "Fixations",
+        "173374637.55",
+        "392319"
+      ],
+      [
+        "Maintenance",
+        "158355372.08",
+        "381943"
+      ],
+      [
+        "Moteurs",
+        "259253416.18",
+        "507831"
+      ],
+      [
+        "Outillage",
+        "168057565.53",
+        "386922"
+      ],
+      [
+        "Vannes",
+        "543285766.24",
+        "1829666"
+      ]
+    ],
+    "2": [
+      [
+        "2026-01",
+        "625842777.65",
+        "1613681"
+      ],
+      [
+        "2026-02",
+        "565478353.26",
+        "1459477"
+      ],
+      [
+        "2026-03",
+        "625595121.58",
+        "1613922"
+      ]
+    ]
+  },
+  "scenarios": {
+    "naif": {
+      "serie": "seul",
+      "levier": "reference",
+      "description": "CSV, types devinés, jointure sort-merge, 200 partitions, sans cache",
+      "disposition": "csv_infer",
+      "strategie": "smj",
+      "runs": [
+        {
+          "duree_s": 39.62,
+          "taches": 1320,
+          "entree_mo": 3544.9,
+          "lignes_lues": 24688547,
+          "shuffle_ecrit_mo": 69.5,
+          "shuffle_lu_mo": 69.9,
+          "debord_disque_mo": 0.0,
+          "tache_max_s": 1.75,
+          "tache_mediane_s": 0.9,
+          "ratio_taches_max_mediane": 1.9,
+          "identique": true
+        },
+        {
+          "duree_s": 33.08,
+          "taches": 1320,
+          "entree_mo": 3544.9,
+          "lignes_lues": 24688547,
+          "shuffle_ecrit_mo": 69.5,
+          "shuffle_lu_mo": 69.9,
+          "debord_disque_mo": 19.4,
+          "tache_max_s": 1.03,
+          "tache_mediane_s": 0.94,
+          "ratio_taches_max_mediane": 1.1,
+          "identique": true
+        },
+        {
+          "duree_s": 32.33,
+          "taches": 1320,
+          "entree_mo": 3544.9,
+          "lignes_lues": 24688547,
+          "shuffle_ecrit_mo": 69.5,
+          "shuffle_lu_mo": 69.9,
+          "debord_disque_mo": 19.4,
+          "tache_max_s": 1.23,
+          "tache_mediane_s": 0.92,
+          "ratio_taches_max_mediane": 1.3,
+          "identique": true
+        }
+      ],
+      "mediane_s": 33.08,
+      "min_s": 32.33,
+      "max_s": 39.62
+    },
+    "format_csv_schema": {
+      "serie": "seul",
+      "levier": "format",
+      "description": "CSV avec schéma explicite (pas de lecture pour deviner les types)",
+      "disposition": "csv_schema",
+      "strategie": "smj",
+      "runs": [
+        {
+          "duree_s": 17.04,
+          "taches": 685,
+          "entree_mo": 1772.4,
+          "lignes_lues": 4687946,
+          "shuffle_ecrit_mo": 69.5,
+          "shuffle_lu_mo": 69.9,
+          "debord_disque_mo": 0.0,
+          "tache_max_s": 1.0,
+          "tache_mediane_s": 0.72,
+          "ratio_taches_max_mediane": 1.4,
+          "identique": true
+        },
+        {
+          "duree_s": 15.94,
+          "taches": 685,
+          "entree_mo": 1772.4,
+          "lignes_lues": 4687946,
+          "shuffle_ecrit_mo": 69.5,
+          "shuffle_lu_mo": 69.9,
+          "debord_disque_mo": 19.4,
+          "tache_max_s": 0.86,
+          "tache_mediane_s": 0.7,
+          "ratio_taches_max_mediane": 1.2,
+          "identique": true
+        },
+        {
+          "duree_s": 15.54,
+          "taches": 685,
+          "entree_mo": 1772.4,
+          "lignes_lues": 4687946,
+          "shuffle_ecrit_mo": 69.5,
+          "shuffle_lu_mo": 69.9,
+          "debord_disque_mo": 19.4,
+          "tache_max_s": 0.79,
+          "tache_mediane_s": 0.68,
+          "ratio_taches_max_mediane": 1.2,
+          "identique": true
+        }
+      ],
+      "mediane_s": 15.94,
+      "min_s": 15.54,
+      "max_s": 17.04
+    },
+    "format_parquet": {
+      "serie": "seul",
+      "levier": "format",
+      "description": "Parquet snappy",
+      "disposition": "parquet_snappy",
+      "strategie": "smj",
+      "runs": [
+        {
+          "duree_s": 7.51,
+          "taches": 656,
+          "entree_mo": 115.8,
+          "lignes_lues": 20000866,
+          "shuffle_ecrit_mo": 68.6,
+          "shuffle_lu_mo": 68.9,
+          "debord_disque_mo": 0.0,
+          "tache_max_s": 0.72,
+          "tache_mediane_s": 0.01,
+          "ratio_taches_max_mediane": 48.0,
+          "identique": true
+        },
+        {
+          "duree_s": 5.55,
+          "taches": 656,
+          "entree_mo": 115.8,
+          "lignes_lues": 20000866,
+          "shuffle_ecrit_mo": 68.6,
+          "shuffle_lu_mo": 68.9,
+          "debord_disque_mo": 19.4,
+          "tache_max_s": 1.07,
+          "tache_mediane_s": 0.01,
+          "ratio_taches_max_mediane": 76.7,
+          "identique": true
+        },
+        {
+          "duree_s": 5.65,
+          "taches": 656,
+          "entree_mo": 115.8,
+          "lignes_lues": 20000866,
+          "shuffle_ecrit_mo": 68.6,
+          "shuffle_lu_mo": 68.9,
+          "debord_disque_mo": 19.4,
+          "tache_max_s": 0.94,
+          "tache_mediane_s": 0.01,
+          "ratio_taches_max_mediane": 62.8,
+          "identique": true
+        }
+      ],
+      "mediane_s": 5.65,
+      "min_s": 5.55,
+      "max_s": 7.51
+    },
+    "format_orc": {
+      "serie": "seul",
+      "levier": "format",
+      "description": "ORC snappy",
+      "disposition": "orc_snappy",
+      "strategie": "smj",
+      "runs": [
+        {
+          "duree_s": 6.92,
+          "taches": 655,
+          "entree_mo": 161.6,
+          "lignes_lues": 20000866,
+          "shuffle_ecrit_mo": 68.6,
+          "shuffle_lu_mo": 68.9,
+          "debord_disque_mo": 0.0,
+          "tache_max_s": 1.62,
+          "tache_mediane_s": 1.48,
+          "ratio_taches_max_mediane": 1.1,
+          "identique": true
+        },
+        {
+          "duree_s": 5.56,
+          "taches": 655,
+          "entree_mo": 161.6,
+          "lignes_lues": 20000866,
+          "shuffle_ecrit_mo": 68.6,
+          "shuffle_lu_mo": 68.9,
+          "debord_disque_mo": 19.4,
+          "tache_max_s": 0.99,
+          "tache_mediane_s": 0.97,
+          "ratio_taches_max_mediane": 1.0,
+          "identique": true
+        },
+        {
+          "duree_s": 5.61,
+          "taches": 655,
+          "entree_mo": 161.6,
+          "lignes_lues": 20000866,
+          "shuffle_ecrit_mo": 68.6,
+          "shuffle_lu_mo": 68.9,
+          "debord_disque_mo": 19.4,
+          "tache_max_s": 1.01,
+          "tache_mediane_s": 1.0,
+          "ratio_taches_max_mediane": 1.0,
+          "identique": true
+        }
+      ],
+      "mediane_s": 5.61,
+      "min_s": 5.56,
+      "max_s": 6.92
+    },
+    "compression_none": {
+      "serie": "seul",
+      "levier": "compression",
+      "description": "Parquet sans compression",
+      "disposition": "parquet_none",
+      "strategie": "smj",
+      "runs": [
+        {
+          "duree_s": 8.53,
+          "taches": 660,
+          "entree_mo": 116.5,
+          "lignes_lues": 20000866,
+          "shuffle_ecrit_mo": 68.7,
+          "shuffle_lu_mo": 69.0,
+          "debord_disque_mo": 0.0,
+          "tache_max_s": 0.81,
+          "tache_mediane_s": 0.02,
+          "ratio_taches_max_mediane": 40.6,
+          "identique": true
+        },
+        {
+          "duree_s": 5.48,
+          "taches": 660,
+          "entree_mo": 116.5,
+          "lignes_lues": 20000866,
+          "shuffle_ecrit_mo": 68.7,
+          "shuffle_lu_mo": 69.0,
+          "debord_disque_mo": 19.4,
+          "tache_max_s": 1.01,
+          "tache_mediane_s": 0.01,
+          "ratio_taches_max_mediane": 72.1,
+          "identique": true
+        },
+        {
+          "duree_s": 5.13,
+          "taches": 660,
+          "entree_mo": 116.5,
+          "lignes_lues": 20000866,
+          "shuffle_ecrit_mo": 68.7,
+          "shuffle_lu_mo": 69.0,
+          "debord_disque_mo": 19.4,
+          "tache_max_s": 0.84,
+          "tache_mediane_s": 0.01,
+          "ratio_taches_max_mediane": 69.7,
+          "identique": true
+        }
+      ],
+      "mediane_s": 5.48,
+      "min_s": 5.13,
+      "max_s": 8.53
+    },
+    "compression_gzip": {
+      "serie": "seul",
+      "levier": "compression",
+      "description": "Parquet gzip",
+      "disposition": "parquet_gzip",
+      "strategie": "smj",
+      "runs": [
+        {
+          "duree_s": 6.5,
+          "taches": 656,
+          "entree_mo": 106.7,
+          "lignes_lues": 20000866,
+          "shuffle_ecrit_mo": 68.6,
+          "shuffle_lu_mo": 68.9,
+          "debord_disque_mo": 0.0,
+          "tache_max_s": 1.54,
+          "tache_mediane_s": 1.47,
+          "ratio_taches_max_mediane": 1.1,
+          "identique": true
+        },
+        {
+          "duree_s": 6.02,
+          "taches": 656,
+          "entree_mo": 106.7,
+          "lignes_lues": 20000866,
+          "shuffle_ecrit_mo": 68.6,
+          "shuffle_lu_mo": 68.9,
+          "debord_disque_mo": 19.4,
+          "tache_max_s": 0.93,
+          "tache_mediane_s": 0.01,
+          "ratio_taches_max_mediane": 71.4,
+          "identique": true
+        },
+        {
+          "duree_s": 6.04,
+          "taches": 656,
+          "entree_mo": 106.7,
+          "lignes_lues": 20000866,
+          "shuffle_ecrit_mo": 68.6,
+          "shuffle_lu_mo": 68.9,
+          "debord_disque_mo": 19.4,
+          "tache_max_s": 0.92,
+          "tache_mediane_s": 0.01,
+          "ratio_taches_max_mediane": 65.4,
+          "identique": true
+        }
+      ],
+      "mediane_s": 6.04,
+      "min_s": 6.02,
+      "max_s": 6.5
+    },
+    "compression_zstd": {
+      "serie": "seul",
+      "levier": "compression",
+      "description": "Parquet zstd",
+      "disposition": "parquet_zstd",
+      "strategie": "smj",
+      "runs": [
+        {
+          "duree_s": 6.06,
+          "taches": 655,
+          "entree_mo": 106.1,
+          "lignes_lues": 20000866,
+          "shuffle_ecrit_mo": 68.6,
+          "shuffle_lu_mo": 68.9,
+          "debord_disque_mo": 0.0,
+          "tache_max_s": 1.19,
+          "tache_mediane_s": 0.01,
+          "ratio_taches_max_mediane": 79.5,
+          "identique": true
+        },
+        {
+          "duree_s": 6.19,
+          "taches": 655,
+          "entree_mo": 106.1,
+          "lignes_lues": 20000866,
+          "shuffle_ecrit_mo": 68.6,
+          "shuffle_lu_mo": 68.9,
+          "debord_disque_mo": 19.4,
+          "tache_max_s": 1.03,
+          "tache_mediane_s": 0.01,
+          "ratio_taches_max_mediane": 68.8,
+          "identique": true
+        },
+        {
+          "duree_s": 4.44,
+          "taches": 655,
+          "entree_mo": 106.1,
+          "lignes_lues": 20000866,
+          "shuffle_ecrit_mo": 68.6,
+          "shuffle_lu_mo": 68.9,
+          "debord_disque_mo": 19.4,
+          "tache_max_s": 0.78,
+          "tache_mediane_s": 0.01,
+          "ratio_taches_max_mediane": 78.0,
+          "identique": true
+        }
+      ],
+      "mediane_s": 6.06,
+      "min_s": 4.44,
+      "max_s": 6.19
+    },
+    "stockage_mois_naif": {
+      "serie": "seul",
+      "levier": "partitionnement",
+      "description": "Parquet partitionné par mois, petits fichiers",
+      "disposition": "parquet_mois_naif",
+      "strategie": "smj",
+      "runs": [
+        {
+          "duree_s": 4.3,
+          "taches": 655,
+          "entree_mo": 25.6,
+          "lignes_lues": 4933297,
+          "shuffle_ecrit_mo": 67.7,
+          "shuffle_lu_mo": 68.0,
+          "debord_disque_mo": 0.0,
+          "tache_max_s": 0.69,
+          "tache_mediane_s": 0.01,
+          "ratio_taches_max_mediane": 69.3,
+          "identique": true
+        },
+        {
+          "duree_s": 5.07,
+          "taches": 655,
+          "entree_mo": 25.6,
+          "lignes_lues": 4933297,
+          "shuffle_ecrit_mo": 67.7,
+          "shuffle_lu_mo": 68.0,
+          "debord_disque_mo": 19.1,
+          "tache_max_s": 1.03,
+          "tache_mediane_s": 0.01,
+          "ratio_taches_max_mediane": 79.1,
+          "identique": true
+        },
+        {
+          "duree_s": 4.35,
+          "taches": 655,
+          "entree_mo": 25.6,
+          "lignes_lues": 4933297,
+          "shuffle_ecrit_mo": 67.7,
+          "shuffle_lu_mo": 68.0,
+          "debord_disque_mo": 19.1,
+          "tache_max_s": 0.88,
+          "tache_mediane_s": 0.01,
+          "ratio_taches_max_mediane": 73.6,
+          "identique": true
+        }
+      ],
+      "mediane_s": 4.35,
+      "min_s": 4.3,
+      "max_s": 5.07
+    },
+    "stockage_mois_compact": {
+      "serie": "seul",
+      "levier": "partitionnement",
+      "description": "Parquet partitionné par mois, un fichier par mois",
+      "disposition": "parquet_mois_compact",
+      "strategie": "smj",
+      "runs": [
+        {
+          "duree_s": 4.23,
+          "taches": 655,
+          "entree_mo": 23.8,
+          "lignes_lues": 4933297,
+          "shuffle_ecrit_mo": 67.6,
+          "shuffle_lu_mo": 68.0,
+          "debord_disque_mo": 0.0,
+          "tache_max_s": 0.66,
+          "tache_mediane_s": 0.01,
+          "ratio_taches_max_mediane": 59.8,
+          "identique": true
+        },
+        {
+          "duree_s": 5.05,
+          "taches": 655,
+          "entree_mo": 23.8,
+          "lignes_lues": 4933297,
+          "shuffle_ecrit_mo": 67.6,
+          "shuffle_lu_mo": 68.0,
+          "debord_disque_mo": 19.1,
+          "tache_max_s": 1.0,
+          "tache_mediane_s": 0.01,
+          "ratio_taches_max_mediane": 77.2,
+          "identique": true
+        },
+        {
+          "duree_s": 4.42,
+          "taches": 655,
+          "entree_mo": 23.8,
+          "lignes_lues": 4933297,
+          "shuffle_ecrit_mo": 67.6,
+          "shuffle_lu_mo": 68.0,
+          "debord_disque_mo": 19.1,
+          "tache_max_s": 0.77,
+          "tache_mediane_s": 0.01,
+          "ratio_taches_max_mediane": 70.0,
+          "identique": true
+        }
+      ],
+      "mediane_s": 4.42,
+      "min_s": 4.23,
+      "max_s": 5.05
+    },
+    "shuffle_2": {
+      "serie": "seul",
+      "levier": "shuffle",
+      "description": "2 partitions de shuffle",
+      "disposition": "parquet_snappy",
+      "strategie": "smj",
+      "runs": [
+        {
+          "duree_s": 4.04,
+          "taches": 14,
+          "entree_mo": 115.8,
+          "lignes_lues": 20000866,
+          "shuffle_ecrit_mo": 79.8,
+          "shuffle_lu_mo": 79.8,
+          "debord_disque_mo": 38.9,
+          "tache_max_s": null,
+          "tache_mediane_s": null,
+          "ratio_taches_max_mediane": null,
+          "identique": true
+        },
+        {
+          "duree_s": 4.1,
+          "taches": 14,
+          "entree_mo": 115.8,
+          "lignes_lues": 20000866,
+          "shuffle_ecrit_mo": 79.8,
+          "shuffle_lu_mo": 79.8,
+          "debord_disque_mo": 58.5,
+          "tache_max_s": null,
+          "tache_mediane_s": null,
+          "ratio_taches_max_mediane": null,
+          "identique": true
+        },
+        {
+          "duree_s": 3.88,
+          "taches": 14,
+          "entree_mo": 115.8,
+          "lignes_lues": 20000866,
+          "shuffle_ecrit_mo": 79.8,
+          "shuffle_lu_mo": 79.8,
+          "debord_disque_mo": 58.5,
+          "tache_max_s": null,
+          "tache_mediane_s": null,
+          "ratio_taches_max_mediane": null,
+          "identique": true
+        }
+      ],
+      "mediane_s": 4.04,
+      "min_s": 3.88,
+      "max_s": 4.1
+    },
+    "shuffle_4": {
+      "serie": "seul",
+      "levier": "shuffle",
+      "description": "4 partitions de shuffle",
+      "disposition": "parquet_snappy",
+      "strategie": "smj",
+      "runs": [
+        {
+          "duree_s": 3.8,
+          "taches": 22,
+          "entree_mo": 115.8,
+          "lignes_lues": 20000866,
+          "shuffle_ecrit_mo": 78.6,
+          "shuffle_lu_mo": 78.7,
+          "debord_disque_mo": 0.0,
+          "tache_max_s": 1.25,
+          "tache_mediane_s": 0.83,
+          "ratio_taches_max_mediane": 1.5,
+          "identique": true
+        },
+        {
+          "duree_s": 3.63,
+          "taches": 22,
+          "entree_mo": 115.8,
+          "lignes_lues": 20000866,
+          "shuffle_ecrit_mo": 78.6,
+          "shuffle_lu_mo": 78.7,
+          "debord_disque_mo": 33.2,
+          "tache_max_s": 1.5,
+          "tache_mediane_s": 0.8,
+          "ratio_taches_max_mediane": 1.9,
+          "identique": true
+        },
+        {
+          "duree_s": 3.69,
+          "taches": 22,
+          "entree_mo": 115.8,
+          "lignes_lues": 20000866,
+          "shuffle_ecrit_mo": 78.6,
+          "shuffle_lu_mo": 78.7,
+          "debord_disque_mo": 33.2,
+          "tache_max_s": 1.55,
+          "tache_mediane_s": 0.77,
+          "ratio_taches_max_mediane": 2.0,
+          "identique": true
+        }
+      ],
+      "mediane_s": 3.69,
+      "min_s": 3.63,
+      "max_s": 3.8
+    },
+    "shuffle_8": {
+      "serie": "seul",
+      "levier": "shuffle",
+      "description": "8 partitions de shuffle",
+      "disposition": "parquet_snappy",
+      "strategie": "smj",
+      "runs": [
+        {
+          "duree_s": 2.9,
+          "taches": 38,
+          "entree_mo": 115.8,
+          "lignes_lues": 20000866,
+          "shuffle_ecrit_mo": 77.4,
+          "shuffle_lu_mo": 77.4,
+          "debord_disque_mo": 0.0,
+          "tache_max_s": 0.85,
+          "tache_mediane_s": 0.29,
+          "ratio_taches_max_mediane": 2.9,
+          "identique": true
+        },
+        {
+          "duree_s": 3.41,
+          "taches": 38,
+          "entree_mo": 115.8,
+          "lignes_lues": 20000866,
+          "shuffle_ecrit_mo": 77.4,
+          "shuffle_lu_mo": 77.4,
+          "debord_disque_mo": 19.4,
+          "tache_max_s": 1.02,
+          "tache_mediane_s": 0.35,
+          "ratio_taches_max_mediane": 2.9,
+          "identique": true
+        },
+        {
+          "duree_s": 3.4,
+          "taches": 38,
+          "entree_mo": 115.8,
+          "lignes_lues": 20000866,
+          "shuffle_ecrit_mo": 77.4,
+          "shuffle_lu_mo": 77.4,
+          "debord_disque_mo": 19.4,
+          "tache_max_s": 1.14,
+          "tache_mediane_s": 0.32,
+          "ratio_taches_max_mediane": 3.6,
+          "identique": true
+        }
+      ],
+      "mediane_s": 3.4,
+      "min_s": 2.9,
+      "max_s": 3.41
+    },
+    "shuffle_16": {
+      "serie": "seul",
+      "levier": "shuffle",
+      "description": "16 partitions de shuffle",
+      "disposition": "parquet_snappy",
+      "strategie": "smj",
+      "runs": [
+        {
+          "duree_s": 2.99,
+          "taches": 70,
+          "entree_mo": 115.8,
+          "lignes_lues": 20000866,
+          "shuffle_ecrit_mo": 75.9,
+          "shuffle_lu_mo": 75.9,
+          "debord_disque_mo": 0.0,
+          "tache_max_s": 0.82,
+          "tache_mediane_s": 0.12,
+          "ratio_taches_max_mediane": 6.7,
+          "identique": true
+        },
+        {
+          "duree_s": 2.94,
+          "taches": 70,
+          "entree_mo": 115.8,
+          "lignes_lues": 20000866,
+          "shuffle_ecrit_mo": 75.9,
+          "shuffle_lu_mo": 75.9,
+          "debord_disque_mo": 19.4,
+          "tache_max_s": 1.0,
+          "tache_mediane_s": 0.13,
+          "ratio_taches_max_mediane": 7.8,
+          "identique": true
+        },
+        {
+          "duree_s": 3.13,
+          "taches": 70,
+          "entree_mo": 115.8,
+          "lignes_lues": 20000866,
+          "shuffle_ecrit_mo": 75.9,
+          "shuffle_lu_mo": 75.9,
+          "debord_disque_mo": 19.4,
+          "tache_max_s": 0.9,
+          "tache_mediane_s": 0.14,
+          "ratio_taches_max_mediane": 6.4,
+          "identique": true
+        }
+      ],
+      "mediane_s": 2.99,
+      "min_s": 2.94,
+      "max_s": 3.13
+    },
+    "shuffle_32": {
+      "serie": "seul",
+      "levier": "shuffle",
+      "description": "32 partitions de shuffle",
+      "disposition": "parquet_snappy",
+      "strategie": "smj",
+      "runs": [
+        {
+          "duree_s": 3.36,
+          "taches": 134,
+          "entree_mo": 115.8,
+          "lignes_lues": 20000866,
+          "shuffle_ecrit_mo": 74.0,
+          "shuffle_lu_mo": 74.0,
+          "debord_disque_mo": 0.0,
+          "tache_max_s": 0.78,
+          "tache_mediane_s": 0.06,
+          "ratio_taches_max_mediane": 12.8,
+          "identique": true
+        },
+        {
+          "duree_s": 3.25,
+          "taches": 134,
+          "entree_mo": 115.8,
+          "lignes_lues": 20000866,
+          "shuffle_ecrit_mo": 74.0,
+          "shuffle_lu_mo": 74.0,
+          "debord_disque_mo": 19.4,
+          "tache_max_s": 0.97,
+          "tache_mediane_s": 0.06,
+          "ratio_taches_max_mediane": 16.0,
+          "identique": true
+        },
+        {
+          "duree_s": 3.74,
+          "taches": 134,
+          "entree_mo": 115.8,
+          "lignes_lues": 20000866,
+          "shuffle_ecrit_mo": 74.0,
+          "shuffle_lu_mo": 74.0,
+          "debord_disque_mo": 19.4,
+          "tache_max_s": 1.21,
+          "tache_mediane_s": 0.07,
+          "ratio_taches_max_mediane": 17.6,
+          "identique": true
+        }
+      ],
+      "mediane_s": 3.36,
+      "min_s": 3.25,
+      "max_s": 3.74
+    },
+    "shuffle_64": {
+      "serie": "seul",
+      "levier": "shuffle",
+      "description": "64 partitions de shuffle",
+      "disposition": "parquet_snappy",
+      "strategie": "smj",
+      "runs": [
+        {
+          "duree_s": 3.89,
+          "taches": 248,
+          "entree_mo": 115.8,
+          "lignes_lues": 20000866,
+          "shuffle_ecrit_mo": 71.7,
+          "shuffle_lu_mo": 71.9,
+          "debord_disque_mo": 0.0,
+          "tache_max_s": 0.75,
+          "tache_mediane_s": 0.03,
+          "ratio_taches_max_mediane": 24.9,
+          "identique": true
+        },
+        {
+          "duree_s": 3.66,
+          "taches": 248,
+          "entree_mo": 115.8,
+          "lignes_lues": 20000866,
+          "shuffle_ecrit_mo": 71.7,
+          "shuffle_lu_mo": 71.9,
+          "debord_disque_mo": 19.4,
+          "tache_max_s": 0.85,
+          "tache_mediane_s": 0.03,
+          "ratio_taches_max_mediane": 25.1,
+          "identique": true
+        },
+        {
+          "duree_s": 4.0,
+          "taches": 248,
+          "entree_mo": 115.8,
+          "lignes_lues": 20000866,
+          "shuffle_ecrit_mo": 71.7,
+          "shuffle_lu_mo": 71.9,
+          "debord_disque_mo": 19.4,
+          "tache_max_s": 0.9,
+          "tache_mediane_s": 0.04,
+          "ratio_taches_max_mediane": 24.2,
+          "identique": true
+        }
+      ],
+      "mediane_s": 3.89,
+      "min_s": 3.66,
+      "max_s": 4.0
+    },
+    "shuffle_200": {
+      "serie": "seul",
+      "levier": "shuffle",
+      "description": "200 partitions de shuffle",
+      "disposition": "parquet_snappy",
+      "strategie": "smj",
+      "runs": [
+        {
+          "duree_s": 4.1,
+          "taches": 656,
+          "entree_mo": 115.8,
+          "lignes_lues": 20000866,
+          "shuffle_ecrit_mo": 68.6,
+          "shuffle_lu_mo": 68.9,
+          "debord_disque_mo": 0.0,
+          "tache_max_s": 0.6,
+          "tache_mediane_s": 0.01,
+          "ratio_taches_max_mediane": 60.4,
+          "identique": true
+        },
+        {
+          "duree_s": 4.79,
+          "taches": 656,
+          "entree_mo": 115.8,
+          "lignes_lues": 20000866,
+          "shuffle_ecrit_mo": 68.6,
+          "shuffle_lu_mo": 68.9,
+          "debord_disque_mo": 19.4,
+          "tache_max_s": 0.83,
+          "tache_mediane_s": 0.01,
+          "ratio_taches_max_mediane": 69.6,
+          "identique": true
+        },
+        {
+          "duree_s": 5.12,
+          "taches": 656,
+          "entree_mo": 115.8,
+          "lignes_lues": 20000866,
+          "shuffle_ecrit_mo": 68.6,
+          "shuffle_lu_mo": 68.9,
+          "debord_disque_mo": 19.4,
+          "tache_max_s": 0.83,
+          "tache_mediane_s": 0.01,
+          "ratio_taches_max_mediane": 63.8,
+          "identique": true
+        }
+      ],
+      "mediane_s": 4.79,
+      "min_s": 4.1,
+      "max_s": 5.12
+    },
+    "aqe_coalesce": {
+      "serie": "seul",
+      "levier": "shuffle",
+      "description": "AQE regroupe seul les 200 partitions",
+      "disposition": "parquet_snappy",
+      "strategie": "smj",
+      "runs": [
+        {
+          "duree_s": 2.71,
+          "taches": 12,
+          "entree_mo": 115.8,
+          "lignes_lues": 20000866,
+          "shuffle_ecrit_mo": 68.2,
+          "shuffle_lu_mo": 68.3,
+          "debord_disque_mo": 0.0,
+          "tache_max_s": null,
+          "tache_mediane_s": null,
+          "ratio_taches_max_mediane": null,
+          "identique": true
+        },
+        {
+          "duree_s": 3.08,
+          "taches": 12,
+          "entree_mo": 115.8,
+          "lignes_lues": 20000866,
+          "shuffle_ecrit_mo": 68.2,
+          "shuffle_lu_mo": 68.3,
+          "debord_disque_mo": 39.0,
+          "tache_max_s": null,
+          "tache_mediane_s": null,
+          "ratio_taches_max_mediane": null,
+          "identique": true
+        },
+        {
+          "duree_s": 2.96,
+          "taches": 12,
+          "entree_mo": 115.8,
+          "lignes_lues": 20000866,
+          "shuffle_ecrit_mo": 68.2,
+          "shuffle_lu_mo": 68.3,
+          "debord_disque_mo": 39.0,
+          "tache_max_s": null,
+          "tache_mediane_s": null,
+          "ratio_taches_max_mediane": null,
+          "identique": true
+        }
+      ],
+      "mediane_s": 2.96,
+      "min_s": 2.71,
+      "max_s": 3.08
+    },
+    "skew_broadcast": {
+      "serie": "seul",
+      "levier": "skew",
+      "description": "Méthode 1 : broadcast de la table de versions",
+      "disposition": "parquet_snappy",
+      "strategie": "broadcast",
+      "runs": [
+        {
+          "duree_s": 4.16,
+          "taches": 656,
+          "entree_mo": 115.8,
+          "lignes_lues": 20000866,
+          "shuffle_ecrit_mo": 1.3,
+          "shuffle_lu_mo": 1.6,
+          "debord_disque_mo": 0.0,
+          "tache_max_s": 1.03,
+          "tache_mediane_s": 0.99,
+          "ratio_taches_max_mediane": 1.0,
+          "identique": true
+        },
+        {
+          "duree_s": 3.83,
+          "taches": 656,
+          "entree_mo": 115.8,
+          "lignes_lues": 20000866,
+          "shuffle_ecrit_mo": 1.3,
+          "shuffle_lu_mo": 1.6,
+          "debord_disque_mo": 0.0,
+          "tache_max_s": 0.94,
+          "tache_mediane_s": 0.86,
+          "ratio_taches_max_mediane": 1.1,
+          "identique": true
+        },
+        {
+          "duree_s": 3.45,
+          "taches": 656,
+          "entree_mo": 115.8,
+          "lignes_lues": 20000866,
+          "shuffle_ecrit_mo": 1.3,
+          "shuffle_lu_mo": 1.6,
+          "debord_disque_mo": 0.0,
+          "tache_max_s": 0.88,
+          "tache_mediane_s": 0.81,
+          "ratio_taches_max_mediane": 1.1,
+          "identique": true
+        }
+      ],
+      "mediane_s": 3.83,
+      "min_s": 3.45,
+      "max_s": 4.16
+    },
+    "skew_salage": {
+      "serie": "seul",
+      "levier": "skew",
+      "description": "Méthode 2 : salage de la clé chaude",
+      "disposition": "parquet_snappy",
+      "strategie": "salage",
+      "runs": [
+        {
+          "duree_s": 6.46,
+          "taches": 856,
+          "entree_mo": 115.8,
+          "lignes_lues": 20000866,
+          "shuffle_ecrit_mo": 73.4,
+          "shuffle_lu_mo": 73.8,
+          "debord_disque_mo": 0.0,
+          "tache_max_s": 0.07,
+          "tache_mediane_s": 0.01,
+          "ratio_taches_max_mediane": 4.9,
+          "identique": true
+        },
+        {
+          "duree_s": 6.48,
+          "taches": 856,
+          "entree_mo": 115.8,
+          "lignes_lues": 20000866,
+          "shuffle_ecrit_mo": 73.4,
+          "shuffle_lu_mo": 73.8,
+          "debord_disque_mo": 0.0,
+          "tache_max_s": 0.08,
+          "tache_mediane_s": 0.02,
+          "ratio_taches_max_mediane": 4.9,
+          "identique": true
+        },
+        {
+          "duree_s": 5.57,
+          "taches": 856,
+          "entree_mo": 115.8,
+          "lignes_lues": 20000866,
+          "shuffle_ecrit_mo": 73.4,
+          "shuffle_lu_mo": 73.8,
+          "debord_disque_mo": 0.0,
+          "tache_max_s": 0.08,
+          "tache_mediane_s": 0.02,
+          "ratio_taches_max_mediane": 5.2,
+          "identique": true
+        }
+      ],
+      "mediane_s": 6.46,
+      "min_s": 5.57,
+      "max_s": 6.48
+    },
+    "skew_aqe": {
+      "serie": "seul",
+      "levier": "skew",
+      "description": "Méthode 3 : AQE, réglages par défaut (ne s'applique pas ici, voir le plan)",
+      "disposition": "parquet_snappy",
+      "strategie": "smj",
+      "runs": [
+        {
+          "duree_s": 5.12,
+          "taches": 656,
+          "entree_mo": 115.8,
+          "lignes_lues": 20000866,
+          "shuffle_ecrit_mo": 68.6,
+          "shuffle_lu_mo": 68.9,
+          "debord_disque_mo": 0.0,
+          "tache_max_s": 0.7,
+          "tache_mediane_s": 0.01,
+          "ratio_taches_max_mediane": 63.5,
+          "identique": true
+        },
+        {
+          "duree_s": 5.13,
+          "taches": 656,
+          "entree_mo": 115.8,
+          "lignes_lues": 20000866,
+          "shuffle_ecrit_mo": 68.6,
+          "shuffle_lu_mo": 68.9,
+          "debord_disque_mo": 19.4,
+          "tache_max_s": 0.92,
+          "tache_mediane_s": 0.01,
+          "ratio_taches_max_mediane": 76.2,
+          "identique": true
+        },
+        {
+          "duree_s": 4.33,
+          "taches": 656,
+          "entree_mo": 115.8,
+          "lignes_lues": 20000866,
+          "shuffle_ecrit_mo": 68.6,
+          "shuffle_lu_mo": 68.9,
+          "debord_disque_mo": 19.4,
+          "tache_max_s": 0.75,
+          "tache_mediane_s": 0.01,
+          "ratio_taches_max_mediane": 68.1,
+          "identique": true
+        }
+      ],
+      "mediane_s": 5.12,
+      "min_s": 4.33,
+      "max_s": 5.13
+    },
+    "cumul_broadcast": {
+      "serie": "cumul",
+      "levier": "cumul",
+      "description": "+ broadcast (sur Parquet partitionné)",
+      "disposition": "parquet_mois_compact",
+      "strategie": "broadcast",
+      "runs": [
+        {
+          "duree_s": 3.33,
+          "taches": 655,
+          "entree_mo": 23.8,
+          "lignes_lues": 4933297,
+          "shuffle_ecrit_mo": 1.0,
+          "shuffle_lu_mo": 1.4,
+          "debord_disque_mo": 0.0,
+          "tache_max_s": null,
+          "tache_mediane_s": null,
+          "ratio_taches_max_mediane": null,
+          "identique": true
+        },
+        {
+          "duree_s": 4.67,
+          "taches": 655,
+          "entree_mo": 23.8,
+          "lignes_lues": 4933297,
+          "shuffle_ecrit_mo": 1.0,
+          "shuffle_lu_mo": 1.4,
+          "debord_disque_mo": 0.0,
+          "tache_max_s": null,
+          "tache_mediane_s": null,
+          "ratio_taches_max_mediane": null,
+          "identique": true
+        },
+        {
+          "duree_s": 3.64,
+          "taches": 655,
+          "entree_mo": 23.8,
+          "lignes_lues": 4933297,
+          "shuffle_ecrit_mo": 1.0,
+          "shuffle_lu_mo": 1.4,
+          "debord_disque_mo": 0.0,
+          "tache_max_s": null,
+          "tache_mediane_s": null,
+          "ratio_taches_max_mediane": null,
+          "identique": true
+        }
+      ],
+      "mediane_s": 3.64,
+      "min_s": 3.33,
+      "max_s": 4.67
+    },
+    "cumul_shuffle": {
+      "serie": "cumul",
+      "levier": "cumul",
+      "description": "+ 16 partitions de shuffle",
+      "disposition": "parquet_mois_compact",
+      "strategie": "broadcast",
+      "runs": [
+        {
+          "duree_s": 1.82,
+          "taches": 69,
+          "entree_mo": 23.8,
+          "lignes_lues": 4933297,
+          "shuffle_ecrit_mo": 0.6,
+          "shuffle_lu_mo": 0.6,
+          "debord_disque_mo": 0.0,
+          "tache_max_s": null,
+          "tache_mediane_s": null,
+          "ratio_taches_max_mediane": null,
+          "identique": true
+        },
+        {
+          "duree_s": 1.87,
+          "taches": 69,
+          "entree_mo": 23.8,
+          "lignes_lues": 4933297,
+          "shuffle_ecrit_mo": 0.6,
+          "shuffle_lu_mo": 0.6,
+          "debord_disque_mo": 0.0,
+          "tache_max_s": null,
+          "tache_mediane_s": null,
+          "ratio_taches_max_mediane": null,
+          "identique": true
+        },
+        {
+          "duree_s": 1.81,
+          "taches": 69,
+          "entree_mo": 23.8,
+          "lignes_lues": 4933297,
+          "shuffle_ecrit_mo": 0.6,
+          "shuffle_lu_mo": 0.6,
+          "debord_disque_mo": 0.0,
+          "tache_max_s": null,
+          "tache_mediane_s": null,
+          "ratio_taches_max_mediane": null,
+          "identique": true
+        }
+      ],
+      "mediane_s": 1.82,
+      "min_s": 1.81,
+      "max_s": 1.87
+    },
+    "optimise": {
+      "serie": "cumul",
+      "levier": "cumul",
+      "description": "version optimisée (+ AQE)",
+      "disposition": "parquet_mois_compact_zstd",
+      "strategie": "broadcast",
+      "runs": [
+        {
+          "duree_s": 1.68,
+          "taches": 9,
+          "entree_mo": 21.6,
+          "lignes_lues": 4933297,
+          "shuffle_ecrit_mo": 0.5,
+          "shuffle_lu_mo": 0.6,
+          "debord_disque_mo": 0.0,
+          "tache_max_s": null,
+          "tache_mediane_s": null,
+          "ratio_taches_max_mediane": null,
+          "identique": true
+        },
+        {
+          "duree_s": 1.98,
+          "taches": 9,
+          "entree_mo": 21.6,
+          "lignes_lues": 4933297,
+          "shuffle_ecrit_mo": 0.5,
+          "shuffle_lu_mo": 0.6,
+          "debord_disque_mo": 0.0,
+          "tache_max_s": null,
+          "tache_mediane_s": null,
+          "ratio_taches_max_mediane": null,
+          "identique": true
+        },
+        {
+          "duree_s": 1.85,
+          "taches": 9,
+          "entree_mo": 21.6,
+          "lignes_lues": 4933297,
+          "shuffle_ecrit_mo": 0.5,
+          "shuffle_lu_mo": 0.6,
+          "debord_disque_mo": 0.0,
+          "tache_max_s": null,
+          "tache_mediane_s": null,
+          "ratio_taches_max_mediane": null,
+          "identique": true
+        }
+      ],
+      "mediane_s": 1.85,
+      "min_s": 1.68,
+      "max_s": 1.98
+    },
+    "cache_non_3_sorties": {
+      "serie": "cache",
+      "levier": "cache",
+      "description": "base bon marché, 3 calculs, sans cache",
+      "disposition": "parquet_snappy",
+      "strategie": "broadcast",
+      "runs": [
+        {
+          "duree_s": 5.09,
+          "taches": 155,
+          "entree_mo": 328.2,
+          "lignes_lues": 60002598,
+          "shuffle_ecrit_mo": 0.8,
+          "shuffle_lu_mo": 0.8,
+          "debord_disque_mo": 0.0,
+          "tache_max_s": 0.79,
+          "tache_mediane_s": 0.75,
+          "ratio_taches_max_mediane": 1.0,
+          "identique": true
+        },
+        {
+          "duree_s": 5.08,
+          "taches": 155,
+          "entree_mo": 328.2,
+          "lignes_lues": 60002598,
+          "shuffle_ecrit_mo": 0.8,
+          "shuffle_lu_mo": 0.8,
+          "debord_disque_mo": 0.0,
+          "tache_max_s": 0.85,
+          "tache_mediane_s": 0.81,
+          "ratio_taches_max_mediane": 1.0,
+          "identique": true
+        },
+        {
+          "duree_s": 5.07,
+          "taches": 155,
+          "entree_mo": 328.2,
+          "lignes_lues": 60002598,
+          "shuffle_ecrit_mo": 0.8,
+          "shuffle_lu_mo": 0.8,
+          "debord_disque_mo": 0.0,
+          "tache_max_s": 0.87,
+          "tache_mediane_s": 0.82,
+          "ratio_taches_max_mediane": 1.1,
+          "identique": true
+        }
+      ],
+      "mediane_s": 5.08,
+      "min_s": 5.07,
+      "max_s": 5.09
+    },
+    "cache_oui_3_sorties": {
+      "serie": "cache",
+      "levier": "cache",
+      "description": "base bon marché, 3 calculs, avec cache",
+      "disposition": "parquet_snappy",
+      "strategie": "broadcast",
+      "runs": [
+        {
+          "duree_s": 10.24,
+          "taches": 153,
+          "entree_mo": 426.0,
+          "lignes_lues": 20001810,
+          "shuffle_ecrit_mo": 0.8,
+          "shuffle_lu_mo": 0.8,
+          "debord_disque_mo": 0.0,
+          "tache_max_s": 4.03,
+          "tache_mediane_s": 4.03,
+          "ratio_taches_max_mediane": 1.0,
+          "identique": true
+        },
+        {
+          "duree_s": 9.24,
+          "taches": 153,
+          "entree_mo": 426.0,
+          "lignes_lues": 20001810,
+          "shuffle_ecrit_mo": 0.8,
+          "shuffle_lu_mo": 0.8,
+          "debord_disque_mo": 0.0,
+          "tache_max_s": 3.75,
+          "tache_mediane_s": 3.73,
+          "ratio_taches_max_mediane": 1.0,
+          "identique": true
+        },
+        {
+          "duree_s": 9.35,
+          "taches": 153,
+          "entree_mo": 426.0,
+          "lignes_lues": 20001810,
+          "shuffle_ecrit_mo": 0.8,
+          "shuffle_lu_mo": 0.8,
+          "debord_disque_mo": 0.0,
+          "tache_max_s": 3.81,
+          "tache_mediane_s": 3.76,
+          "ratio_taches_max_mediane": 1.0,
+          "identique": true
+        }
+      ],
+      "mediane_s": 9.35,
+      "min_s": 9.24,
+      "max_s": 10.24
+    },
+    "cache_non_1_sortie": {
+      "serie": "cache",
+      "levier": "cache",
+      "description": "base bon marché, 1 seul calcul, sans cache",
+      "disposition": "parquet_snappy",
+      "strategie": "broadcast",
+      "runs": [
+        {
+          "duree_s": 2.26,
+          "taches": 70,
+          "entree_mo": 115.8,
+          "lignes_lues": 20000866,
+          "shuffle_ecrit_mo": 0.8,
+          "shuffle_lu_mo": 0.8,
+          "debord_disque_mo": 0.0,
+          "tache_max_s": 0.8,
+          "tache_mediane_s": 0.79,
+          "ratio_taches_max_mediane": 1.0,
+          "identique": true
+        },
+        {
+          "duree_s": 2.0,
+          "taches": 70,
+          "entree_mo": 115.8,
+          "lignes_lues": 20000866,
+          "shuffle_ecrit_mo": 0.8,
+          "shuffle_lu_mo": 0.8,
+          "debord_disque_mo": 0.0,
+          "tache_max_s": 0.79,
+          "tache_mediane_s": 0.74,
+          "ratio_taches_max_mediane": 1.1,
+          "identique": true
+        },
+        {
+          "duree_s": 2.08,
+          "taches": 70,
+          "entree_mo": 115.8,
+          "lignes_lues": 20000866,
+          "shuffle_ecrit_mo": 0.8,
+          "shuffle_lu_mo": 0.8,
+          "debord_disque_mo": 0.0,
+          "tache_max_s": 0.82,
+          "tache_mediane_s": 0.81,
+          "ratio_taches_max_mediane": 1.0,
+          "identique": true
+        }
+      ],
+      "mediane_s": 2.08,
+      "min_s": 2.0,
+      "max_s": 2.26
+    },
+    "cache_oui_1_sortie": {
+      "serie": "cache",
+      "levier": "cache",
+      "description": "base bon marché, 1 seul calcul, avec cache (inutile)",
+      "disposition": "parquet_snappy",
+      "strategie": "broadcast",
+      "runs": [
+        {
+          "duree_s": 7.56,
+          "taches": 70,
+          "entree_mo": 210.1,
+          "lignes_lues": 20000866,
+          "shuffle_ecrit_mo": 0.8,
+          "shuffle_lu_mo": 0.8,
+          "debord_disque_mo": 0.0,
+          "tache_max_s": 3.6,
+          "tache_mediane_s": 3.52,
+          "ratio_taches_max_mediane": 1.0,
+          "identique": true
+        },
+        {
+          "duree_s": 8.32,
+          "taches": 70,
+          "entree_mo": 210.1,
+          "lignes_lues": 20000866,
+          "shuffle_ecrit_mo": 0.8,
+          "shuffle_lu_mo": 0.8,
+          "debord_disque_mo": 0.0,
+          "tache_max_s": 4.02,
+          "tache_mediane_s": 3.86,
+          "ratio_taches_max_mediane": 1.0,
+          "identique": true
+        },
+        {
+          "duree_s": 7.68,
+          "taches": 70,
+          "entree_mo": 210.1,
+          "lignes_lues": 20000866,
+          "shuffle_ecrit_mo": 0.8,
+          "shuffle_lu_mo": 0.8,
+          "debord_disque_mo": 0.0,
+          "tache_max_s": 3.65,
+          "tache_mediane_s": 3.64,
+          "ratio_taches_max_mediane": 1.0,
+          "identique": true
+        }
+      ],
+      "mediane_s": 7.68,
+      "min_s": 7.56,
+      "max_s": 8.32
+    },
+    "skew_aqe_force": {
+      "serie": "seul",
+      "levier": "skew",
+      "description": "Méthode 3 bis : AQE forcé à découper (forceOptimizeSkewedJoin)",
+      "disposition": "parquet_snappy",
+      "strategie": "smj",
+      "runs": [
+        {
+          "duree_s": 5.76,
+          "taches": 859,
+          "entree_mo": 115.8,
+          "lignes_lues": 20000866,
+          "shuffle_ecrit_mo": 69.3,
+          "shuffle_lu_mo": 69.7,
+          "debord_disque_mo": 0.0,
+          "tache_max_s": 0.18,
+          "tache_mediane_s": 0.01,
+          "ratio_taches_max_mediane": 13.6,
+          "identique": true
+        },
+        {
+          "duree_s": 6.25,
+          "taches": 859,
+          "entree_mo": 115.8,
+          "lignes_lues": 20000866,
+          "shuffle_ecrit_mo": 69.3,
+          "shuffle_lu_mo": 69.7,
+          "debord_disque_mo": 0.0,
+          "tache_max_s": 0.2,
+          "tache_mediane_s": 0.01,
+          "ratio_taches_max_mediane": 13.5,
+          "identique": true
+        },
+        {
+          "duree_s": 5.55,
+          "taches": 859,
+          "entree_mo": 115.8,
+          "lignes_lues": 20000866,
+          "shuffle_ecrit_mo": 69.3,
+          "shuffle_lu_mo": 69.7,
+          "debord_disque_mo": 0.0,
+          "tache_max_s": 0.19,
+          "tache_mediane_s": 0.01,
+          "ratio_taches_max_mediane": 14.8,
+          "identique": true
+        }
+      ],
+      "mediane_s": 5.76,
+      "min_s": 5.55,
+      "max_s": 6.25
+    },
+    "cumul_compression": {
+      "serie": "cumul",
+      "levier": "cumul",
+      "description": "+ compression zstd",
+      "disposition": "parquet_mois_compact_zstd",
+      "strategie": "broadcast",
+      "runs": [
+        {
+          "duree_s": 1.85,
+          "taches": 69,
+          "entree_mo": 21.6,
+          "lignes_lues": 4933297,
+          "shuffle_ecrit_mo": 0.6,
+          "shuffle_lu_mo": 0.6,
+          "debord_disque_mo": 0.0,
+          "tache_max_s": null,
+          "tache_mediane_s": null,
+          "ratio_taches_max_mediane": null,
+          "identique": true
+        },
+        {
+          "duree_s": 1.86,
+          "taches": 69,
+          "entree_mo": 21.6,
+          "lignes_lues": 4933297,
+          "shuffle_ecrit_mo": 0.6,
+          "shuffle_lu_mo": 0.6,
+          "debord_disque_mo": 0.0,
+          "tache_max_s": null,
+          "tache_mediane_s": null,
+          "ratio_taches_max_mediane": null,
+          "identique": true
+        },
+        {
+          "duree_s": 2.26,
+          "taches": 69,
+          "entree_mo": 21.6,
+          "lignes_lues": 4933297,
+          "shuffle_ecrit_mo": 0.6,
+          "shuffle_lu_mo": 0.6,
+          "debord_disque_mo": 0.0,
+          "tache_max_s": null,
+          "tache_mediane_s": null,
+          "ratio_taches_max_mediane": null,
+          "identique": true
+        }
+      ],
+      "mediane_s": 1.86,
+      "min_s": 1.85,
+      "max_s": 2.26
+    },
+    "retrait_format": {
+      "serie": "retrait",
+      "levier": "format",
+      "description": "optimisée, mais en CSV (schéma explicite)",
+      "disposition": "csv_schema",
+      "strategie": "broadcast",
+      "runs": [
+        {
+          "duree_s": 12.99,
+          "taches": 40,
+          "entree_mo": 1772.4,
+          "lignes_lues": 4687946,
+          "shuffle_ecrit_mo": 5.6,
+          "shuffle_lu_mo": 5.6,
+          "debord_disque_mo": 0.0,
+          "tache_max_s": 1.09,
+          "tache_mediane_s": 0.73,
+          "ratio_taches_max_mediane": 1.5,
+          "identique": true
+        },
+        {
+          "duree_s": 13.14,
+          "taches": 40,
+          "entree_mo": 1772.4,
+          "lignes_lues": 4687946,
+          "shuffle_ecrit_mo": 5.6,
+          "shuffle_lu_mo": 5.6,
+          "debord_disque_mo": 0.0,
+          "tache_max_s": 0.86,
+          "tache_mediane_s": 0.76,
+          "ratio_taches_max_mediane": 1.1,
+          "identique": true
+        },
+        {
+          "duree_s": 13.53,
+          "taches": 40,
+          "entree_mo": 1772.4,
+          "lignes_lues": 4687946,
+          "shuffle_ecrit_mo": 5.6,
+          "shuffle_lu_mo": 5.6,
+          "debord_disque_mo": 0.0,
+          "tache_max_s": 0.95,
+          "tache_mediane_s": 0.74,
+          "ratio_taches_max_mediane": 1.3,
+          "identique": true
+        }
+      ],
+      "mediane_s": 13.14,
+      "min_s": 12.99,
+      "max_s": 13.53
+    },
+    "retrait_partitionnement": {
+      "serie": "retrait",
+      "levier": "partitionnement",
+      "description": "optimisée, mais sans partitionnement par mois",
+      "disposition": "parquet_zstd",
+      "strategie": "broadcast",
+      "runs": [
+        {
+          "duree_s": 2.34,
+          "taches": 9,
+          "entree_mo": 106.1,
+          "lignes_lues": 20000866,
+          "shuffle_ecrit_mo": 0.5,
+          "shuffle_lu_mo": 0.6,
+          "debord_disque_mo": 0.0,
+          "tache_max_s": null,
+          "tache_mediane_s": null,
+          "ratio_taches_max_mediane": null,
+          "identique": true
+        },
+        {
+          "duree_s": 2.58,
+          "taches": 9,
+          "entree_mo": 106.1,
+          "lignes_lues": 20000866,
+          "shuffle_ecrit_mo": 0.5,
+          "shuffle_lu_mo": 0.6,
+          "debord_disque_mo": 0.0,
+          "tache_max_s": null,
+          "tache_mediane_s": null,
+          "ratio_taches_max_mediane": null,
+          "identique": true
+        },
+        {
+          "duree_s": 2.65,
+          "taches": 9,
+          "entree_mo": 106.1,
+          "lignes_lues": 20000866,
+          "shuffle_ecrit_mo": 0.5,
+          "shuffle_lu_mo": 0.6,
+          "debord_disque_mo": 0.0,
+          "tache_max_s": null,
+          "tache_mediane_s": null,
+          "ratio_taches_max_mediane": null,
+          "identique": true
+        }
+      ],
+      "mediane_s": 2.58,
+      "min_s": 2.34,
+      "max_s": 2.65
+    },
+    "retrait_broadcast": {
+      "serie": "retrait",
+      "levier": "skew",
+      "description": "optimisée, mais jointure sort-merge (skew non corrigé)",
+      "disposition": "parquet_mois_compact_zstd",
+      "strategie": "smj",
+      "runs": [
+        {
+          "duree_s": 3.0,
+          "taches": 11,
+          "entree_mo": 21.6,
+          "lignes_lues": 4933297,
+          "shuffle_ecrit_mo": 74.9,
+          "shuffle_lu_mo": 74.9,
+          "debord_disque_mo": 19.2,
+          "tache_max_s": null,
+          "tache_mediane_s": null,
+          "ratio_taches_max_mediane": null,
+          "identique": true
+        },
+        {
+          "duree_s": 2.89,
+          "taches": 11,
+          "entree_mo": 21.6,
+          "lignes_lues": 4933297,
+          "shuffle_ecrit_mo": 74.9,
+          "shuffle_lu_mo": 74.9,
+          "debord_disque_mo": 27.0,
+          "tache_max_s": null,
+          "tache_mediane_s": null,
+          "ratio_taches_max_mediane": null,
+          "identique": true
+        },
+        {
+          "duree_s": 3.14,
+          "taches": 11,
+          "entree_mo": 21.6,
+          "lignes_lues": 4933297,
+          "shuffle_ecrit_mo": 74.9,
+          "shuffle_lu_mo": 74.9,
+          "debord_disque_mo": 27.0,
+          "tache_max_s": null,
+          "tache_mediane_s": null,
+          "ratio_taches_max_mediane": null,
+          "identique": true
+        }
+      ],
+      "mediane_s": 3.0,
+      "min_s": 2.89,
+      "max_s": 3.14
+    },
+    "retrait_shuffle": {
+      "serie": "retrait",
+      "levier": "shuffle",
+      "description": "optimisée, mais 200 partitions de shuffle",
+      "disposition": "parquet_mois_compact_zstd",
+      "strategie": "broadcast",
+      "runs": [
+        {
+          "duree_s": 1.86,
+          "taches": 9,
+          "entree_mo": 21.6,
+          "lignes_lues": 4933297,
+          "shuffle_ecrit_mo": 0.7,
+          "shuffle_lu_mo": 0.7,
+          "debord_disque_mo": 0.0,
+          "tache_max_s": null,
+          "tache_mediane_s": null,
+          "ratio_taches_max_mediane": null,
+          "identique": true
+        },
+        {
+          "duree_s": 1.79,
+          "taches": 9,
+          "entree_mo": 21.6,
+          "lignes_lues": 4933297,
+          "shuffle_ecrit_mo": 0.7,
+          "shuffle_lu_mo": 0.7,
+          "debord_disque_mo": 0.0,
+          "tache_max_s": null,
+          "tache_mediane_s": null,
+          "ratio_taches_max_mediane": null,
+          "identique": true
+        },
+        {
+          "duree_s": 1.76,
+          "taches": 9,
+          "entree_mo": 21.6,
+          "lignes_lues": 4933297,
+          "shuffle_ecrit_mo": 0.7,
+          "shuffle_lu_mo": 0.7,
+          "debord_disque_mo": 0.0,
+          "tache_max_s": null,
+          "tache_mediane_s": null,
+          "ratio_taches_max_mediane": null,
+          "identique": true
+        }
+      ],
+      "mediane_s": 1.79,
+      "min_s": 1.76,
+      "max_s": 1.86
+    },
+    "retrait_compression": {
+      "serie": "retrait",
+      "levier": "compression",
+      "description": "optimisée, mais compression snappy",
+      "disposition": "parquet_mois_compact",
+      "strategie": "broadcast",
+      "runs": [
+        {
+          "duree_s": 1.63,
+          "taches": 9,
+          "entree_mo": 23.8,
+          "lignes_lues": 4933297,
+          "shuffle_ecrit_mo": 0.5,
+          "shuffle_lu_mo": 0.6,
+          "debord_disque_mo": 0.0,
+          "tache_max_s": null,
+          "tache_mediane_s": null,
+          "ratio_taches_max_mediane": null,
+          "identique": true
+        },
+        {
+          "duree_s": 1.84,
+          "taches": 9,
+          "entree_mo": 23.8,
+          "lignes_lues": 4933297,
+          "shuffle_ecrit_mo": 0.5,
+          "shuffle_lu_mo": 0.6,
+          "debord_disque_mo": 0.0,
+          "tache_max_s": null,
+          "tache_mediane_s": null,
+          "ratio_taches_max_mediane": null,
+          "identique": true
+        },
+        {
+          "duree_s": 1.68,
+          "taches": 9,
+          "entree_mo": 23.8,
+          "lignes_lues": 4933297,
+          "shuffle_ecrit_mo": 0.5,
+          "shuffle_lu_mo": 0.6,
+          "debord_disque_mo": 0.0,
+          "tache_max_s": null,
+          "tache_mediane_s": null,
+          "ratio_taches_max_mediane": null,
+          "identique": true
+        }
+      ],
+      "mediane_s": 1.68,
+      "min_s": 1.63,
+      "max_s": 1.84
+    },
+    "retrait_aqe": {
+      "serie": "retrait",
+      "levier": "aqe",
+      "description": "optimisée, mais sans AQE",
+      "disposition": "parquet_mois_compact_zstd",
+      "strategie": "broadcast",
+      "runs": [
+        {
+          "duree_s": 1.78,
+          "taches": 69,
+          "entree_mo": 21.6,
+          "lignes_lues": 4933297,
+          "shuffle_ecrit_mo": 0.6,
+          "shuffle_lu_mo": 0.6,
+          "debord_disque_mo": 0.0,
+          "tache_max_s": null,
+          "tache_mediane_s": null,
+          "ratio_taches_max_mediane": null,
+          "identique": true
+        },
+        {
+          "duree_s": 1.8,
+          "taches": 69,
+          "entree_mo": 21.6,
+          "lignes_lues": 4933297,
+          "shuffle_ecrit_mo": 0.6,
+          "shuffle_lu_mo": 0.6,
+          "debord_disque_mo": 0.0,
+          "tache_max_s": null,
+          "tache_mediane_s": null,
+          "ratio_taches_max_mediane": null,
+          "identique": true
+        },
+        {
+          "duree_s": 1.85,
+          "taches": 69,
+          "entree_mo": 21.6,
+          "lignes_lues": 4933297,
+          "shuffle_ecrit_mo": 0.6,
+          "shuffle_lu_mo": 0.6,
+          "debord_disque_mo": 0.0,
+          "tache_max_s": null,
+          "tache_mediane_s": null,
+          "ratio_taches_max_mediane": null,
+          "identique": true
+        }
+      ],
+      "mediane_s": 1.8,
+      "min_s": 1.78,
+      "max_s": 1.85
+    },
+    "cache_csv_non_3_sorties": {
+      "serie": "cache",
+      "levier": "cache",
+      "description": "base coûteuse, 3 calculs, sans cache",
+      "disposition": "csv_schema",
+      "strategie": "broadcast",
+      "runs": [
+        {
+          "duree_s": 36.39,
+          "taches": 244,
+          "entree_mo": 5317.3,
+          "lignes_lues": 14063838,
+          "shuffle_ecrit_mo": 5.7,
+          "shuffle_lu_mo": 5.7,
+          "debord_disque_mo": 0.0,
+          "tache_max_s": 1.03,
+          "tache_mediane_s": 0.7,
+          "ratio_taches_max_mediane": 1.5,
+          "identique": true
+        },
+        {
+          "duree_s": 36.41,
+          "taches": 244,
+          "entree_mo": 5317.3,
+          "lignes_lues": 14063838,
+          "shuffle_ecrit_mo": 5.7,
+          "shuffle_lu_mo": 5.7,
+          "debord_disque_mo": 0.0,
+          "tache_max_s": 0.89,
+          "tache_mediane_s": 0.71,
+          "ratio_taches_max_mediane": 1.2,
+          "identique": true
+        },
+        {
+          "duree_s": 38.41,
+          "taches": 244,
+          "entree_mo": 5317.3,
+          "lignes_lues": 14063838,
+          "shuffle_ecrit_mo": 5.7,
+          "shuffle_lu_mo": 5.7,
+          "debord_disque_mo": 0.0,
+          "tache_max_s": 1.1,
+          "tache_mediane_s": 0.78,
+          "ratio_taches_max_mediane": 1.4,
+          "identique": true
+        }
+      ],
+      "mediane_s": 36.41,
+      "min_s": 36.39,
+      "max_s": 38.41
+    },
+    "cache_csv_oui_3_sorties": {
+      "serie": "cache",
+      "levier": "cache",
+      "description": "base coûteuse, 3 calculs, avec cache",
+      "disposition": "csv_schema",
+      "strategie": "broadcast",
+      "runs": [
+        {
+          "duree_s": 20.16,
+          "taches": 242,
+          "entree_mo": 2012.7,
+          "lignes_lues": 4688944,
+          "shuffle_ecrit_mo": 5.7,
+          "shuffle_lu_mo": 5.7,
+          "debord_disque_mo": 0.0,
+          "tache_max_s": 1.34,
+          "tache_mediane_s": 1.04,
+          "ratio_taches_max_mediane": 1.3,
+          "identique": true
+        },
+        {
+          "duree_s": 21.26,
+          "taches": 242,
+          "entree_mo": 2012.7,
+          "lignes_lues": 4688944,
+          "shuffle_ecrit_mo": 5.7,
+          "shuffle_lu_mo": 5.7,
+          "debord_disque_mo": 0.0,
+          "tache_max_s": 1.53,
+          "tache_mediane_s": 1.08,
+          "ratio_taches_max_mediane": 1.4,
+          "identique": true
+        },
+        {
+          "duree_s": 20.71,
+          "taches": 242,
+          "entree_mo": 2012.7,
+          "lignes_lues": 4688944,
+          "shuffle_ecrit_mo": 5.7,
+          "shuffle_lu_mo": 5.7,
+          "debord_disque_mo": 0.0,
+          "tache_max_s": 1.21,
+          "tache_mediane_s": 1.09,
+          "ratio_taches_max_mediane": 1.1,
+          "identique": true
+        }
+      ],
+      "mediane_s": 20.71,
+      "min_s": 20.16,
+      "max_s": 21.26
+    },
+    "cache_csv_non_1_sortie": {
+      "serie": "cache",
+      "levier": "cache",
+      "description": "base coûteuse, 1 seul calcul, sans cache",
+      "disposition": "csv_schema",
+      "strategie": "broadcast",
+      "runs": [
+        {
+          "duree_s": 14.71,
+          "taches": 99,
+          "entree_mo": 1772.4,
+          "lignes_lues": 4687946,
+          "shuffle_ecrit_mo": 5.6,
+          "shuffle_lu_mo": 5.7,
+          "debord_disque_mo": 0.0,
+          "tache_max_s": 1.92,
+          "tache_mediane_s": 0.71,
+          "ratio_taches_max_mediane": 2.7,
+          "identique": true
+        },
+        {
+          "duree_s": 12.48,
+          "taches": 99,
+          "entree_mo": 1772.4,
+          "lignes_lues": 4687946,
+          "shuffle_ecrit_mo": 5.6,
+          "shuffle_lu_mo": 5.7,
+          "debord_disque_mo": 0.0,
+          "tache_max_s": 0.81,
+          "tache_mediane_s": 0.71,
+          "ratio_taches_max_mediane": 1.1,
+          "identique": true
+        },
+        {
+          "duree_s": 13.34,
+          "taches": 99,
+          "entree_mo": 1772.4,
+          "lignes_lues": 4687946,
+          "shuffle_ecrit_mo": 5.6,
+          "shuffle_lu_mo": 5.7,
+          "debord_disque_mo": 0.0,
+          "tache_max_s": 0.89,
+          "tache_mediane_s": 0.76,
+          "ratio_taches_max_mediane": 1.2,
+          "identique": true
+        }
+      ],
+      "mediane_s": 13.34,
+      "min_s": 12.48,
+      "max_s": 14.71
+    },
+    "cache_csv_oui_1_sortie": {
+      "serie": "cache",
+      "levier": "cache",
+      "description": "base coûteuse, 1 seul calcul, avec cache (inutile)",
+      "disposition": "csv_schema",
+      "strategie": "broadcast",
+      "runs": [
+        {
+          "duree_s": 19.4,
+          "taches": 99,
+          "entree_mo": 1772.4,
+          "lignes_lues": 4687946,
+          "shuffle_ecrit_mo": 5.6,
+          "shuffle_lu_mo": 5.7,
+          "debord_disque_mo": 0.0,
+          "tache_max_s": 1.56,
+          "tache_mediane_s": 1.06,
+          "ratio_taches_max_mediane": 1.5,
+          "identique": true
+        },
+        {
+          "duree_s": 18.64,
+          "taches": 99,
+          "entree_mo": 1772.4,
+          "lignes_lues": 4687946,
+          "shuffle_ecrit_mo": 5.6,
+          "shuffle_lu_mo": 5.7,
+          "debord_disque_mo": 0.0,
+          "tache_max_s": 1.3,
+          "tache_mediane_s": 1.06,
+          "ratio_taches_max_mediane": 1.2,
+          "identique": true
+        },
+        {
+          "duree_s": 18.75,
+          "taches": 99,
+          "entree_mo": 1772.4,
+          "lignes_lues": 4687946,
+          "shuffle_ecrit_mo": 5.6,
+          "shuffle_lu_mo": 5.7,
+          "debord_disque_mo": 0.0,
+          "tache_max_s": 1.22,
+          "tache_mediane_s": 1.07,
+          "ratio_taches_max_mediane": 1.1,
+          "identique": true
+        }
+      ],
+      "mediane_s": 18.75,
+      "min_s": 18.64,
+      "max_s": 19.4
+    }
+  },
+  "lecture": {
+    "rep3_gros": {
+      "dossier": "/tmp/bench7_ec/rep3_gros",
+      "lignes": 20000000,
+      "runs": [
+        {
+          "duree_s": 4.17,
+          "taches": 4,
+          "entree_mo": 419.7,
+          "lignes_lues": 20000000,
+          "shuffle_ecrit_mo": 0.0,
+          "shuffle_lu_mo": 0.0,
+          "debord_disque_mo": 0.0,
+          "tache_max_s": 2.18,
+          "tache_mediane_s": 2.17,
+          "ratio_taches_max_mediane": 1.0
+        },
+        {
+          "duree_s": 2.77,
+          "taches": 4,
+          "entree_mo": 419.7,
+          "lignes_lues": 20000000,
+          "shuffle_ecrit_mo": 0.0,
+          "shuffle_lu_mo": 0.0,
+          "debord_disque_mo": 0.0,
+          "tache_max_s": 1.38,
+          "tache_mediane_s": 1.37,
+          "ratio_taches_max_mediane": 1.0
+        },
+        {
+          "duree_s": 2.89,
+          "taches": 4,
+          "entree_mo": 419.7,
+          "lignes_lues": 20000000,
+          "shuffle_ecrit_mo": 0.0,
+          "shuffle_lu_mo": 0.0,
+          "debord_disque_mo": 0.0,
+          "tache_max_s": 1.42,
+          "tache_mediane_s": 1.4,
+          "ratio_taches_max_mediane": 1.0
+        }
+      ],
+      "mediane_s": 2.89,
+      "min_s": 2.77,
+      "max_s": 4.17
+    },
+    "xor_gros": {
+      "dossier": "/tmp/bench7_ec/xor_gros",
+      "lignes": 20000000,
+      "runs": [
+        {
+          "duree_s": 3.25,
+          "taches": 4,
+          "entree_mo": 420.0,
+          "lignes_lues": 20000000,
+          "shuffle_ecrit_mo": 0.0,
+          "shuffle_lu_mo": 0.0,
+          "debord_disque_mo": 0.0,
+          "tache_max_s": 1.65,
+          "tache_mediane_s": 1.6,
+          "ratio_taches_max_mediane": 1.0
+        },
+        {
+          "duree_s": 2.6,
+          "taches": 4,
+          "entree_mo": 420.0,
+          "lignes_lues": 20000000,
+          "shuffle_ecrit_mo": 0.0,
+          "shuffle_lu_mo": 0.0,
+          "debord_disque_mo": 0.0,
+          "tache_max_s": 1.28,
+          "tache_mediane_s": 1.27,
+          "ratio_taches_max_mediane": 1.0
+        },
+        {
+          "duree_s": 2.48,
+          "taches": 4,
+          "entree_mo": 420.0,
+          "lignes_lues": 20000000,
+          "shuffle_ecrit_mo": 0.0,
+          "shuffle_lu_mo": 0.0,
+          "debord_disque_mo": 0.0,
+          "tache_max_s": 1.21,
+          "tache_mediane_s": 1.2,
+          "ratio_taches_max_mediane": 1.0
+        }
+      ],
+      "mediane_s": 2.6,
+      "min_s": 2.48,
+      "max_s": 3.25
+    },
+    "rep3_petits": {
+      "dossier": "/tmp/bench7_ec/rep3_petits",
+      "lignes": 20000000,
+      "runs": [
+        {
+          "duree_s": 3.85,
+          "taches": 9,
+          "entree_mo": 369.4,
+          "lignes_lues": 20000000,
+          "shuffle_ecrit_mo": 0.0,
+          "shuffle_lu_mo": 0.0,
+          "debord_disque_mo": 0.0,
+          "tache_max_s": 0.89,
+          "tache_mediane_s": 0.8,
+          "ratio_taches_max_mediane": 1.1
+        },
+        {
+          "duree_s": 3.43,
+          "taches": 9,
+          "entree_mo": 369.4,
+          "lignes_lues": 20000000,
+          "shuffle_ecrit_mo": 0.0,
+          "shuffle_lu_mo": 0.0,
+          "debord_disque_mo": 0.0,
+          "tache_max_s": 0.8,
+          "tache_mediane_s": 0.75,
+          "ratio_taches_max_mediane": 1.1
+        },
+        {
+          "duree_s": 3.11,
+          "taches": 9,
+          "entree_mo": 369.4,
+          "lignes_lues": 20000000,
+          "shuffle_ecrit_mo": 0.0,
+          "shuffle_lu_mo": 0.0,
+          "debord_disque_mo": 0.0,
+          "tache_max_s": 0.7,
+          "tache_mediane_s": 0.66,
+          "ratio_taches_max_mediane": 1.1
+        }
+      ],
+      "mediane_s": 3.43,
+      "min_s": 3.11,
+      "max_s": 3.85
+    },
+    "xor_petits": {
+      "dossier": "/tmp/bench7_ec/xor_petits",
+      "lignes": 20000000,
+      "runs": [
+        {
+          "duree_s": 3.59,
+          "taches": 9,
+          "entree_mo": 370.1,
+          "lignes_lues": 20000000,
+          "shuffle_ecrit_mo": 0.0,
+          "shuffle_lu_mo": 0.0,
+          "debord_disque_mo": 0.0,
+          "tache_max_s": 0.8,
+          "tache_mediane_s": 0.79,
+          "ratio_taches_max_mediane": 1.0
+        },
+        {
+          "duree_s": 3.05,
+          "taches": 9,
+          "entree_mo": 370.1,
+          "lignes_lues": 20000000,
+          "shuffle_ecrit_mo": 0.0,
+          "shuffle_lu_mo": 0.0,
+          "debord_disque_mo": 0.0,
+          "tache_max_s": 0.68,
+          "tache_mediane_s": 0.65,
+          "ratio_taches_max_mediane": 1.0
+        },
+        {
+          "duree_s": 2.93,
+          "taches": 9,
+          "entree_mo": 370.1,
+          "lignes_lues": 20000000,
+          "shuffle_ecrit_mo": 0.0,
+          "shuffle_lu_mo": 0.0,
+          "debord_disque_mo": 0.0,
+          "tache_max_s": 0.68,
+          "tache_mediane_s": 0.61,
+          "ratio_taches_max_mediane": 1.1
+        }
+      ],
+      "mediane_s": 3.05,
+      "min_s": 2.93,
+      "max_s": 3.59
+    }
+  }
+}

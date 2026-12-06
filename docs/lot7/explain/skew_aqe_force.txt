@@ -1,0 +1,305 @@
+== skew_aqe_force : Méthode 3 bis : AQE forcé à découper (forceOptimizeSkewedJoin)
+== disposition parquet_snappy, jointure smj, réglages {'spark.sql.adaptive.enabled': 'true', 'spark.sql.adaptive.coalescePartitions.enabled': 'false', 'spark.sql.adaptive.skewJoin.skewedPartitionThresholdInBytes': '8MB', 'spark.sql.adaptive.advisoryPartitionSizeInBytes': '4MB', 'spark.sql.adaptive.forceOptimizeSkewedJoin': 'true'}
+
+== Physical Plan ==
+AdaptiveSparkPlan (55)
++- == Final Plan ==
+   * Sort (33)
+   +- ShuffleQueryStage (32), Statistics(sizeInBytes=5.1 KiB, rowCount=50)
+      +- Exchange (31)
+         +- * Filter (30)
+            +- Window (29)
+               +- WindowGroupLimit (28)
+                  +- * Sort (27)
+                     +- ShuffleQueryStage (26), Statistics(sizeInBytes=539.9 KiB, rowCount=5.76E+3)
+                        +- Exchange (25)
+                           +- WindowGroupLimit (24)
+                              +- * Sort (23)
+                                 +- * HashAggregate (22)
+                                    +- ShuffleQueryStage (21), Statistics(sizeInBytes=669.4 KiB, rowCount=6.12E+3)
+                                       +- Exchange (20)
+                                          +- * HashAggregate (19)
+                                             +- * Project (18)
+                                                +- * SortMergeJoin(skew=true) LeftOuter (17)
+                                                   :- * Sort (8)
+                                                   :  +- AQEShuffleRead (7)
+                                                   :     +- ShuffleQueryStage (6), Statistics(sizeInBytes=286.1 MiB, rowCount=4.69E+6)
+                                                   :        +- Exchange (5)
+                                                   :           +- * Project (4)
+                                                   :              +- * Filter (3)
+                                                   :                 +- * ColumnarToRow (2)
+                                                   :                    +- Scan parquet  (1)
+                                                   +- * Sort (16)
+                                                      +- AQEShuffleRead (15)
+                                                         +- ShuffleQueryStage (14), Statistics(sizeInBytes=40.6 KiB, rowCount=866)
+                                                            +- Exchange (13)
+                                                               +- * Project (12)
+                                                                  +- * Filter (11)
+                                                                     +- * ColumnarToRow (10)
+                                                                        +- Scan parquet  (9)
++- == Initial Plan ==
+   Sort (54)
+   +- Exchange (53)
+      +- Filter (52)
+         +- Window (51)
+            +- WindowGroupLimit (50)
+               +- Sort (49)
+                  +- Exchange (48)
+                     +- WindowGroupLimit (47)
+                        +- Sort (46)
+                           +- HashAggregate (45)
+                              +- HashAggregate (44)
+                                 +- Project (43)
+                                    +- SortMergeJoin LeftOuter (42)
+                                       :- Sort (37)
+                                       :  +- Exchange (36)
+                                       :     +- Project (35)
+                                       :        +- Filter (34)
+                                       :           +- Scan parquet  (1)
+                                       +- Sort (41)
+                                          +- Exchange (40)
+                                             +- Project (39)
+                                                +- Filter (38)
+                                                   +- Scan parquet  (9)
+
+
+(1) Scan parquet 
+Output [7]: [order_date#3540, product_id#3542, quantity#3543, unit_price_eur#3544, country#3545, status#3547, annee_mois#3548]
+Batched: true
+Location: InMemoryFileIndex [hdfs://namenode:8020/tmp/bench7/parquet_snappy]
+PushedFilters: [IsNotNull(order_date), IsNotNull(annee_mois), IsNotNull(status), GreaterThanOrEqual(order_date,2026-01-01), LessThan(order_date,2026-04-01), GreaterThanOrEqual(annee_mois,2026-01), LessThanOrEqual(annee_mois,2026-03), Not(EqualTo(status,CANCELLED))]
+ReadSchema: struct<order_date:date,product_id:string,quantity:int,unit_price_eur:decimal(12,2),country:string,status:string,annee_mois:string>
+
+(2) ColumnarToRow [codegen id : 1]
+Input [7]: [order_date#3540, product_id#3542, quantity#3543, unit_price_eur#3544, country#3545, status#3547, annee_mois#3548]
+
+(3) Filter [codegen id : 1]
+Input [7]: [order_date#3540, product_id#3542, quantity#3543, unit_price_eur#3544, country#3545, status#3547, annee_mois#3548]
+Condition : (((((((isnotnull(order_date#3540) AND isnotnull(annee_mois#3548)) AND isnotnull(status#3547)) AND (order_date#3540 >= 2026-01-01)) AND (order_date#3540 < 2026-04-01)) AND (annee_mois#3548 >= 2026-01)) AND (annee_mois#3548 <= 2026-03)) AND NOT (status#3547 = CANCELLED))
+
+(4) Project [codegen id : 1]
+Output [5]: [order_date#3540, product_id#3542, quantity#3543, unit_price_eur#3544, country#3545]
+Input [7]: [order_date#3540, product_id#3542, quantity#3543, unit_price_eur#3544, country#3545, status#3547, annee_mois#3548]
+
+(5) Exchange
+Input [5]: [order_date#3540, product_id#3542, quantity#3543, unit_price_eur#3544, country#3545]
+Arguments: hashpartitioning(product_id#3542, 200), ENSURE_REQUIREMENTS, [plan_id=4783]
+
+(6) ShuffleQueryStage
+Output [5]: [order_date#3540, product_id#3542, quantity#3543, unit_price_eur#3544, country#3545]
+Arguments: 0
+
+(7) AQEShuffleRead
+Input [5]: [order_date#3540, product_id#3542, quantity#3543, unit_price_eur#3544, country#3545]
+Arguments: skewed
+
+(8) Sort [codegen id : 3]
+Input [5]: [order_date#3540, product_id#3542, quantity#3543, unit_price_eur#3544, country#3545]
+Arguments: [product_id#3542 ASC NULLS FIRST], false, 0
+
+(9) Scan parquet 
+Output [4]: [product_id#0, prix_catalogue_eur#3, valid_from#4, valid_to#5]
+Batched: true
+Location: InMemoryFileIndex [hdfs://namenode:8020/tmp/bench7/dim_produit]
+PushedFilters: [IsNotNull(product_id), IsNotNull(valid_from)]
+ReadSchema: struct<product_id:string,prix_catalogue_eur:decimal(12,2),valid_from:date,valid_to:date>
+
+(10) ColumnarToRow [codegen id : 2]
+Input [4]: [product_id#0, prix_catalogue_eur#3, valid_from#4, valid_to#5]
+
+(11) Filter [codegen id : 2]
+Input [4]: [product_id#0, prix_catalogue_eur#3, valid_from#4, valid_to#5]
+Condition : (isnotnull(product_id#0) AND isnotnull(valid_from#4))
+
+(12) Project [codegen id : 2]
+Output [4]: [product_id#0 AS v_product_id#3573, prix_catalogue_eur#3, valid_from#4, valid_to#5]
+Input [4]: [product_id#0, prix_catalogue_eur#3, valid_from#4, valid_to#5]
+
+(13) Exchange
+Input [4]: [v_product_id#3573, prix_catalogue_eur#3, valid_from#4, valid_to#5]
+Arguments: hashpartitioning(v_product_id#3573, 200), ENSURE_REQUIREMENTS, [plan_id=4804]
+
+(14) ShuffleQueryStage
+Output [4]: [v_product_id#3573, prix_catalogue_eur#3, valid_from#4, valid_to#5]
+Arguments: 1
+
+(15) AQEShuffleRead
+Input [4]: [v_product_id#3573, prix_catalogue_eur#3, valid_from#4, valid_to#5]
+
+(16) Sort [codegen id : 4]
+Input [4]: [v_product_id#3573, prix_catalogue_eur#3, valid_from#4, valid_to#5]
+Arguments: [v_product_id#3573 ASC NULLS FIRST], false, 0
+
+(17) SortMergeJoin(skew=true) [codegen id : 5]
+Left keys [1]: [product_id#3542]
+Right keys [1]: [v_product_id#3573]
+Join type: LeftOuter
+Join condition: ((valid_from#4 <= order_date#3540) AND (order_date#3540 < coalesce(valid_to#5, 9999-12-31)))
+
+(18) Project [codegen id : 5]
+Output [5]: [product_id#3542, quantity#3543, unit_price_eur#3544, country#3545, prix_catalogue_eur#3]
+Input [9]: [order_date#3540, product_id#3542, quantity#3543, unit_price_eur#3544, country#3545, v_product_id#3573, prix_catalogue_eur#3, valid_from#4, valid_to#5]
+
+(19) HashAggregate [codegen id : 5]
+Input [5]: [product_id#3542, quantity#3543, unit_price_eur#3544, country#3545, prix_catalogue_eur#3]
+Keys [2]: [country#3545, product_id#3542]
+Functions [3]: [partial_sum((cast(quantity#3543 as decimal(10,0)) * unit_price_eur#3544)), partial_sum((cast(quantity#3543 as decimal(10,0)) * prix_catalogue_eur#3)), partial_sum(quantity#3543)]
+Aggregate Attributes [5]: [sum#3677, isEmpty#3678, sum#3679, isEmpty#3680, sum#3681L]
+Results [7]: [country#3545, product_id#3542, sum#3682, isEmpty#3683, sum#3684, isEmpty#3685, sum#3686L]
+
+(20) Exchange
+Input [7]: [country#3545, product_id#3542, sum#3682, isEmpty#3683, sum#3684, isEmpty#3685, sum#3686L]
+Arguments: hashpartitioning(country#3545, product_id#3542, 200), ENSURE_REQUIREMENTS, [plan_id=5042]
+
+(21) ShuffleQueryStage
+Output [7]: [country#3545, product_id#3542, sum#3682, isEmpty#3683, sum#3684, isEmpty#3685, sum#3686L]
+Arguments: 2
+
+(22) HashAggregate [codegen id : 6]
+Input [7]: [country#3545, product_id#3542, sum#3682, isEmpty#3683, sum#3684, isEmpty#3685, sum#3686L]
+Keys [2]: [country#3545, product_id#3542]
+Functions [3]: [sum((cast(quantity#3543 as decimal(10,0)) * unit_price_eur#3544)), sum((cast(quantity#3543 as decimal(10,0)) * prix_catalogue_eur#3)), sum(quantity#3543)]
+Aggregate Attributes [3]: [sum((cast(quantity#3543 as decimal(10,0)) * unit_price_eur#3544))#3618, sum((cast(quantity#3543 as decimal(10,0)) * prix_catalogue_eur#3))#3620, sum(quantity#3543)#3622L]
+Results [5]: [country#3545, product_id#3542, sum((cast(quantity#3543 as decimal(10,0)) * unit_price_eur#3544))#3618 AS ca_eur#3619, sum((cast(quantity#3543 as decimal(10,0)) * prix_catalogue_eur#3))#3620 AS ca_catalogue_eur#3621, sum(quantity#3543)#3622L AS quantite#3623L]
+
+(23) Sort [codegen id : 6]
+Input [5]: [country#3545, product_id#3542, ca_eur#3619, ca_catalogue_eur#3621, quantite#3623L]
+Arguments: [country#3545 ASC NULLS FIRST, ca_eur#3619 DESC NULLS LAST, product_id#3542 ASC NULLS FIRST], false, 0
+
+(24) WindowGroupLimit
+Input [5]: [country#3545, product_id#3542, ca_eur#3619, ca_catalogue_eur#3621, quantite#3623L]
+Arguments: [country#3545], [ca_eur#3619 DESC NULLS LAST, product_id#3542 ASC NULLS FIRST], row_number(), 5, Partial
+
+(25) Exchange
+Input [5]: [country#3545, product_id#3542, ca_eur#3619, ca_catalogue_eur#3621, quantite#3623L]
+Arguments: hashpartitioning(country#3545, 200), ENSURE_REQUIREMENTS, [plan_id=5122]
+
+(26) ShuffleQueryStage
+Output [5]: [country#3545, product_id#3542, ca_eur#3619, ca_catalogue_eur#3621, quantite#3623L]
+Arguments: 3
+
+(27) Sort [codegen id : 7]
+Input [5]: [country#3545, product_id#3542, ca_eur#3619, ca_catalogue_eur#3621, quantite#3623L]
+Arguments: [country#3545 ASC NULLS FIRST, ca_eur#3619 DESC NULLS LAST, product_id#3542 ASC NULLS FIRST], false, 0
+
+(28) WindowGroupLimit
+Input [5]: [country#3545, product_id#3542, ca_eur#3619, ca_catalogue_eur#3621, quantite#3623L]
+Arguments: [country#3545], [ca_eur#3619 DESC NULLS LAST, product_id#3542 ASC NULLS FIRST], row_number(), 5, Final
+
+(29) Window
+Input [5]: [country#3545, product_id#3542, ca_eur#3619, ca_catalogue_eur#3621, quantite#3623L]
+Arguments: [row_number() windowspecdefinition(country#3545, ca_eur#3619 DESC NULLS LAST, product_id#3542 ASC NULLS FIRST, specifiedwindowframe(RowFrame, unboundedpreceding$(), currentrow$())) AS rang#3630], [country#3545], [ca_eur#3619 DESC NULLS LAST, product_id#3542 ASC NULLS FIRST]
+
+(30) Filter [codegen id : 8]
+Input [6]: [country#3545, product_id#3542, ca_eur#3619, ca_catalogue_eur#3621, quantite#3623L, rang#3630]
+Condition : (rang#3630 <= 5)
+
+(31) Exchange
+Input [6]: [country#3545, product_id#3542, ca_eur#3619, ca_catalogue_eur#3621, quantite#3623L, rang#3630]
+Arguments: rangepartitioning(country#3545 ASC NULLS FIRST, rang#3630 ASC NULLS FIRST, 200), ENSURE_REQUIREMENTS, [plan_id=5170]
+
+(32) ShuffleQueryStage
+Output [6]: [country#3545, product_id#3542, ca_eur#3619, ca_catalogue_eur#3621, quantite#3623L, rang#3630]
+Arguments: 4
+
+(33) Sort [codegen id : 9]
+Input [6]: [country#3545, product_id#3542, ca_eur#3619, ca_catalogue_eur#3621, quantite#3623L, rang#3630]
+Arguments: [country#3545 ASC NULLS FIRST, rang#3630 ASC NULLS FIRST], true, 0
+
+(34) Filter
+Input [7]: [order_date#3540, product_id#3542, quantity#3543, unit_price_eur#3544, country#3545, status#3547, annee_mois#3548]
+Condition : (((((((isnotnull(order_date#3540) AND isnotnull(annee_mois#3548)) AND isnotnull(status#3547)) AND (order_date#3540 >= 2026-01-01)) AND (order_date#3540 < 2026-04-01)) AND (annee_mois#3548 >= 2026-01)) AND (annee_mois#3548 <= 2026-03)) AND NOT (status#3547 = CANCELLED))
+
+(35) Project
+Output [5]: [order_date#3540, product_id#3542, quantity#3543, unit_price_eur#3544, country#3545]
+Input [7]: [order_date#3540, product_id#3542, quantity#3543, unit_price_eur#3544, country#3545, status#3547, annee_mois#3548]
+
+(36) Exchange
+Input [5]: [order_date#3540, product_id#3542, quantity#3543, unit_price_eur#3544, country#3545]
+Arguments: hashpartitioning(product_id#3542, 200), ENSURE_REQUIREMENTS, [plan_id=4712]
+
+(37) Sort
+Input [5]: [order_date#3540, product_id#3542, quantity#3543, unit_price_eur#3544, country#3545]
+Arguments: [product_id#3542 ASC NULLS FIRST], false, 0
+
+(38) Filter
+Input [4]: [product_id#0, prix_catalogue_eur#3, valid_from#4, valid_to#5]
+Condition : (isnotnull(product_id#0) AND isnotnull(valid_from#4))
+
+(39) Project
+Output [4]: [product_id#0 AS v_product_id#3573, prix_catalogue_eur#3, valid_from#4, valid_to#5]
+Input [4]: [product_id#0, prix_catalogue_eur#3, valid_from#4, valid_to#5]
+
+(40) Exchange
+Input [4]: [v_product_id#3573, prix_catalogue_eur#3, valid_from#4, valid_to#5]
+Arguments: hashpartitioning(v_product_id#3573, 200), ENSURE_REQUIREMENTS, [plan_id=4713]
+
+(41) Sort
+Input [4]: [v_product_id#3573, prix_catalogue_eur#3, valid_from#4, valid_to#5]
+Arguments: [v_product_id#3573 ASC NULLS FIRST], false, 0
+
+(42) SortMergeJoin
+Left keys [1]: [product_id#3542]
+Right keys [1]: [v_product_id#3573]
+Join type: LeftOuter
+Join condition: ((valid_from#4 <= order_date#3540) AND (order_date#3540 < coalesce(valid_to#5, 9999-12-31)))
+
+(43) Project
+Output [5]: [product_id#3542, quantity#3543, unit_price_eur#3544, country#3545, prix_catalogue_eur#3]
+Input [9]: [order_date#3540, product_id#3542, quantity#3543, unit_price_eur#3544, country#3545, v_product_id#3573, prix_catalogue_eur#3, valid_from#4, valid_to#5]
+
+(44) HashAggregate
+Input [5]: [product_id#3542, quantity#3543, unit_price_eur#3544, country#3545, prix_catalogue_eur#3]
+Keys [2]: [country#3545, product_id#3542]
+Functions [3]: [partial_sum((cast(quantity#3543 as decimal(10,0)) * unit_price_eur#3544)), partial_sum((cast(quantity#3543 as decimal(10,0)) * prix_catalogue_eur#3)), partial_sum(quantity#3543)]
+Aggregate Attributes [5]: [sum#3677, isEmpty#3678, sum#3679, isEmpty#3680, sum#3681L]
+Results [7]: [country#3545, product_id#3542, sum#3682, isEmpty#3683, sum#3684, isEmpty#3685, sum#3686L]
+
+(45) HashAggregate
+Input [7]: [country#3545, product_id#3542, sum#3682, isEmpty#3683, sum#3684, isEmpty#3685, sum#3686L]
+Keys [2]: [country#3545, product_id#3542]
+Functions [3]: [sum((cast(quantity#3543 as decimal(10,0)) * unit_price_eur#3544)), sum((cast(quantity#3543 as decimal(10,0)) * prix_catalogue_eur#3)), sum(quantity#3543)]
+Aggregate Attributes [3]: [sum((cast(quantity#3543 as decimal(10,0)) * unit_price_eur#3544))#3618, sum((cast(quantity#3543 as decimal(10,0)) * prix_catalogue_eur#3))#3620, sum(quantity#3543)#3622L]
+Results [5]: [country#3545, product_id#3542, sum((cast(quantity#3543 as decimal(10,0)) * unit_price_eur#3544))#3618 AS ca_eur#3619, sum((cast(quantity#3543 as decimal(10,0)) * prix_catalogue_eur#3))#3620 AS ca_catalogue_eur#3621, sum(quantity#3543)#3622L AS quantite#3623L]
+
+(46) Sort
+Input [5]: [country#3545, product_id#3542, ca_eur#3619, ca_catalogue_eur#3621, quantite#3623L]
+Arguments: [country#3545 ASC NULLS FIRST, ca_eur#3619 DESC NULLS LAST, product_id#3542 ASC NULLS FIRST], false, 0
+
+(47) WindowGroupLimit
+Input [5]: [country#3545, product_id#3542, ca_eur#3619, ca_catalogue_eur#3621, quantite#3623L]
+Arguments: [country#3545], [ca_eur#3619 DESC NULLS LAST, product_id#3542 ASC NULLS FIRST], row_number(), 5, Partial
+
+(48) Exchange
+Input [5]: [country#3545, product_id#3542, ca_eur#3619, ca_catalogue_eur#3621, quantite#3623L]
+Arguments: hashpartitioning(country#3545, 200), ENSURE_REQUIREMENTS, [plan_id=4724]
+
+(49) Sort
+Input [5]: [country#3545, product_id#3542, ca_eur#3619, ca_catalogue_eur#3621, quantite#3623L]
+Arguments: [country#3545 ASC NULLS FIRST, ca_eur#3619 DESC NULLS LAST, product_id#3542 ASC NULLS FIRST], false, 0
+
+(50) WindowGroupLimit
+Input [5]: [country#3545, product_id#3542, ca_eur#3619, ca_catalogue_eur#3621, quantite#3623L]
+Arguments: [country#3545], [ca_eur#3619 DESC NULLS LAST, product_id#3542 ASC NULLS FIRST], row_number(), 5, Final
+
+(51) Window
+Input [5]: [country#3545, product_id#3542, ca_eur#3619, ca_catalogue_eur#3621, quantite#3623L]
+Arguments: [row_number() windowspecdefinition(country#3545, ca_eur#3619 DESC NULLS LAST, product_id#3542 ASC NULLS FIRST, specifiedwindowframe(RowFrame, unboundedpreceding$(), currentrow$())) AS rang#3630], [country#3545], [ca_eur#3619 DESC NULLS LAST, product_id#3542 ASC NULLS FIRST]
+
+(52) Filter
+Input [6]: [country#3545, product_id#3542, ca_eur#3619, ca_catalogue_eur#3621, quantite#3623L, rang#3630]
+Condition : (rang#3630 <= 5)
+
+(53) Exchange
+Input [6]: [country#3545, product_id#3542, ca_eur#3619, ca_catalogue_eur#3621, quantite#3623L, rang#3630]
+Arguments: rangepartitioning(country#3545 ASC NULLS FIRST, rang#3630 ASC NULLS FIRST, 200), ENSURE_REQUIREMENTS, [plan_id=4730]
+
+(54) Sort
+Input [6]: [country#3545, product_id#3542, ca_eur#3619, ca_catalogue_eur#3621, quantite#3623L, rang#3630]
+Arguments: [country#3545 ASC NULLS FIRST, rang#3630 ASC NULLS FIRST], true, 0
+
+(55) AdaptiveSparkPlan
+Output [6]: [country#3545, product_id#3542, ca_eur#3619, ca_catalogue_eur#3621, quantite#3623L, rang#3630]
+Arguments: isFinalPlan=true
+
+

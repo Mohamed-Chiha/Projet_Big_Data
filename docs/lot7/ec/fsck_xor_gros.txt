@@ -1,0 +1,38 @@
+Status: HEALTHY
+ Number of data-nodes:	3
+ Number of racks:		1
+ Total dirs:			1
+ Total symlinks:		0
+
+Replicated Blocks:
+ Total size:	0 B
+ Total files:	0
+ Total blocks (validated):	0
+ Minimally replicated blocks:	0
+ Over-replicated blocks:	0
+ Under-replicated blocks:	0
+ Mis-replicated blocks:		0
+ Default replication factor:	3
+ Average block replication:	0.0
+ Missing blocks:		0
+ Corrupt blocks:		0
+ Missing replicas:		0
+ Blocks queued for replication:	0
+
+Erasure Coded Block Groups:
+ Total size:	440364193 B
+ Total files:	17
+ Total block groups (validated):	16 (avg. block group size 27522762 B)
+ Minimally erasure-coded block groups:	16 (100.0 %)
+ Over-erasure-coded block groups:	0 (0.0 %)
+ Under-erasure-coded block groups:	0 (0.0 %)
+ Unsatisfactory placement block groups:	0 (0.0 %)
+ Average block group size:	3.0
+ Missing block groups:		0
+ Corrupt block groups:		0
+ Missing internal blocks:	0 (0.0 %)
+ Blocks queued for replication:	0
+FSCK ended at Sun Dec 06 19:05:37 UTC 2026 in 1 milliseconds
+
+
+The filesystem under path '/tmp/bench7_ec/xor_gros' is HEALTHY

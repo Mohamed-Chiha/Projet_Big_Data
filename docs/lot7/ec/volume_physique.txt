@@ -1,0 +1,5 @@
+Mode           Taille Mo    Physique Mo  Facteur  Écriture s
+rep3_gros          420.0         1259.9     3.00          3.3
+xor_gros           420.0          631.9     1.50          8.7
+rep3_petits        369.7         1109.2     3.00         36.2
+xor_petits         369.7          561.7     1.52         25.8
