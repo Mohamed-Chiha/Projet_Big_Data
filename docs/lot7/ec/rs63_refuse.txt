@@ -1,0 +1,2 @@
+  cp: File /tmp/bench7_ec/rs63_gros/part-00000-a1006414-f7f1-4cc6-8ee2-681e9a3c2722-c000.snappy.parquet._COPYING_ could only be written to 3 of the 6 required nodes for RS-6-3-1024k. There are 3 datanode(s) running and 3 n
+  cp: File /tmp/bench7_ec/rs63_gros/part-00001-a1006414-f7f1-4cc6-8ee2-681e9a3c2722-c000.snappy.parquet._COPYING_ could only be written to 3 of the 6 required nodes for RS-6-3-1024k. There are 3 datanode(s) running and 3 n

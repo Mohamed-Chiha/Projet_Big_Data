@@ -1,0 +1,32 @@
+Test du 2026-12-06 20:13 ; réplication 3 : /tmp/bench7_ec/rep3_gros ; XOR-2-1 : /tmp/bench7_ec/xor_gros (mêmes fichiers)
+
+=== Lecture de référence (3 DataNodes) ===
+rep3_gros : bc5d193fdc772af36005128bbb8adf07 (2 s)
+xor_gros  : bc5d193fdc772af36005128bbb8adf07 (2 s)
+
+=== Arrêt de : datanode3 ===
+DataNodes que le NameNode croit vivants : 3
+réplication 3 : lecture identique  [bc5d193fdc772af36005128bbb8adf07 (74 s)]
+XOR-2-1       : lecture identique  [bc5d193fdc772af36005128bbb8adf07 (37 s)]
+
+=== Arrêt de : datanode3 datanode2 ===
+DataNodes que le NameNode croit vivants : 3
+réplication 3 : lecture identique  [bc5d193fdc772af36005128bbb8adf07 (80 s)]
+XOR-2-1       : ÉCHEC  [illisible (100 s)]
+
+=== État des dossiers de test après relance ===
+état stable 1 s après la relance
+  Status: HEALTHY
+  Over-replicated blocks:	0 (0.0 %)
+  Under-replicated blocks:	0 (0.0 %)
+  Average block replication:	3.0
+  Missing blocks:		0
+  Corrupt blocks:		0
+  Missing replicas:		0 (0.0 %)
+  Under-erasure-coded block groups:	0 (0.0 %)
+  Missing block groups:		0
+  Corrupt block groups:		0
+  Missing internal blocks:	0 (0.0 %)
+
+--- Relance des DataNodes
+3 DataNodes vivants

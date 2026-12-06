@@ -117,6 +117,22 @@ docker exec -e HADOOP_USER_NAME=etl client bash /workspace/scripts/lancer_lot6.s
 
 Doit finir par `[OK] CA par pays identique à MapReduce`, suivi du tableau des durées.
 
+**10. Performance** (lot 7, détails et résultats : [docs/LOT7_PERFORMANCE.md](docs/LOT7_PERFORMANCE.md))
+
+Ne dépend pas des étapes 3 à 9 : le benchmark génère son propre jeu sous `/tmp/bench7` (le vrai `/raw`, `/bronze`, `/silver`, `/gold` n'est pas touché).
+Pendant la mesure, ne lancez rien d'autre sur le cluster : 4 cœurs seulement, une charge concurrente fausse les durées.
+
+```bash
+# Jeu de 20 M de commandes, puis les 39 scénarios (3 tours chacun) et le tableau docs/lot7/benchmark.md (environ 45 min)
+docker exec -e HADOOP_USER_NAME=etl client bash /workspace/scripts/lancer_lot7.sh tout
+# Réplication 3 contre erasure coding (volume, fsck, lecture), puis tolérance aux pannes (depuis la machine hôte)
+docker exec client bash /workspace/scripts/comparer_erasure_coding.sh
+bash scripts/tester_panne_datanode_ec.sh
+```
+
+Le benchmark doit finir par `[OK] tous les scénarios rendent le même résultat que la version naïve`, la comparaison par `[OK] mesures écrites`.
+Le test de panne écrit `docs/lot7/ec/panne.txt` : la réplication 3 reste lisible avec 1 puis 2 DataNodes arrêtés, XOR-2-1 seulement avec 1 ; les 3 DataNodes sont relancés à la fin.
+
 Chaque nouveau lot ajoute ici son étape, avec sa commande et son contrôle.
 
 Colonnes et règles métier : [docs/kit_README.md](docs/kit_README.md).
