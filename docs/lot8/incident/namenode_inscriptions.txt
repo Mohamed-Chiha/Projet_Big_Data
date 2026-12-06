@@ -1,0 +1,16 @@
+# Inscriptions des DataNodes auprès du NameNode (docker logs namenode) : UUID et adresse IP
+# datanode1 = 3b3bd80e, datanode2 = 11d6a6d8, datanode3 = 62968daf (fichier VERSION de chaque DataNode)
+2026-12-06 17:40:30 UTC  IP 192.168.148.4  UUID 3b3bd80e
+2026-12-06 17:40:30 UTC  IP 192.168.148.3  UUID 62968daf
+2026-12-06 17:40:31 UTC  IP 192.168.148.6  UUID 11d6a6d8
+2026-12-06 18:59:35 UTC  IP 192.168.148.3  UUID 11d6a6d8
+2026-12-06 18:59:35 UTC  IP 192.168.148.6  UUID 62968daf
+
+# Conflit d'inscription à 19:12 UTC, la minute des 1 557 suppressions sur datanode2 (fin du test de panne double du lot 7)
+2026-12-06 19:12:17,285 INFO hdfs.StateChange: BLOCK* registerDatanode: from DatanodeRegistration(192.168.148.6:9866, datanodeUuid=62968daf-eecc-4eac-ae9b-fc6d7716eb79, infoPort=9864, infoSecurePort=0, ipcPort=9867, storageInfo=lv
+2026-12-06 19:12:17,288 INFO namenode.NameNode: BLOCK* registerDatanode: 192.168.148.3:9866
+2026-12-06 19:12:17,288 INFO net.NetworkTopology: Removing a node: /default-rack/192.168.148.3:9866
+2026-12-06 19:12:17,288 INFO hdfs.StateChange: BLOCK* registerDatanode: 192.168.148.6:9866 is replaced by DatanodeRegistration(192.168.148.6:9866, datanodeUuid=62968daf-eecc-4eac-ae9b-fc6d7716eb79, infoPort=9864, infoSecurePort=0,
+2026-12-06 19:12:17,288 INFO net.NetworkTopology: Removing a node: /default-rack/192.168.148.6:9866
+2026-12-06 19:12:17,297 INFO hdfs.StateChange: BLOCK* registerDatanode: from DatanodeRegistration(192.168.148.3:9866, datanodeUuid=11d6a6d8-f6db-4617-9ed0-d6df739bf22f, infoPort=9864, infoSecurePort=0, ipcPort=9867, storageInfo=lv
+2026-12-06 19:12:17,344 INFO blockmanagement.DatanodeDescriptor: Adding new storage ID DS-8b08318d-4e16-4ae0-b42b-dce415ac01c6 for DN 192.168.148.3:9866

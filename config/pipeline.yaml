@@ -1,24 +1,27 @@
-# Configuration de la plateforme : aucun chemin ni reglage n'est ecrit en dur dans le code.
-hdfs: hdfs://namenode:8020
+# Configuration commune à tous les environnements : aucun chemin ni réglage n'est écrit en dur dans le code.
+# Ce qui change entre la machine locale et le cluster (stockage, master Spark, journaux) est dans
+# config/local.yaml et config/cluster.yaml ; l'environnement se choisit avec PIPELINE_ENV (cluster par défaut).
+# Voir src/common/config.py et docs/LOT8_INDUSTRIALISATION.md.
 
+fuseau: Europe/Paris                # heure de référence des données (kit), de Spark et des journaux
+
+# Zones du lac, relatives au stockage de l'environnement (hdfs://namenode:8020 ou un dossier local)
 chemins:
+  raw: /raw
   bronze: /bronze
   silver: /silver
-  gold : /gold
+  gold: /gold
   rejets: /rejects
-  audit: /silver/_audit     # le « _ » en tete : Spark ignore ce dossier quand il lit /silver
+  audit: /audit/executions   # table d'audit : une ligne par étape de chaque exécution (bronze, silver, gold, streaming)
   landing: /landing         # depot des fichiers capteurs par stream_replay.py
   checkpoints: /checkpoints
+  exemples: /tmp/exemples   # sorties du script exemple (src/exemple.py), sans effet sur le pipeline
 
 # Periode de commandes attendue dans chaque livraison (debut inclus, fin exclue)
 livraisons:
   J1: {debut: "2026-01-01", fin: "2026-02-01"}
   J2: {debut: "2026-02-01", fin: "2026-03-01"}
   J3: {debut: "2026-03-01", fin: "2026-04-01"}
-
-spark:
-  # 200 par defaut : beaucoup trop pour ~100 000 lignes. Valeur a justifier par mesure au lot 7.
-  shuffle_partitions: 16
 
 gold:
   calendrier: {debut: "2025-10-01", fin: "2026-12-31"}   # bornes de dim_date

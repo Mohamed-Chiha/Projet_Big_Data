@@ -1,0 +1,9 @@
+customer_id,company_name,contact_first_name,contact_last_name,email,phone,country,city,segment,created_at,updated_at
+C0000001,"Durand Électricité, SARL",Marie,Durand,marie.durand@durand.example,+33 1 00 00 00 01,FR,Paris,Installateur,2024-03-01,2025-11-02T10:00:00
+C0000002,Müller Technik GmbH,Jonas,Müller,jonas.muller@muller.example,+49 30 0000002,DE,Berlin,Distributeur,2024-05-12,2025-12-01T09:00:00
+C0000003,Construcciones Ruiz,Lucía,Ruiz, LUCIA.RUIZ@RUIZ.EXAMPLE ,+34 91 000 00 03,ES,Madrid,Intégrateur,2024-07-20,2025-10-15T08:30:00
+C0000003,Construcciones Ruiz,Lucía,Ruiz,lucia.ruiz@ruiz.example,+34 91 000 00 03,ES,Madrid,Intégrateur,2024-07-20,2026-01-10T08:30:00
+C0000004,Rossi Impianti,Marco,Rossi,marco.rossi@rossi,+39 02 0000004,IT,Milano,,2024-09-09,2025-09-09T12:00:00
+C0000005,Lefèvre & Fils,Paul,Lefèvre,paul@lefevre.example,+33 4 00 00 00 05,France,Lyon,Installateur,2025-01-15,2025-12-20T14:00:00
+C0000006,Janssens BV,Eva,Janssens,eva.janssens@janssens.example,+32 2 000 00 06,BE,Bruxelles,Distributeur,2025-02-02,2026-01-05T11:00:00
+C000007,Client mal codé,Jean,Martin,jean.martin@martin.example,+33 6 00 00 00 07,FR,Nantes,Installateur,2025-03-03,2026-01-06T10:00:00

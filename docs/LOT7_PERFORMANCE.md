@@ -43,7 +43,7 @@ Tous les scénarios calculent exactement le même résultat : seule la façon de
 
 ### Le jeu de mesure
 
-20 000 000 de commandes générées à graine fixe ([`src/performance/jeu.py`](../src/performance/jeu.py), réglages dans `conf/pipeline.yaml`, section `performance`), avec les colonnes du silver :
+20 000 000 de commandes générées à graine fixe ([`src/performance/jeu.py`](../src/performance/jeu.py), réglages dans `config/pipeline.yaml`, section `performance`), avec les colonnes du silver :
 
 - 12 mois (2026), 10 pays, 600 produits, 866 versions de prix (un produit sur trois change de prix dans l'année) ;
 - **produit chaud P00042 : 30 % des commandes**, le reste suit une loi en puissance (P00001 à P00003 sont aussi « chauds ») ;
@@ -107,7 +107,7 @@ Même requête (Parquet, jointure sort-merge), seul `spark.sql.shuffle.partition
 | Médiane | 4,0 s | 3,7 s | 3,4 s | **3,0 s** | 3,4 s | 3,9 s | 4,8 s | 3,0 s |
 | Tâches | 14 | 22 | 38 | 70 | 134 | 248 | 656 | 12 |
 
-La courbe est en U. Avec 200 partitions, on lance 656 tâches pour 69 Mo de shuffle (0,35 Mo par partition) : le coût de planification de chaque tâche domine. Avec 2 ou 4, les partitions sont grosses et la partition chaude devient énorme (tâche la plus longue : 1,55 s à 4 partitions). **16 est le minimum mesuré** : environ 5 Mo par partition et 8 partitions par cœur (2 cœurs). C'est aussi la valeur déjà utilisée par le pipeline (`spark.shuffle_partitions: 16` dans `conf/pipeline.yaml`) : le lot 7 la justifie par la mesure.
+La courbe est en U. Avec 200 partitions, on lance 656 tâches pour 69 Mo de shuffle (0,35 Mo par partition) : le coût de planification de chaque tâche domine. Avec 2 ou 4, les partitions sont grosses et la partition chaude devient énorme (tâche la plus longue : 1,55 s à 4 partitions). **16 est le minimum mesuré** : environ 5 Mo par partition et 8 partitions par cœur (2 cœurs). C'est aussi la valeur déjà utilisée par le pipeline (`spark.shuffle_partitions: 16` dans `config/cluster.yaml`) : le lot 7 la justifie par la mesure.
 
 AQE, laissé libre de regrouper les 200 partitions, atteint le même temps (3,0 s) sans réglage. **Choix : 16 partitions et AQE activé.** Les deux sont redondants sur ce volume (le retrait de l'un ou de l'autre ne coûte rien, voir le classement), mais 16 est une valeur fixe calée sur ce cluster et ce volume : AQE la corrige si le volume change. C'est le filet de sécurité.
 
@@ -304,6 +304,8 @@ C'est la théorie : XOR-2-1 a besoin de 2 blocs internes sur 3 pour reconstituer
 Les durées en mode dégradé ne mesurent pas le coût du calcul de parité. Le NameNode ne déclare un DataNode mort qu'après 10 min 30 s sans signal : pendant le test, il le croit encore vivant (`DataNodes que le NameNode croit vivants : 3`), et le client perd du temps à le contacter pour chaque bloc avant de passer au suivant.
 
 Après la relance des DataNodes, fsck revient à « HEALTHY », sans bloc manquant : les DataNodes sont revenus avec leurs disques, il n'y avait rien à reconstruire. Si un DataNode était perdu pour de bon, le NameNode recréerait ce qui manque au bout de ces 10 min 30 s. En réplication, il copie un bloc depuis un survivant. En erasure coding, il doit relire k blocs internes pour recalculer celui qui manque : k fois plus de trafic réseau, plus le calcul.
+
+> **Correction apportée au lot 8** : ce « HEALTHY » était trompeur. En relançant datanode2 et datanode3 ensemble, ce test leur a fait échanger leurs adresses IP, que Docker attribuait alors dans l'ordre de démarrage. À la relance suivante, le NameNode s'est trompé de nœud et a supprimé 1 557 copies réelles sur datanode2 tout en continuant à les compter. fsck a donc annoncé 3 copies là où il n'en restait que 2. Analyse, correction et prévention (adresses IP fixes dans `docker-compose.yml`) : [`lot8/FICHE_INCIDENT_DATANODE.md`](lot8/FICHE_INCIDENT_DATANODE.md). Les lectures du tableau ci-dessus ne sont pas remises en cause : datanode1 restait en ligne dans les deux cas de panne, et il a gardé toutes ses copies.
 
 ### Lecture et écriture
 

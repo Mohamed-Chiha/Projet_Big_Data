@@ -23,7 +23,7 @@ from src.silver.commandes import normaliser, regles
 
 def lire(spark, conf, entree, jour, racine=""):
     """racine : jeu de mesure agrandi (/tmp/bench, voir agrandir_jeu_lot6.sh) au lieu de /raw et /bronze."""
-    base = f"{conf['hdfs']}{racine}"
+    base = f"{conf['stockage']}{racine}"
     if entree == "raw":
         return lire_brut(spark, f"{base}/raw/{jour}/commandes", "csv") \
             .withColumn("ingest_date", F.lit(jour)).withColumn("source_file", F.input_file_name())
@@ -88,7 +88,7 @@ def main():
     conf = charger_config()
     spark = creer_session(f"lot6_ca_pays_spark_{args.entree}", conf)
     periode = conf["livraisons"][args.jour]
-    sortie = f"{conf['hdfs']}{args.racine or conf['mapreduce']['sortie']}"
+    sortie = f"{conf['stockage']}{args.racine or conf['mapreduce']['sortie']}"
 
     t0 = time.time()
     brut = lire(spark, conf, args.entree, args.jour, args.racine)

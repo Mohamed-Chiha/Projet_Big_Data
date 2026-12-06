@@ -1,0 +1,21 @@
+# Environnement « local » : Spark sur la machine (sans YARN), données sur le disque (sans HDFS).
+# Pour développer et tester sans cluster : poste de travail, conteneur client, runner de la CI.
+# Complète config/pipeline.yaml ; une clé définie ici remplace celle du fichier commun.
+# Lancement : PIPELINE_ENV=local bash scripts/lancer_job.sh src/exemple.py --jour J1
+
+environnement: local
+# Chemin relatif = relatif au dossier de lancement (la racine du projet) : data/raw/J1 est l'endroit
+# où data/README.md fait copier l'échantillon du kit. data/ est ignoré par Git.
+# PIPELINE_STOCKAGE remplace cette valeur sans modifier le fichier (tests, CI).
+stockage: data
+
+spark:
+  master: "local[*]"                # tous les cœurs de la machine
+  shuffle_partitions: 4             # petits volumes : peu de partitions
+  options:
+    spark.ui.enabled: "false"
+    spark.eventLog.enabled: "false" # pas de History Server hors du cluster
+
+journal:
+  dossier: logs                     # ignoré par Git (*.log)
+  niveau: INFO

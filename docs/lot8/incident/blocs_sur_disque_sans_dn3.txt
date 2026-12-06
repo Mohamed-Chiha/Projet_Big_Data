@@ -1,0 +1,9 @@
+# Blocs présents sur le disque de chaque DataNode, 2026-12-06 21:15 (NameNode redémarré, datanode3 arrêté)
+# EC = blocs d'erasure coding (identifiant négatif), répliqués = blocs à réplication 3
+datanode1 : 1792 blocs, dont 208 EC et 1584 répliqués
+datanode2 : 216 blocs, dont 208 EC et 8 répliqués
+datanode3 : 1780 blocs, dont 208 EC et 1572 répliqués (volume lu conteneur arrêté)
+
+# Mode sans échec du NameNode après redémarrage :
+Safe mode is ON. The reported blocks 1788 needs additional 3 blocks to reach the threshold 0.9990 of total blocks 1793.
+The minimum number of live datanodes is not required. Safe mode will be turned off automatically once the thresholds have been reached.

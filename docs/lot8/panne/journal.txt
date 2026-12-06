@@ -1,0 +1,150 @@
+Simulation de panne du 2026-12-06 21:41 ; victime : datanode3 ; données de test : /tmp/lot8_panne
+Lecture des DataNodes « stale » évitée : true (seuil 30 s) ; écriture : true
+Réglages du NameNode : battement de cœur 3 s, revérification 300 s, réplication 3
+=> un DataNode muet est déclaré mort après 2 x revérification + 10 x battement = 630 s
+
+=== 0. Référence, 3 DataNodes [21:41:53] ===
+  état sain 1 s après l'écriture des données de test
+  carte des blocs cohérente : aucun bloc ne cite deux fois le même DataNode
+  Spark sur YARN : lignes=6000000 empreinte=3531166057782173163 duree=3.6s (job complet : 14 s)
+  fichier.bin : md5 e29d3b20a0a64f73da3ee1359e200bd3, lu en 1 s, 0 avertissement(s) du client HDFS
+  NameNode : 3 DataNode(s) vivant(s), 0 mort(s)
+  blocs par DataNode : datanode1 1861, datanode2 1861, datanode3 1861
+  datanode3 : dernier contact Sun Dec 06 20:42:09 UTC 2026
+  Status: HEALTHY
+  Number of data-nodes:	3
+  Total blocks (validated):	10 (avg. block size 40697008 B)
+  Minimally replicated blocks:	10 (100.0 %)
+  Over-replicated blocks:	0 (0.0 %)
+  Under-replicated blocks:	0 (0.0 %)
+  Mis-replicated blocks:		0 (0.0 %)
+  Default replication factor:	3
+  Average block replication:	3.0
+  Missing blocks:		0
+  Corrupt blocks:		0
+  Missing replicas:		0 (0.0 %)
+  blocs ayant une copie sur datanode3 (172.28.0.13) : 10
+
+=== 1. Panne : docker kill datanode3 [21:42:12] ===
+  datanode3 : arrêté, code de sortie 137 (137 = tué par SIGKILL)
+
+=== 2. Pendant la panne, avant détection [21:42:15, T+3s] ===
+  NameNode : 3 DataNode(s) vivant(s), 0 mort(s)
+  blocs par DataNode : datanode1 1861, datanode2 1861, datanode3 1861
+  datanode3 : dernier contact Sun Dec 06 20:42:09 UTC 2026
+  Status: HEALTHY
+  Number of data-nodes:	3
+  Total blocks (validated):	10 (avg. block size 40697008 B)
+  Minimally replicated blocks:	10 (100.0 %)
+  Over-replicated blocks:	0 (0.0 %)
+  Under-replicated blocks:	0 (0.0 %)
+  Mis-replicated blocks:		0 (0.0 %)
+  Default replication factor:	3
+  Average block replication:	3.0
+  Missing blocks:		0
+  Corrupt blocks:		0
+  Missing replicas:		0 (0.0 %)
+  blocs ayant une copie sur datanode3 (172.28.0.13) : 10
+  [21:42:47, T+35s] datanode3 muet depuis plus de 30 s : « stale » pour le NameNode, toujours compté vivant
+  fichier.bin : md5 e29d3b20a0a64f73da3ee1359e200bd3, lu en 2 s, 0 avertissement(s) du client HDFS
+  fichier.bin : md5 e29d3b20a0a64f73da3ee1359e200bd3, lu en 1 s, 0 avertissement(s) du client HDFS
+  fichier.bin : md5 e29d3b20a0a64f73da3ee1359e200bd3, lu en 2 s, 0 avertissement(s) du client HDFS
+  Spark sur YARN : lignes=6000000 empreinte=3531166057782173163 duree=4.9s (job complet : 40 s)
+  => fichier identique, jeu Parquet identique à la référence
+  --- écriture d'un fichier de 64 Mo pendant la panne
+  code retour : 0
+    > 2026-12-06 20:43:32,939 WARN util.NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+    > 2026-12-06 20:43:36,393 WARN hdfs.DataStreamer: Exception in createBlockOutputStream blk_1073744428_4228
+  copies du nouveau fichier : Live_repl=2
+
+=== 3. Attente de la détection par le NameNode [21:43:37, T+85s] ===
+  [21:44:31, T+139s] le NameNode voit encore 3 DataNodes vivants
+  [21:45:35, T+203s] le NameNode voit encore 3 DataNodes vivants
+  [21:46:39, T+267s] le NameNode voit encore 3 DataNodes vivants
+  [21:47:43, T+332s] le NameNode voit encore 3 DataNodes vivants
+  [21:48:48, T+396s] le NameNode voit encore 3 DataNodes vivants
+  [21:49:52, T+460s] le NameNode voit encore 3 DataNodes vivants
+  [21:50:56, T+524s] le NameNode voit encore 3 DataNodes vivants
+  [21:52:01, T+589s] le NameNode voit encore 3 DataNodes vivants
+  [21:52:44, T+632s] rapport du NameNode : datanode3 mort 632 s après la panne (calcul : 630 s ; sondage toutes les 10 s)
+  NameNode : 2 DataNode(s) vivant(s), 1 mort(s)
+  blocs par DataNode : datanode1 1864, datanode2 1864, datanode3 1860
+  datanode3 : dernier contact Sun Dec 06 20:42:09 UTC 2026
+  Status: HEALTHY
+  Number of data-nodes:	2
+  Total blocks (validated):	10 (avg. block size 40697008 B)
+  Minimally replicated blocks:	10 (100.0 %)
+  Over-replicated blocks:	0 (0.0 %)
+  Under-replicated blocks:	1 (10.0 %)
+  Mis-replicated blocks:		0 (0.0 %)
+  Default replication factor:	3
+  Average block replication:	2.9
+  Missing blocks:		0
+  Corrupt blocks:		0
+  Missing replicas:		1 (3.3333333 %)
+  blocs ayant une copie sur datanode3 (172.28.0.13) : 9
+  --- le NameNode a-t-il retiré les copies de datanode3 ? (vérification des nœuds morts toutes les 5 min)
+  [21:53:08, T+656s] copies de datanode3 retirées 656 s après la panne, 24 s après le rapport « mort »
+    > 2026-12-06 20:42:53,950 INFO blockmanagement.BlockPlacementPolicy: Not enough replicas was chosen. Reason: {NO_REQUIRED_STORAGE_TYPE=1}
+    > 2026-12-06 20:42:53,950 WARN blockmanagement.BlockPlacementPolicy: Failed to place enough replicas, still in need of 1 to reach 3 (unavailableStorages=[], storagePolicy=BlockStoragePolicy{HOT:7, storageTypes=[DISK], creationFallbacks=[], replicationFallbacks=[ARCHIVE]}, newBlock=true) For more infor
+    > 2026-12-06 20:53:07,104 INFO hdfs.StateChange: BLOCK* removeDeadDatanode: lost heartbeat from 172.28.0.13:9866, removeBlocksFromBlockMap true
+
+=== 4. Pendant la panne, après retrait des copies [21:53:08, T+656s] ===
+  NameNode : 2 DataNode(s) vivant(s), 1 mort(s)
+  blocs par DataNode : datanode1 1864, datanode2 1864, datanode3 0
+  datanode3 : dernier contact Sun Dec 06 20:42:09 UTC 2026
+  Status: HEALTHY
+  Number of data-nodes:	2
+  Total blocks (validated):	10 (avg. block size 40697008 B)
+  Minimally replicated blocks:	10 (100.0 %)
+  Over-replicated blocks:	0 (0.0 %)
+  Under-replicated blocks:	10 (100.0 %)
+  Mis-replicated blocks:		0 (0.0 %)
+  Default replication factor:	3
+  Average block replication:	2.0
+  Missing blocks:		0
+  Corrupt blocks:		0
+  Missing replicas:		10 (33.333332 %)
+  blocs ayant une copie sur datanode3 (172.28.0.13) : 0
+  fichier.bin : md5 e29d3b20a0a64f73da3ee1359e200bd3, lu en 2 s, 0 avertissement(s) du client HDFS
+  Spark sur YARN : lignes=6000000 empreinte=3531166057782173163 duree=3.7s (job complet : 11 s)
+  => fichier identique, jeu Parquet identique à la référence
+  --- le NameNode peut-il recréer les copies manquantes ?
+  blocs sous-répliqués : 10 juste après le retrait, 10 30 s plus tard
+  (réplication 3 avec 2 DataNodes vivants : il n'existe aucun 3e nœud où placer la copie manquante)
+
+=== 5. Correction : relance de datanode3 [21:53:55, T+703s] ===
+  datanode3 réinscrit auprès du NameNode 3 s après la relance
+  état sain 4 s après le retour du DataNode
+
+=== 6. Validation [21:54:02, T+710s] ===
+  NameNode : 3 DataNode(s) vivant(s), 0 mort(s)
+  blocs par DataNode : datanode1 1867, datanode2 1867, datanode3 1864
+  datanode3 : dernier contact Sun Dec 06 20:53:59 UTC 2026
+  Status: HEALTHY
+  Number of data-nodes:	3
+  Total blocks (validated):	10 (avg. block size 40697008 B)
+  Minimally replicated blocks:	10 (100.0 %)
+  Over-replicated blocks:	0 (0.0 %)
+  Under-replicated blocks:	0 (0.0 %)
+  Mis-replicated blocks:		0 (0.0 %)
+  Default replication factor:	3
+  Average block replication:	3.0
+  Missing blocks:		0
+  Corrupt blocks:		0
+  Missing replicas:		0 (0.0 %)
+  blocs ayant une copie sur datanode3 (172.28.0.13) : 10
+  fichier.bin : md5 e29d3b20a0a64f73da3ee1359e200bd3, lu en 1 s, 0 avertissement(s) du client HDFS
+  Spark sur YARN : lignes=6000000 empreinte=3531166057782173163 duree=3.7s (job complet : 10 s)
+  => fichier identique, jeu Parquet identique à la référence
+  copies du fichier écrit pendant la panne : Live_repl=3
+
+=== Bilan ===
+| Phase | Fichier de 300 Mo | Jeu Parquet (Spark sur YARN) | Durées de lecture du fichier |
+|---|---|---|---|
+| Référence (3 DataNodes) | md5 e29d3b2 | lignes=6000000 empreinte=3531166057782173163 | 1 s |
+| Panne, NameNode pas encore averti | identique | identique | 2 1 2 s |
+| Panne, copies du DataNode retirées | identique | identique | 2 s |
+| Après relance | identique | identique | 1 s |
+Rapport « mort » après 632 s, copies retirées après 656 s.
+Indisponibilité des données : aucune.

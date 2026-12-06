@@ -8,7 +8,7 @@ echo "Attente du NameNode..."
 until hdfs dfsadmin -safemode get >/dev/null 2>&1; do sleep 5; done
 hdfs dfsadmin -safemode wait
 
-DOSSIERS="/raw /bronze /silver /rejects /gold /checkpoints /landing"
+DOSSIERS="/raw /bronze /silver /rejects /gold /checkpoints /landing /audit"
 
 hdfs dfs -mkdir -p $DOSSIERS /user/etl /spark-logs
 hdfs dfs -chown -R etl:hadoop $DOSSIERS /user/etl
@@ -29,6 +29,8 @@ hdfs dfsadmin -setSpaceQuota 5g /gold
 # plusieurs fichiers à la fois : avec 1g, le job dépassait le quota (1,13 Go réservés).
 hdfs dfsadmin -setSpaceQuota 10g /checkpoints
 hdfs dfsadmin -setSpaceQuota 2g /landing
+# Table d'audit (lot 8) : quelques Ko par exécution
+hdfs dfsadmin -setSpaceQuota 1g /audit
 
 hdfs dfs -count -q -h -v $DOSSIERS
 echo "HDFS prêt."

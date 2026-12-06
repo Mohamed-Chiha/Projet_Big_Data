@@ -1,7 +1,7 @@
 """Jeu de mesure du lot 7 : commandes et versions de produits, avec un produit très fréquent.
 
 Deux sources, même schéma (celui du silver, réduit aux colonnes utiles) :
-- synthétique : généré à graine fixe, volume et déséquilibre réglables (conf/pipeline.yaml) ;
+- synthétique : généré à graine fixe, volume et déséquilibre réglables (config/pipeline.yaml) ;
 - silver      : le vrai silver, multiplié N fois (order_id suffixé) pour atteindre un volume de livraison.
 """
 from datetime import date

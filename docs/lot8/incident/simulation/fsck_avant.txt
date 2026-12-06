@@ -1,0 +1,71 @@
+FSCK started by root (auth:SIMPLE) from /192.168.148.8 for path /tmp/lot8_panne at Sun Dec 06 20:04:39 UTC 2026
+
+/tmp/lot8_panne <dir>
+/tmp/lot8_panne/ecrit_pendant_panne.bin 67108864 bytes, replicated: replication=3, 1 block(s):  OK
+0. BP-900749895-192.168.148.2-1796578827404:blk_1073744283_4083 len=67108864 Live_repl=3  [DatanodeInfoWithStorage[192.168.148.4:9866,DS-e5486a7b-40aa-448a-9557-575359a251fa,DISK], DatanodeInfoWithStorage[192.168.148.3:9866,DS-8b08318d-4e16-4ae0-b42b-dce415ac01c6,DISK], DatanodeInfoWithStorage[192.168.148.3:9866,DS-8b08318d-4e16-4ae0-b42b-dce415ac01c6,DISK]]
+
+/tmp/lot8_panne/fichier.bin 314572800 bytes, replicated: replication=3, 3 block(s):  OK
+0. BP-900749895-192.168.148.2-1796578827404:blk_1073744259_4059 len=134217728 Live_repl=3  [DatanodeInfoWithStorage[192.168.148.3:9866,DS-8b08318d-4e16-4ae0-b42b-dce415ac01c6,DISK], DatanodeInfoWithStorage[192.168.148.6:9866,DS-0755788c-2947-4f9e-8d30-ba43d54e7e4f,DISK], DatanodeInfoWithStorage[192.168.148.3:9866,DS-8b08318d-4e16-4ae0-b42b-dce415ac01c6,DISK]]
+1. BP-900749895-192.168.148.2-1796578827404:blk_1073744260_4060 len=134217728 Live_repl=3  [DatanodeInfoWithStorage[192.168.148.3:9866,DS-8b08318d-4e16-4ae0-b42b-dce415ac01c6,DISK], DatanodeInfoWithStorage[192.168.148.6:9866,DS-0755788c-2947-4f9e-8d30-ba43d54e7e4f,DISK], DatanodeInfoWithStorage[192.168.148.4:9866,DS-e5486a7b-40aa-448a-9557-575359a251fa,DISK]]
+2. BP-900749895-192.168.148.2-1796578827404:blk_1073744261_4061 len=46137344 Live_repl=3  [DatanodeInfoWithStorage[192.168.148.3:9866,DS-8b08318d-4e16-4ae0-b42b-dce415ac01c6,DISK], DatanodeInfoWithStorage[192.168.148.4:9866,DS-e5486a7b-40aa-448a-9557-575359a251fa,DISK], DatanodeInfoWithStorage[192.168.148.6:9866,DS-0755788c-2947-4f9e-8d30-ba43d54e7e4f,DISK]]
+
+/tmp/lot8_panne/parquet <dir>
+/tmp/lot8_panne/parquet/_SUCCESS 0 bytes, replicated: replication=3, 0 block(s):  OK
+
+/tmp/lot8_panne/parquet/part-00000-8f2b9486-7e8e-48dd-9767-b4a40c30a1d3-c000.snappy.parquet 4214559 bytes, replicated: replication=3, 1 block(s):  OK
+0. BP-900749895-192.168.148.2-1796578827404:blk_1073744266_4066 len=4214559 Live_repl=3  [DatanodeInfoWithStorage[192.168.148.3:9866,DS-8b08318d-4e16-4ae0-b42b-dce415ac01c6,DISK], DatanodeInfoWithStorage[192.168.148.4:9866,DS-e5486a7b-40aa-448a-9557-575359a251fa,DISK], DatanodeInfoWithStorage[192.168.148.6:9866,DS-0755788c-2947-4f9e-8d30-ba43d54e7e4f,DISK]]
+
+/tmp/lot8_panne/parquet/part-00001-8f2b9486-7e8e-48dd-9767-b4a40c30a1d3-c000.snappy.parquet 4214572 bytes, replicated: replication=3, 1 block(s):  OK
+0. BP-900749895-192.168.148.2-1796578827404:blk_1073744267_4067 len=4214572 Live_repl=3  [DatanodeInfoWithStorage[192.168.148.3:9866,DS-8b08318d-4e16-4ae0-b42b-dce415ac01c6,DISK], DatanodeInfoWithStorage[192.168.148.3:9866,DS-8b08318d-4e16-4ae0-b42b-dce415ac01c6,DISK], DatanodeInfoWithStorage[192.168.148.6:9866,DS-0755788c-2947-4f9e-8d30-ba43d54e7e4f,DISK]]
+
+/tmp/lot8_panne/parquet/part-00002-8f2b9486-7e8e-48dd-9767-b4a40c30a1d3-c000.snappy.parquet 4215073 bytes, replicated: replication=3, 1 block(s):  OK
+0. BP-900749895-192.168.148.2-1796578827404:blk_1073744268_4068 len=4215073 Live_repl=3  [DatanodeInfoWithStorage[192.168.148.3:9866,DS-8b08318d-4e16-4ae0-b42b-dce415ac01c6,DISK], DatanodeInfoWithStorage[192.168.148.3:9866,DS-8b08318d-4e16-4ae0-b42b-dce415ac01c6,DISK], DatanodeInfoWithStorage[192.168.148.6:9866,DS-0755788c-2947-4f9e-8d30-ba43d54e7e4f,DISK]]
+
+/tmp/lot8_panne/parquet/part-00003-8f2b9486-7e8e-48dd-9767-b4a40c30a1d3-c000.snappy.parquet 4214605 bytes, replicated: replication=3, 1 block(s):  OK
+0. BP-900749895-192.168.148.2-1796578827404:blk_1073744269_4069 len=4214605 Live_repl=3  [DatanodeInfoWithStorage[192.168.148.3:9866,DS-8b08318d-4e16-4ae0-b42b-dce415ac01c6,DISK], DatanodeInfoWithStorage[192.168.148.4:9866,DS-e5486a7b-40aa-448a-9557-575359a251fa,DISK], DatanodeInfoWithStorage[192.168.148.6:9866,DS-0755788c-2947-4f9e-8d30-ba43d54e7e4f,DISK]]
+
+/tmp/lot8_panne/parquet/part-00004-8f2b9486-7e8e-48dd-9767-b4a40c30a1d3-c000.snappy.parquet 4215066 bytes, replicated: replication=3, 1 block(s):  OK
+0. BP-900749895-192.168.148.2-1796578827404:blk_1073744271_4071 len=4215066 Live_repl=3  [DatanodeInfoWithStorage[192.168.148.3:9866,DS-8b08318d-4e16-4ae0-b42b-dce415ac01c6,DISK], DatanodeInfoWithStorage[192.168.148.4:9866,DS-e5486a7b-40aa-448a-9557-575359a251fa,DISK], DatanodeInfoWithStorage[192.168.148.3:9866,DS-8b08318d-4e16-4ae0-b42b-dce415ac01c6,DISK]]
+
+/tmp/lot8_panne/parquet/part-00005-8f2b9486-7e8e-48dd-9767-b4a40c30a1d3-c000.snappy.parquet 4214543 bytes, replicated: replication=3, 1 block(s):  OK
+0. BP-900749895-192.168.148.2-1796578827404:blk_1073744270_4070 len=4214543 Live_repl=3  [DatanodeInfoWithStorage[192.168.148.4:9866,DS-e5486a7b-40aa-448a-9557-575359a251fa,DISK], DatanodeInfoWithStorage[192.168.148.3:9866,DS-8b08318d-4e16-4ae0-b42b-dce415ac01c6,DISK], DatanodeInfoWithStorage[192.168.148.3:9866,DS-8b08318d-4e16-4ae0-b42b-dce415ac01c6,DISK]]
+
+
+Status: HEALTHY
+ Number of data-nodes:	3
+ Number of racks:		1
+ Total dirs:			2
+ Total symlinks:		0
+
+Replicated Blocks:
+ Total size:	406970082 B
+ Total files:	9
+ Total blocks (validated):	10 (avg. block size 40697008 B)
+ Minimally replicated blocks:	10 (100.0 %)
+ Over-replicated blocks:	0 (0.0 %)
+ Under-replicated blocks:	0 (0.0 %)
+ Mis-replicated blocks:		0 (0.0 %)
+ Default replication factor:	3
+ Average block replication:	3.0
+ Missing blocks:		0
+ Corrupt blocks:		0
+ Missing replicas:		0 (0.0 %)
+ Blocks queued for replication:	0
+
+Erasure Coded Block Groups:
+ Total size:	0 B
+ Total files:	0
+ Total block groups (validated):	0
+ Minimally erasure-coded block groups:	0
+ Over-erasure-coded block groups:	0
+ Under-erasure-coded block groups:	0
+ Unsatisfactory placement block groups:	0
+ Average block group size:	0.0
+ Missing block groups:		0
+ Corrupt block groups:		0
+ Missing internal blocks:	0
+ Blocks queued for replication:	0
+FSCK ended at Sun Dec 06 20:04:39 UTC 2026 in 1 milliseconds
+
+
+The filesystem under path '/tmp/lot8_panne' is HEALTHY

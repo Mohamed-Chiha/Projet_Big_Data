@@ -1,0 +1,9 @@
+# Analyse de « hdfs fsck / -files -blocks -locations », avant correction (datanode3 arrêté)
+blocs répliqués examinés : 1793
+blocs dont la liste de copies contient deux fois le même stockage : 15
+  (fsck les compte comme 3 copies, mais ils sont sur 2 DataNodes au plus)
+par dossier : {'/tmp/logs': 7, '/tmp/lot8_panne': 5, '/spark-logs/application_1796578829698_0015': 1, '/spark-logs/application_1796578829698_0016': 1, '/spark-logs/application_1796578829698_0017': 1}
+exemples :
+  /spark-logs/application_1796578829698_0015 BP-900749895-192.168.148.2-1796578827404:blk_1073744265_4065 Live_repl=3 -> ['192.168.148.3', '192.168.148.6', '192.168.148.3']
+  /spark-logs/application_1796578829698_0016 BP-900749895-192.168.148.2-1796578827404:blk_1073744278_4078 Live_repl=3 -> ['192.168.148.3', '192.168.148.4', '192.168.148.3']
+  /spark-logs/application_1796578829698_0017 BP-900749895-192.168.148.2-1796578827404:blk_1073744289_4089 Live_repl=3 -> ['192.168.148.3', '192.168.148.4', '192.168.148.3']

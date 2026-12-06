@@ -1,0 +1,4 @@
+# Blocs par DataNode selon le NameNode, 2026-12-06 21:10 (datanode3 arrêté par la simulation)
+Hostname: datanode2 | Last contact: Sun Dec 06 20:10:19 UTC 2026 | Num of Blocks: 213
+Hostname: datanode1 | Last contact: Sun Dec 06 20:10:19 UTC 2026 | Num of Blocks: 1788
+Hostname: datanode3 | Last contact: Sun Dec 06 20:04:39 UTC 2026 | Num of Blocks: 1780

@@ -46,7 +46,7 @@ def preparer(spark, conf, args):
     p = dict(conf["performance"])
     if args.lignes:
         p["lignes"] = args.lignes
-    racine = conf["hdfs"] + (args.racine or p["racine"])
+    racine = conf["stockage"] + (args.racine or p["racine"])
     d = dossier_resultats(conf, args)
 
     if args.source == "silver":
@@ -98,7 +98,7 @@ def vers_texte(lignes):
 
 def mesurer_benchmark(spark, conf, args):
     p = conf["performance"]
-    racine = conf["hdfs"] + (args.racine or p["racine"])
+    racine = conf["stockage"] + (args.racine or p["racine"])
     d = dossier_resultats(conf, args)
     res = charger_resultats(d)
     repetitions = args.repetitions or p["repetitions"]
@@ -188,7 +188,7 @@ def mesurer_lecture(spark, conf, args):
     repetitions = args.repetitions or conf["performance"]["repetitions"]
     for paire in args.dossiers.split(","):
         nom, dossier = paire.split("=")
-        df = spark.read.parquet(f"{conf['hdfs']}{dossier}")
+        df = spark.read.parquet(f"{conf['stockage']}{dossier}")
         lignes = df.count()    # hors mesure : lu dans les pieds de page des fichiers
         mesures = []
         for _ in range(repetitions):

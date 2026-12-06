@@ -51,7 +51,7 @@ def flux(spark, tmp_path_factory):
         f.write_text("\n".join(lignes) + "\n", encoding="utf-8")
         os.utime(f, (1_000_000 + i * 10, 1_000_000 + i * 10))   # ordre de dépôt
 
-    conf = {"hdfs": "file://" + str(tmp_path),
+    conf = {"stockage": "file://" + str(tmp_path),
             "chemins": {"landing": "/landing", "checkpoints": "/checkpoints", "silver": "/silver",
                         "gold": "/gold", "rejets": "/rejects"},
             "streaming": {"watermark": "6 minutes", "fenetre": "1 minute",

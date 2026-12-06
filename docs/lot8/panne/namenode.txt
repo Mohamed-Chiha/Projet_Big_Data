@@ -1,0 +1,3 @@
+2026-12-06 20:42:53,950 INFO blockmanagement.BlockPlacementPolicy: Not enough replicas was chosen. Reason: {NO_REQUIRED_STORAGE_TYPE=1}
+2026-12-06 20:42:53,950 WARN blockmanagement.BlockPlacementPolicy: Failed to place enough replicas, still in need of 1 to reach 3 (unavailableStorages=[], storagePolicy=BlockStoragePolicy{HOT:7, storageTypes=[DISK], creationFallbacks=[], replicationFallbacks=[ARCHIVE]}, newBlock=true) For more infor
+2026-12-06 20:53:07,104 INFO hdfs.StateChange: BLOCK* removeDeadDatanode: lost heartbeat from 172.28.0.13:9866, removeBlocksFromBlockMap true

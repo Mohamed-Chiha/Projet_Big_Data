@@ -12,6 +12,9 @@ data/*
 *.csv
 *.parquet
 
+# --- Journaux des jobs (config/*.yaml, clé journal.dossier) ---
+logs/
+
 # --- Fichiers créés par Spark en local ---
 spark-warehouse/
 metastore_db/
@@ -32,3 +35,7 @@ checkpoints/
 
 # --- Ancienne version de référence du cluster ---
 docker-reference/
+
+# --- Exception, en dernier pour l'emporter sur *.csv et *.log ---
+# Livraison de démonstration (quelques lignes synthétiques), versionnée pour les tests et la CI
+!tests/donnees/**
