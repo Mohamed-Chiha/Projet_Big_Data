@@ -71,7 +71,7 @@ cd ..
 
 **Ne jamais taper `docker compose down -v`** : `-v` supprime les volumes, donc tout HDFS. `docker compose down` sans `-v` garde les données.
 
-Après un démarrage, HDFS reste quelques secondes en *safe mode* (lecture seule, le temps que les DataNodes déclarent leurs blocs). Relance complète mesurée ([docs/lot9/relance_cluster.txt](lot9/relance_cluster.txt)) : `down` puis `up` en 14 s, YARN prêt 9 s après, HDFS 38 s après, premier job Spark sur YARN terminé **60 s** après le `down`.
+Après un démarrage, HDFS reste quelques secondes en *safe mode* (lecture seule, le temps que les DataNodes déclarent leurs blocs). Relance complète mesurée ([docs/lot9/relance_cluster.txt](lot9/relance_cluster.txt)) : `down` puis `up` en 14 s ; YARN prêt 9 s après le lancement du `up`, HDFS 38 s après ; premier job Spark sur YARN terminé **60 s** après le début du `down`.
 
 ### 2.2 Contrôle de santé (2 minutes)
 
