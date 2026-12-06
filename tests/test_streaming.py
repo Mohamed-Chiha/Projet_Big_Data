@@ -7,6 +7,7 @@ from pyspark.sql import functions as F
 
 from src.streaming import capteurs as C
 from src.streaming.run_streaming import demarrer, ecrire_par_lot
+from tests import dictionnaire as D
 
 SEUILS = {"temperature": 85, "vibration": 12, "pression": 8}
 
@@ -113,3 +114,10 @@ def test_normaliser_valeurs(spark, df_texte):
                     "2026-01-31T08:00:02.110+01:00", None, "/x/capteurs_20260131T080005.jsonl")])
     r = C.normaliser(df).first()
     assert (r["metric"], r["value"], round(r["retard_s"], 2)) == ("temperature", 58.14, 2.89)
+
+
+def test_dictionnaire_decrit_les_tables_du_flux(flux):
+    """docs/DICTIONNAIRE_DONNEES.md : colonnes et types des quatre tables écrites par le streaming."""
+    tables = ["/silver/capteurs", "/rejects/capteurs", "/gold/capteurs_alertes", "/gold/capteurs_fenetres"]
+    produites = {t: D.schema(flux(t.lstrip("/"))) for t in tables}
+    assert D.ecarts(produites, D.tables_documentees()) == []

@@ -1,6 +1,5 @@
 #!/bin/bash
 # Prépare HDFS : dossiers, droits et quotas. Sans risque si on le relance.
-# Lancé automatiquement par le service hdfs-init de docker-compose.
 # À la main : docker exec client bash /workspace/scripts/init_hdfs.sh
 set -e
 
@@ -12,7 +11,9 @@ DOSSIERS="/raw /bronze /silver /rejects /gold /checkpoints /landing /audit"
 
 hdfs dfs -mkdir -p $DOSSIERS /user/etl /spark-logs
 hdfs dfs -chown -R etl:hadoop $DOSSIERS /user/etl
-hdfs dfs -chmod -R 755 $DOSSIERS
+# Non récursif : une relance ne doit pas rouvrir les rejets qui contiennent des données
+# personnelles en clair (dossiers en 700, posés par lancer_silver.sh)
+hdfs dfs -chmod 755 $DOSSIERS
 hdfs dfs -chmod 1777 /spark-logs
 # Zone de travail des jobs MapReduce (lot 6) : chaque utilisateur y crée son dossier
 hdfs dfs -mkdir -p /tmp

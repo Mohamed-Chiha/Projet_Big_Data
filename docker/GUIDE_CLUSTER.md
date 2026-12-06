@@ -5,7 +5,7 @@ Ce document présente l'architecture, le démarrage et l'exploitation du cluster
 Il permet à un membre de l'équipe de lancer le cluster, de vérifier son fonctionnement et d'exécuter des traitements sans assistance.
 Le guide s'applique à **Windows (WSL2), Linux et macOS**, à condition que l'environnement Docker soit correctement configuré.
 
-> **Prérequis :** avant toute utilisation, suivre le [Guide d'installation](../INSTALLATION.md).
+> **Prérequis :** avant toute utilisation, suivre le [Guide d'installation](../Installation.md).
 >
 > Les commandes ci-dessous doivent être exécutées depuis le terminal utilisé lors de l'installation : Ubuntu/WSL2 sous Windows, terminal Linux ou terminal macOS.
 
@@ -684,7 +684,7 @@ Cette procédure résume les contrôles à effectuer après le démarrage du clu
 
 ## 10. Documentation complémentaire
 
-- [Installation de l'environnement](../INSTALLATION.md)
+- [Installation de l'environnement](../Installation.md)
 - [Documentation Apache Hadoop](https://hadoop.apache.org/docs/r3.3.6/)
 - [Documentation Apache Spark 3.5.1](https://spark.apache.org/docs/3.5.1/)
 - [Documentation Docker Compose](https://docs.docker.com/compose/)

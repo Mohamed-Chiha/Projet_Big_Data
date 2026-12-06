@@ -1,0 +1,21 @@
+# Mémoire des conteneurs pendant un pipeline bronze, silver, gold sur YARN (2026-12-06 22:28)
+# Livraison de démonstration (tests/donnees/J1) sous hdfs://namenode:8020/tmp/lot9_mesure ; échantillonnage continu de docker stats.
+# Code retour du pipeline : 0 ; durée totale : 64 s (trois spark-submit successifs)
+  2026-12-06 22:27:45 INFO    bronze | fin du job bronze en 9.5 s : 4 étape(s), en échec : aucune
+  2026-12-06 22:28:08 INFO    silver | fin du job silver en 13.8 s : 4 étape(s), en échec : aucune
+  2026-12-06 22:28:31 INFO    gold | fin du job gold en 14.5 s : 13 étape(s), en échec : aucune
+
+| Conteneur | Pic mesuré | Limite (docker-compose.yml) | Part de la limite |
+|---|---:|---:|---:|
+| namenode | 182 Mo | 1024 Mo | 18 % |
+| datanode1 | 160 Mo | 640 Mo | 25 % |
+| datanode2 | 148 Mo | 640 Mo | 23 % |
+| datanode3 | 164 Mo | 640 Mo | 26 % |
+| resourcemanager | 225 Mo | 1024 Mo | 22 % |
+| nodemanager1 | 977 Mo | 3072 Mo | 32 % |
+| nodemanager2 | 684 Mo | 3072 Mo | 22 % |
+| historyserver | 180 Mo | 640 Mo | 28 % |
+| client | 648 Mo | 1536 Mo | 42 % |
+| **total des pics** | 3368 Mo | 12288 Mo | 27 % |
+
+Le total additionne les pics de chaque conteneur, atteints à des moments différents : c'est un majorant de la mémoire utilisée en même temps.

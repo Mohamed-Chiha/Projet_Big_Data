@@ -1,0 +1,30 @@
+# Relance complète du cluster, chronométrée (2026-12-06 22:26)
+# Image déjà construite (le premier build télécharge Hadoop et Spark : environ 30 min, une seule fois).
+# Séquence : docker compose down (sans -v : les volumes HDFS restent), up -d, attente de HDFS et YARN, puis un job Spark sur YARN.
+# Machine : 8 cœurs, 16 Go de RAM ; Docker : 8 CPU, 7.8 Go
+
+ Network hadoop Removed 
+[22:26:37] down terminé en 12 s
+ Container client Started 
+[22:26:39] up -d terminé en 2 s (9 conteneurs démarrés)
+[22:26:46] YARN prêt (2 NodeManagers RUNNING) : 9 s après le up
+[22:27:15] HDFS prêt (hors safe mode, 3 DataNodes vivants) : 38 s après le up
+  spark-submit pi.py sur YARN : Pi is roughly 3.141720
+[22:27:25] premier job Spark sur YARN terminé : 48 s après le up
+
+Total, de « docker compose down » à la fin du premier job Spark : 60 s
+
+# Après la relance : les trois DataNodes doivent avoir le même nombre de blocs (fiche d'incident du lot 8)
+  datanode1 : 103 blocs
+  datanode2 : 103 blocs
+  datanode3 : 103 blocs
+  fsck : Status: HEALTHY
+  client Up 49 seconds
+  datanode1 Up 49 seconds
+  datanode2 Up 49 seconds
+  datanode3 Up 49 seconds
+  historyserver Up 49 seconds
+  namenode Up 49 seconds
+  nodemanager1 Up 49 seconds
+  nodemanager2 Up 49 seconds
+  resourcemanager Up 49 seconds
