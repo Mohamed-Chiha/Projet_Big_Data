@@ -43,7 +43,7 @@ Tous les scénarios calculent exactement le même résultat : seule la façon de
 
 ### Le jeu de mesure
 
-20 000 000 de commandes générées à graine fixe ([`src/performance/jeu.py`](../src/performance/jeu.py), réglages dans `conf/pipeline.yaml`, section `performance`), avec les colonnes du silver :
+20 000 000 de commandes générées à graine fixe ([`src/performance/jeu.py`](../src/performance/jeu.py), réglages dans `config/pipeline.yaml`, section `performance`), avec les colonnes du silver :
 
 - 12 mois (2026), 10 pays, 600 produits, 866 versions de prix (un produit sur trois change de prix dans l'année) ;
 - **produit chaud P00042 : 30 % des commandes**, le reste suit une loi en puissance (P00001 à P00003 sont aussi « chauds ») ;
@@ -107,7 +107,7 @@ Même requête (Parquet, jointure sort-merge), seul `spark.sql.shuffle.partition
 | Médiane | 4,0 s | 3,7 s | 3,4 s | **3,0 s** | 3,4 s | 3,9 s | 4,8 s | 3,0 s |
 | Tâches | 14 | 22 | 38 | 70 | 134 | 248 | 656 | 12 |
 
-La courbe est en U. Avec 200 partitions, on lance 656 tâches pour 69 Mo de shuffle (0,35 Mo par partition) : le coût de planification de chaque tâche domine. Avec 2 ou 4, les partitions sont grosses et la partition chaude devient énorme (tâche la plus longue : 1,55 s à 4 partitions). **16 est le minimum mesuré** : environ 5 Mo par partition et 8 partitions par cœur (2 cœurs). C'est aussi la valeur déjà utilisée par le pipeline (`spark.shuffle_partitions: 16` dans `conf/pipeline.yaml`) : le lot 7 la justifie par la mesure.
+La courbe est en U. Avec 200 partitions, on lance 656 tâches pour 69 Mo de shuffle (0,35 Mo par partition) : le coût de planification de chaque tâche domine. Avec 2 ou 4, les partitions sont grosses et la partition chaude devient énorme (tâche la plus longue : 1,55 s à 4 partitions). **16 est le minimum mesuré** : environ 5 Mo par partition et 8 partitions par cœur (2 cœurs). C'est aussi la valeur déjà utilisée par le pipeline (`spark.shuffle_partitions: 16` dans `config/cluster.yaml`) : le lot 7 la justifie par la mesure.
 
 AQE, laissé libre de regrouper les 200 partitions, atteint le même temps (3,0 s) sans réglage. **Choix : 16 partitions et AQE activé.** Les deux sont redondants sur ce volume (le retrait de l'un ou de l'autre ne coûte rien, voir le classement), mais 16 est une valeur fixe calée sur ce cluster et ce volume : AQE la corrige si le volume change. C'est le filet de sécurité.
 

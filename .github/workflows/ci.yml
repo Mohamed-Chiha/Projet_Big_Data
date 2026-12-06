@@ -35,10 +35,16 @@ jobs:
       - name: Syntaxe Python (src, tests, scripts)
         run: python -m compileall -q src tests scripts
 
-      - name: Configuration YAML lisible
+      - name: Configuration lisible dans chaque environnement
         run: |
           pip install -q pyyaml
-          python -c "import yaml; c = yaml.safe_load(open('conf/pipeline.yaml')); print('Clés :', sorted(c))"
+          python - <<'EOF'
+          from src.common.config import charger_config, chemin, environnements
+          for env in environnements():
+              c = charger_config(env)
+              print(f"{env:8} stockage={c['stockage']:<40} master={c['spark']['master']:<9} "
+                    f"audit={chemin(c, 'audit')}")
+          EOF
 
       - name: Docker Compose valide
         run: docker compose -f docker/docker-compose.yml config --quiet

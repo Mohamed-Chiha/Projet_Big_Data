@@ -1,20 +1,39 @@
+import logging
+
 import pytest
-from pyspark.sql import SparkSession
+
+from src.common.config import charger_config
+from src.common.journal import RACINE
+from src.common.spark import creer_session
 
 
 @pytest.fixture(scope="session")
-def spark():
-    session = (SparkSession.builder
-               .master("local[2]")                        # prioritaire sur spark-defaults.conf (yarn)
-               .appName("tests")
-               .config("spark.sql.session.timeZone", "Europe/Paris")
-               .config("spark.sql.legacy.timeParserPolicy", "CORRECTED")
-               .config("spark.sql.shuffle.partitions", 2)
-               .config("spark.eventLog.enabled", "false")  # ne pas remplir le History Server
-               .config("spark.ui.enabled", "false")
-               .getOrCreate())
+def conf_locale():
+    """Configuration de l'environnement local (config/local.yaml), réduite à 2 cœurs et 2 partitions.
+    Les tests passent par le même code que les jobs : charger_config puis creer_session."""
+    conf = charger_config("local")
+    conf["spark"].update(master="local[2]", shuffle_partitions=2)
+    return conf
+
+
+@pytest.fixture(scope="session")
+def spark(conf_locale):
+    # master local : prioritaire sur spark-defaults.conf (yarn) du conteneur client ;
+    # config/local.yaml coupe l'interface web et le History Server
+    session = creer_session("tests", conf_locale)
     yield session
     session.stop()
+
+
+@pytest.fixture(autouse=True)
+def journal_isole():
+    """Après chaque test, le journal du pipeline est remis à zéro : un test ne doit pas écrire
+    dans le fichier ou la sortie (capturée puis fermée) d'un autre."""
+    yield
+    racine = logging.getLogger(RACINE)
+    for h in list(racine.handlers):
+        racine.removeHandler(h)
+        h.close()
 
 
 @pytest.fixture

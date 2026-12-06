@@ -1,7 +1,7 @@
 """Vérifie le contenu de la couche silver (échantillon J1). Affiche [OK] ou [KO] par contrôle.
 Usage : docker exec -e HADOOP_USER_NAME=etl client spark-submit /workspace/scripts/verifier_silver.py
 """
-from pyspark.sql import SparkSession, Window, functions as F
+from pyspark.sql import SparkSession, functions as F
 from pyspark.sql.utils import AnalysisException
 
 spark = (SparkSession.builder.appName("verification_silver")
@@ -94,12 +94,12 @@ for t in ["produits", "clients", "commandes", "logs_web"]:
 print("\nRépartition des motifs de rejet des commandes :")
 lire("rejects/commandes").groupBy("motif_rejet").count().orderBy(F.desc("count")).show(truncate=False)
 
-# 7. Audit : dernière exécution de chaque table
-dernier = (lire("silver/_audit")
-           .withColumn("r", F.row_number().over(Window.partitionBy("job").orderBy(F.desc("debut"))))
-           .filter("r = 1"))
-verifier("audit : dernière exécution non OK", dernier.filter("statut != 'OK'").count(), 0)
-dernier.select("job", "statut", "n_total", "n_propres", "n_rejets", "n_doublons", "debut").show(truncate=False)
+# 7. Audit (table du lot 8, config/pipeline.yaml : chemins.audit) : dernière exécution du job silver
+audit = lire("audit/executions").filter("job = 'silver'")
+derniere = audit.filter(F.col("app_id") == audit.orderBy(F.desc("debut")).first()["app_id"])
+verifier("audit : étapes de la dernière exécution silver non OK", derniere.filter("statut != 'OK'").count(), 0)
+derniere.select("etape", "statut", "lignes_lues", "lignes_ecrites", "lignes_rejetees", "lignes_doublons",
+                "duree_s", "debut").show(truncate=False)
 
 print("TOTAL :", "TOUT EST OK" if not echecs else f"{len(echecs)} contrôle(s) en échec : {echecs}")
 spark.stop()

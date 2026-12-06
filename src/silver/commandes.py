@@ -3,6 +3,8 @@
 Une livraison est traitée à la fois ; sa partition ingest_date est remplacée
 (rejeu sans doublon). Les référentiels silver produits et clients doivent exister.
 """
+import logging
+
 from pyspark import StorageLevel
 from pyspark.sql import functions as F
 
@@ -16,6 +18,7 @@ CANAUX = ["web", "edi", "commercial", "partenaire"]
 # Ordre du cycle de vie : en cas de conflit, le statut le plus avancé gagne (hypothèse)
 RANG_STATUT = {"RETURNED": 4, "CANCELLED": 3, "COMPLETED": 2, "SHIPPED": 1}
 QUANTITE_ATYPIQUE = 200
+JOURNAL = logging.getLogger("pipeline.silver")
 
 COLONNES_CONNUES = ["order_id", "order_ts", "customer_id", "product_id", "quantity",
                     "unit_price_eur", "country", "warehouse_id", "channel", "status"]
@@ -97,7 +100,7 @@ def executer(spark, conf, jour):
               .filter(F.col("ingest_date") == jour))
     inconnues = colonnes_inconnues(bronze)
     if inconnues:
-        print(f"[SCHEMA] commandes {jour} : colonnes non traitées par le silver {inconnues}")
+        JOURNAL.warning("schéma des commandes %s : colonnes non traitées par le silver %s", jour, inconnues)
     total = bronze.count()
 
     # « tag » sert deux fois (rejets et valides) : sans cache, le bronze serait relu deux fois

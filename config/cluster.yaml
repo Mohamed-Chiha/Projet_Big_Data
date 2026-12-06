@@ -1,0 +1,17 @@
+# Environnement « cluster » (par défaut) : Spark sur YARN, données dans HDFS.
+# Complète config/pipeline.yaml ; une clé définie ici remplace celle du fichier commun.
+# Lancement : docker exec -e HADOOP_USER_NAME=etl client bash /workspace/scripts/lancer_job.sh src/exemple.py --jour J1
+
+environnement: cluster
+stockage: hdfs://namenode:8020      # racine de toutes les zones (chemins: dans pipeline.yaml)
+
+spark:
+  master: yarn                      # 2 exécuteurs de 1 cœur (docker/conf/spark-defaults.conf)
+  # 200 par défaut : beaucoup trop pour nos volumes. 16 = minimum mesuré au lot 7
+  # (docs/LOT7_PERFORMANCE.md, balayage du nombre de partitions).
+  shuffle_partitions: 16
+  options: {}                       # le reste vient de spark-defaults.conf (mémoire, History Server)
+
+journal:
+  dossier: /workspace/logs          # dossier du projet monté dans le conteneur client : visible depuis l'hôte
+  niveau: INFO

@@ -1,8 +1,7 @@
 """Ingestion bronze : copie une livraison (J1, J2 ou J3) en Parquet partitionné par livraison.
 
-Usage (sur le cluster) :
-    docker exec -e HADOOP_USER_NAME=etl client \
-        spark-submit /workspace/src/bronze/ingestion.py --jour J1
+Usage (sur le cluster ; en local : PIPELINE_ENV=local devant, voir config/local.yaml) :
+    docker exec -e HADOOP_USER_NAME=etl client bash /workspace/scripts/lancer_bronze.sh J1
 
 Le bronze garde les données telles quelles : toutes les colonnes restent en texte.
 Aucune ligne n'est perdue :
@@ -14,12 +13,19 @@ Aucune ligne n'est perdue :
 Les contrôles qualité et les rejets sont faits en silver.
 Rejouer un même jour remplace sa partition : aucun doublon n'est créé.
 Les capteurs ne passent pas ici : stream_replay.py les dépose pour le streaming.
+Chaque table est une étape de la table d'audit : lignes lues (fichiers bruts) et écrites (bronze).
 """
 import argparse
+import logging
 
-from pyspark.sql import SparkSession, functions as F
+from pyspark.sql import functions as F
 from pyspark.sql.types import StructType, StructField, StringType
 from pyspark.sql.utils import AnalysisException
+
+from src.common.config import chemin
+from src.common.execution import ajouter_option_env, lancer_job
+
+JOURNAL = logging.getLogger("pipeline.bronze")
 
 # Une entrée par source : nom de la table bronze -> format du fichier brut
 SOURCES = {
@@ -103,53 +109,55 @@ def comparer_schema(spark, chemin_table, colonnes):
     anciennes = set(anciennes) - COLONNES_TECHNIQUES
     nouvelles = set(colonnes) - COLONNES_TECHNIQUES
     if nouvelles - anciennes:
-        print(f"[SCHEMA] {chemin_table} : nouvelles colonnes {sorted(nouvelles - anciennes)}")
+        JOURNAL.warning("schéma de %s : nouvelles colonnes %s", chemin_table, sorted(nouvelles - anciennes))
     if anciennes - nouvelles:
-        print(f"[SCHEMA] {chemin_table} : colonnes absentes {sorted(anciennes - nouvelles)}")
+        JOURNAL.warning("schéma de %s : colonnes absentes %s", chemin_table, sorted(anciennes - nouvelles))
+
+
+def ingerer_table(spark, fmt, entree, sortie, jour, etape):
+    """Copie un dossier brut dans sa table bronze, puis compare les lignes écrites aux lignes brutes."""
+    attendu = controler_brut(spark, entree, fmt)
+    df = (lire_brut(spark, entree, fmt)
+          .withColumn("ingest_date", F.lit(jour))
+          .withColumn("source_file", F.input_file_name())
+          .withColumn("ingest_ts", F.current_timestamp()))
+    comparer_schema(spark, sortie, df.columns)
+
+    # Seule la partition du jour traité est remplacée (partitionOverwriteMode dynamic,
+    # src/common/spark.py) : les autres jours sont conservés
+    (df.write.mode("overwrite")
+       .partitionBy("ingest_date")
+       .parquet(sortie))
+
+    # Contrôle sur ce qui est réellement écrit : aucune ligne perdue ni ajoutée
+    bronze = spark.read.parquet(sortie).filter(F.col("ingest_date") == jour)
+    nb_bronze = bronze.count()
+    etape.compter(lues=attendu["attendues"], ecrites=nb_bronze)
+    if fmt == "csv":
+        nb_corrompues = bronze.filter(F.col(COLONNE_CORROMPUE).isNotNull()).count()
+        etape.message = f"dont {nb_corrompues} mal formées ; {attendu['vides']} lignes vides ignorées"
+    if nb_bronze != attendu["attendues"]:
+        etape.ecart(f"{attendu['attendues']} lignes attendues, {nb_bronze} en bronze")
+
+
+def lancer(spark, conf, jour, suivi, source=None, cible=None):
+    """Une étape d'audit par table ; une table en erreur n'empêche pas les suivantes."""
+    source = source or chemin(conf, "raw")
+    cible = cible or chemin(conf, "bronze")
+    for table, fmt in SOURCES.items():
+        with suivi.etape(table, bloquante=False) as etape:
+            ingerer_table(spark, fmt, f"{source}/{jour}/{table}", f"{cible}/{table}", jour, etape)
 
 
 def main():
-    parser = argparse.ArgumentParser()
+    parser = ajouter_option_env(argparse.ArgumentParser())
     parser.add_argument("--jour", required=True, help="J1, J2 ou J3")
-    parser.add_argument("--source", default="hdfs://namenode:8020/raw")
-    parser.add_argument("--cible", default="hdfs://namenode:8020/bronze")
+    parser.add_argument("--source", default=None, help="remplace la zone raw de la configuration")
+    parser.add_argument("--cible", default=None, help="remplace la zone bronze de la configuration")
     args = parser.parse_args()
-
-    spark = SparkSession.builder.appName(f"ingestion_bronze_{args.jour}").getOrCreate()
-    # Seule la partition du jour traité est remplacée, les autres jours sont conservés
-    spark.conf.set("spark.sql.sources.partitionOverwriteMode", "dynamic")
-
-    erreurs = 0
-    for table, fmt in SOURCES.items():
-        entree = f"{args.source}/{args.jour}/{table}"
-        sortie = f"{args.cible}/{table}"
-
-        attendu = controler_brut(spark, entree, fmt)
-        df = (lire_brut(spark, entree, fmt)
-              .withColumn("ingest_date", F.lit(args.jour))
-              .withColumn("source_file", F.input_file_name())
-              .withColumn("ingest_ts", F.current_timestamp()))
-        comparer_schema(spark, sortie, df.columns)
-
-        (df.write.mode("overwrite")
-           .partitionBy("ingest_date")
-           .parquet(sortie))
-
-        # Contrôle sur ce qui est réellement écrit : aucune ligne perdue ni ajoutée
-        bronze = spark.read.parquet(sortie).filter(F.col("ingest_date") == args.jour)
-        nb_bronze = bronze.count()
-        detail = ""
-        if fmt == "csv":
-            nb_corrompues = bronze.filter(F.col(COLONNE_CORROMPUE).isNotNull()).count()
-            detail = f" (dont {nb_corrompues} mal formées, {attendu['vides']} lignes vides ignorées)"
-        ok = nb_bronze == attendu["attendues"]
-        erreurs += not ok
-        print(f"[{'OK' if ok else 'ÉCART'}] {table} : {attendu['attendues']} lignes attendues, "
-              f"{nb_bronze} en bronze{detail}")
-
-    spark.stop()
-    if erreurs:
-        raise SystemExit(f"{erreurs} table(s) en écart : ingestion à vérifier")
+    lancer_job("bronze", args.jour,
+               lambda spark, conf, suivi: lancer(spark, conf, args.jour, suivi, args.source, args.cible),
+               env=args.env, appli=f"ingestion_bronze_{args.jour}")
 
 
 if __name__ == "__main__":

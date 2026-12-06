@@ -7,9 +7,9 @@ set -e
 JOUR="${1:-J1}"
 RACINE="$2"
 cd /workspace
-SORTIE=$(python3 -c "import yaml; print(yaml.safe_load(open('conf/pipeline.yaml'))['mapreduce']['sortie'])")
+SORTIE=$(python3 -c "import yaml; print(yaml.safe_load(open('config/pipeline.yaml'))['mapreduce']['sortie'])")
 SORTIE="${RACINE:-$SORTIE}"
-read DEBUT FIN < <(python3 -c "import yaml; p = yaml.safe_load(open('conf/pipeline.yaml'))['livraisons']['$JOUR']; print(p['debut'], p['fin'])")
+read DEBUT FIN < <(python3 -c "import yaml; p = yaml.safe_load(open('config/pipeline.yaml'))['livraisons']['$JOUR']; print(p['debut'], p['fin'])")
 JAR=$(ls /opt/hadoop/share/hadoop/tools/lib/hadoop-streaming-*.jar)
 ms() { date +%s%3N; }
 

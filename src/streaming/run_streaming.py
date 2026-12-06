@@ -8,12 +8,13 @@ Usage : voir scripts/lancer_streaming.sh
 """
 import argparse
 import time
-from datetime import datetime
 
 from pyspark.sql import functions as F
 
-from src.common.audit import ecrire_audit
+from src.common.audit import ARRET, ERREUR, Suivi
 from src.common.config import charger_config, chemin
+from src.common.execution import ajouter_option_env
+from src.common.journal import creer_journal
 from src.common.spark import creer_session
 from src.common.qualite import compter, vers_rejets
 from src.streaming import capteurs as C
@@ -81,15 +82,26 @@ def main():
                         help="traite les fichiers déjà déposés puis s'arrête (trigger availableNow)")
     parser.add_argument("--duree", type=int, default=0, help="secondes avant arrêt, 0 = Ctrl+C")
     parser.add_argument("--fichiers-par-lot", type=int, default=None)
+    ajouter_option_env(parser)
     args = parser.parse_args()
 
-    conf = charger_config()
+    conf = charger_config(args.env)
+    journal = creer_journal("streaming", conf)
     spark = creer_session("streaming_capteurs", conf)
     # 100 par défaut : trop peu pour faire le bilan d'un flux de plus de 15 min
     spark.conf.set("spark.sql.streaming.numRecentProgressUpdates", 2000)
-    debut = datetime.now()
+    try:
+        with Suivi(spark, conf, "streaming", "flux", journal) as suivi, suivi.etape("capteurs") as e:
+            suivre(spark, conf, args, journal, e)
+    finally:
+        spark.stop()
+    if suivi.echecs:
+        raise SystemExit(f"streaming en erreur : {suivi.lignes[-1]['message']}")
+
+
+def suivre(spark, conf, args, journal, e):
+    """Démarre les requêtes, affiche leur avancement, puis note le bilan dans l'étape d'audit."""
     requetes = demarrer(spark, conf, args)
-    statut = "OK"
     try:
         if args.une_fois:
             for q in requetes:
@@ -99,27 +111,22 @@ def main():
             while all(q.isActive for q in requetes) and (fin is None or time.time() < fin):
                 time.sleep(10)
                 for nom, b in bilan(requetes).items():
-                    print(f"[{datetime.now():%H:%M:%S}] {nom} : {b['lus']} lignes lues, "
-                          f"{b['tardifs']} tardives ignorées")
+                    journal.info("%s : %s lignes lues, %s tardives ignorées", nom, b["lus"], b["tardifs"])
     except KeyboardInterrupt:
-        statut = "ARRET"
+        e.statut, e.message = ARRET, "arrêté par Ctrl+C"        # arrêt normal d'un flux continu
     finally:
         for q in requetes:
             if q.exception():
-                statut = f"ERREUR {q.name}: {q.exception()}"[:500]
+                e.statut, e.message = ERREUR, f"{q.name}: {q.exception()}"[:1000]
             q.stop()
 
     b = bilan(requetes)
     for nom, x in b.items():
-        print(f"[{statut[:6]}] {nom} : {x['lots']} micro-lots, {x['lus']} lignes lues, "
-              f"{x['tardifs']} tardives ignorées")
-    ecrire_audit(spark, conf, "streaming_capteurs", "flux", debut, statut,
-                 {"total": b["rejets"]["lus"],
-                  "propres": compter(spark, chemin(conf, "silver", "capteurs")),
-                  "rejets": compter(spark, chemin(conf, "rejets", "capteurs"))})
-    spark.stop()
-    if statut.startswith("ERREUR"):
-        raise SystemExit(statut)
+        journal.info("%s : %s micro-lots, %s lignes lues, %s tardives ignorées",
+                     nom, x["lots"], x["lus"], x["tardifs"])
+    e.compter(lues=b["rejets"]["lus"],
+              ecrites=compter(spark, chemin(conf, "silver", "capteurs")),
+              rejetees=compter(spark, chemin(conf, "rejets", "capteurs")))
 
 
 if __name__ == "__main__":

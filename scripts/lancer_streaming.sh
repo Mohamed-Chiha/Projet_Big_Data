@@ -6,7 +6,4 @@
 #   --fichiers-par-lot 6  limite chaque micro-lot (6 fichiers = 30 s de flux)
 # Le flux est alimenté en parallèle par rejouer_capteurs.sh.
 set -e
-cd /workspace
-rm -f /tmp/src.zip
-python3 -m zipfile -c /tmp/src.zip src
-spark-submit --py-files /tmp/src.zip src/streaming/run_streaming.py "$@"
+bash "$(dirname "$0")/lancer_job.sh" src/streaming/run_streaming.py "$@"
