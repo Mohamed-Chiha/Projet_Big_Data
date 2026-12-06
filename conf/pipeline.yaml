@@ -7,6 +7,8 @@ chemins:
   gold : /gold
   rejets: /rejects
   audit: /silver/_audit     # le « _ » en tete : Spark ignore ce dossier quand il lit /silver
+  landing: /landing         # depot des fichiers capteurs par stream_replay.py
+  checkpoints: /checkpoints
 
 # Periode de commandes attendue dans chaque livraison (debut inclus, fin exclue)
 livraisons:
@@ -25,3 +27,14 @@ gold:
   incident:
     k_sigma: 3                       # z-score minimal (taux 5xx ET temps de réponse)
     min_erreurs_5xx: 5               # garde-fou contre les heures creuses
+
+streaming:
+  # Retard max mesure sur J1 entre event_time et l'arrivee du fichier : 300 s.
+  # 6 minutes = ce retard + 1 minute de marge. Au-dela, l'evenement est ignore.
+  watermark: 6 minutes
+  fenetre: 1 minute
+  declencheur: 10 seconds
+  seuils: {temperature: 85, vibration: 12, pression: 8}   # °C, mm/s, bar
+
+mapreduce:
+  sortie: /gold/lot6
