@@ -117,11 +117,15 @@ jobs:
         if: ${{ !cancelled() && steps.installation.outcome == 'success' && hashFiles('tests/test_mapreduce.py') != '' }}
         run: python -m pytest tests/test_mapreduce.py -v --junitxml=rapports/9_mapreduce.xml
 
+      - name: Performance · jeu de mesure, indicateur, skew, stockage
+        if: ${{ !cancelled() && steps.installation.outcome == 'success' && hashFiles('tests/test_performance.py') != '' }}
+        run: python -m pytest tests/test_performance.py -v --junitxml=rapports/10_performance.xml
+
       - name: Aucun fichier de test oublié
         if: ${{ !cancelled() && steps.installation.outcome == 'success' }}
         run: |
           # Un nouveau fichier tests/test_*.py doit avoir sa propre étape ci-dessus
-          connus="test_bronze.py test_normalisation.py test_produits.py test_clients.py test_commandes.py test_logs_web.py test_gold.py test_streaming.py test_mapreduce.py"
+          connus="test_bronze.py test_normalisation.py test_produits.py test_clients.py test_commandes.py test_logs_web.py test_gold.py test_streaming.py test_mapreduce.py test_performance.py"
           oublies=""
           for f in tests/test_*.py; do
             case " $connus " in *" $(basename "$f") "*) ;; *) oublies="$oublies $f" ;; esac
@@ -141,11 +145,12 @@ jobs:
           NOMS = {"1_bronze": "Bronze", "2_normalisation": "Socle commun",
                   "3_silver_produits": "Silver · produits", "4_silver_clients": "Silver · clients",
                   "5_silver_commandes": "Silver · commandes", "6_silver_logs_web": "Silver · logs web",
-                  "7_gold": "Gold", "8_streaming": "Streaming", "9_mapreduce": "MapReduce / Spark"}
+                  "7_gold": "Gold", "8_streaming": "Streaming", "9_mapreduce": "MapReduce / Spark",
+                  "10_performance": "Performance"}
           lignes = ["| Couche | Tests | Réussis | Échecs | Erreurs | Durée |",
                     "|---|---:|---:|---:|---:|---:|"]
           total = [0, 0, 0, 0]
-          for f in sorted(glob.glob("rapports/*.xml")):
+          for f in sorted(glob.glob("rapports/*.xml"), key=lambda p: int(os.path.basename(p).split("_")[0])):
               racine = ET.parse(f).getroot()
               s = racine.find("testsuite") if racine.tag == "testsuites" else racine
               t, e, fl, sk = (int(s.get(k, 0)) for k in ("tests", "errors", "failures", "skipped"))
