@@ -38,3 +38,33 @@ streaming:
 
 mapreduce:
   sortie: /gold/lot6
+
+
+# Lot 7 : benchmark de performance (voir docs/LOT7_PERFORMANCE.md)
+performance:
+  racine: /tmp/bench7                 # jeux de mesure ; le vrai /raw, /bronze, /silver, /gold n'est pas touche
+  resultats: docs/lot7                # mesures (JSON), tableau de benchmark et plans explain, versionnes
+  repetitions: 3                      # chaque scenario est mesure 3 fois, on garde la mediane
+  graine: 7                           # meme graine = meme jeu a chaque generation
+
+  # Jeu synthetique : memes colonnes que silver/commandes.
+  lignes: 20000000                    # le sujet annonce 10 a 50 M de commandes ; a 4 M (une livraison) l'effet du skew est noye dans les frais fixes
+  partitions_generation: 16           # fichiers Parquet du jeu non partitionne
+  fichiers_csv: 600                   # une livraison brute arrive en parts de ~3 Mo (120 parts pour 4 M de lignes, kit et lot 6)
+  mois: 12                            # historique couvert (2026-01 a 2026-12)
+  produits: 600
+  produit_chaud: {id: P00042, part: 0.30}   # part des commandes portant sur le produit tres frequent
+  zipf: 2.0                           # forme de la queue : plus c'est haut, plus quelques produits dominent
+
+  # L'indicateur mesure : top N produits par pays, prix catalogue applicable a la date de commande.
+  # Trimestre = 3 mois sur 12 : le partitionnement par mois n'en lit que le quart.
+  periode: {debut: "2026-01-01", fin: "2026-04-01"}
+  top_n: 5
+
+  # Skew : une cle est « chaude » quand elle depasse 10 fois la mediane des cles.
+  seuil_cle_chaude: 10
+  salage: {plafond: 64}               # une cle chaude est repartie sur autant de sous-cles qu'une partition mediane en pese (64 au plus)
+  aqe_skew: {seuil_octets: 8MB, taille_cible: 4MB}   # AQE decoupe une partition si elle depasse 5 x la mediane ET ce seuil
+
+  # Version optimisee : ce que les mesures ont retenu (voir le parcours cumule du benchmark)
+  optimise: {compression: zstd, shuffle_partitions: 16, aqe: true}
