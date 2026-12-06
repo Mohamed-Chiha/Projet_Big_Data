@@ -6,6 +6,8 @@
 # Les DataNodes sont toujours relancés à la fin, même si le script s'interrompt.
 # Sortie : à l'écran et dans docs/lot7/ec/panne.txt.
 # Ce n'est pas la fiche d'incident du lot 8 : on mesure ici ce que chaque mode de stockage supporte.
+# Lot 8 : avant les adresses IP fixes de docker-compose.yml, la relance de deux DataNodes à la fois leur
+# faisait échanger leurs IP, et le NameNode supprimait des copies réelles (docs/lot8/FICHE_INCIDENT_DATANODE.md).
 set -u
 cd "$(dirname "$0")/.."
 B=/tmp/bench7_ec

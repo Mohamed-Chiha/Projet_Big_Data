@@ -1,0 +1,38 @@
+# Journal du NameNode (docker logs namenode), heure UTC : les deux réinscriptions qui ont créé la copie fantôme
+# datanode1 = 3b3bd80e, datanode2 = 11d6a6d8 (stockage DS-8b08…), datanode3 = 62968daf (stockage DS-0755…)
+# Contexte : test de panne double du lot 7 (scripts/tester_panne_datanode_ec.sh), qui arrête puis relance datanode2 et datanode3, deux fois.
+
+## 18:59:35, première relance : Docker a échangé les IP (datanode2 prend .3, ancienne IP de datanode3 ; datanode3 prend .6)
+2026-12-06 18:59:35,718 INFO hdfs.StateChange: BLOCK* registerDatanode: from DatanodeRegistration(192.168.148.3:9866, datanodeUuid=11d6a6d8-f6db-4617-9ed0-d6df739bf22f, infoPort=9864, infoSecurePort=0, ipcPort=9867, storageInfo=lv=-57;cid=g
+2026-12-06 18:59:35,718 INFO namenode.NameNode: BLOCK* registerDatanode: 192.168.148.3:9866
+2026-12-06 18:59:35,749 INFO net.NetworkTopology: Removing a node: /default-rack/192.168.148.3:9866
+2026-12-06 18:59:35,749 INFO hdfs.StateChange: BLOCK* registerDatanode: 192.168.148.6:9866 is replaced by DatanodeRegistration(192.168.148.3:9866, datanodeUuid=11d6a6d8-f6db-4617-9ed0-d6df739bf22f, infoPort=9864, infoSecurePort=0, ipcPort=9
+2026-12-06 18:59:35,749 INFO net.NetworkTopology: Removing a node: /default-rack/192.168.148.6:9866
+2026-12-06 18:59:35,749 INFO net.NetworkTopology: Adding a new node: /default-rack/192.168.148.3:9866
+2026-12-06 18:59:35,783 INFO hdfs.StateChange: BLOCK* registerDatanode: from DatanodeRegistration(192.168.148.6:9866, datanodeUuid=62968daf-eecc-4eac-ae9b-fc6d7716eb79, infoPort=9864, infoSecurePort=0, ipcPort=9867, storageInfo=lv=-57;cid=g
+2026-12-06 18:59:35,783 INFO namenode.NameNode: BLOCK* registerDatanode: 192.168.148.3:9866
+2026-12-06 18:59:35,785 INFO net.NetworkTopology: Removing a node: /default-rack/192.168.148.3:9866
+2026-12-06 18:59:35,787 INFO net.NetworkTopology: Adding a new node: /default-rack/192.168.148.6:9866
+2026-12-06 18:59:35,801 INFO blockmanagement.DatanodeDescriptor: Adding new storage ID DS-0755788c-2947-4f9e-8d30-ba43d54e7e4f for DN 192.168.148.6:9866
+2026-12-06 18:59:38,827 INFO hdfs.StateChange: BLOCK* registerDatanode: from DatanodeRegistration(192.168.148.3:9866, datanodeUuid=11d6a6d8-f6db-4617-9ed0-d6df739bf22f, infoPort=9864, infoSecurePort=0, ipcPort=9867, storageInfo=lv=-57;cid=g
+2026-12-06 18:59:38,827 INFO net.NetworkTopology: Adding a new node: /default-rack/192.168.148.3:9866
+2026-12-06 18:59:39,832 INFO blockmanagement.DatanodeDescriptor: Adding new storage ID DS-8b08318d-4e16-4ae0-b42b-dce415ac01c6 for DN 192.168.148.3:9866
+
+## 19:12:17, seconde relance : le stockage de datanode2 (DS-8b08) est rattaché une seconde fois
+2026-12-06 19:12:17,285 INFO hdfs.StateChange: BLOCK* registerDatanode: from DatanodeRegistration(192.168.148.6:9866, datanodeUuid=62968daf-eecc-4eac-ae9b-fc6d7716eb79, infoPort=9864, infoSecurePort=0, ipcPort=9867, storageInfo=lv=-57;cid=g
+2026-12-06 19:12:17,288 INFO namenode.NameNode: BLOCK* registerDatanode: 192.168.148.3:9866
+2026-12-06 19:12:17,288 INFO net.NetworkTopology: Removing a node: /default-rack/192.168.148.3:9866
+2026-12-06 19:12:17,288 INFO hdfs.StateChange: BLOCK* registerDatanode: 192.168.148.6:9866 is replaced by DatanodeRegistration(192.168.148.6:9866, datanodeUuid=62968daf-eecc-4eac-ae9b-fc6d7716eb79, infoPort=9864, infoSecurePort=0, ipcPort=9
+2026-12-06 19:12:17,288 INFO net.NetworkTopology: Removing a node: /default-rack/192.168.148.6:9866
+2026-12-06 19:12:17,288 INFO net.NetworkTopology: Adding a new node: /default-rack/192.168.148.6:9866
+2026-12-06 19:12:17,297 INFO hdfs.StateChange: BLOCK* registerDatanode: from DatanodeRegistration(192.168.148.3:9866, datanodeUuid=11d6a6d8-f6db-4617-9ed0-d6df739bf22f, infoPort=9864, infoSecurePort=0, ipcPort=9867, storageInfo=lv=-57;cid=g
+2026-12-06 19:12:17,297 INFO net.NetworkTopology: Adding a new node: /default-rack/192.168.148.3:9866
+2026-12-06 19:12:17,344 INFO blockmanagement.DatanodeDescriptor: Adding new storage ID DS-8b08318d-4e16-4ae0-b42b-dce415ac01c6 for DN 192.168.148.3:9866
+2026-12-06 19:12:17,483 INFO namenode.NameNode: FSCK started by root (auth:SIMPLE) from /192.168.148.8 for path /tmp/bench7_ec at Sun Dec 06 19:12:17 UTC 2026
+2026-12-06 19:12:18,147 INFO namenode.NameNode: FSCK started by root (auth:SIMPLE) from /192.168.148.8 for path /tmp/bench7_ec at Sun Dec 06 19:12:18 UTC 2026
+2026-12-06 19:12:19,020 INFO blockmanagement.BlockManager: Rescan of postponedMisreplicatedBlocks completed in 117 msecs. 0 blocks are left. 1557 blocks were removed.
+
+## Même minute sur datanode2 : suppression des copies désignées comme excédentaires
+lignes « Scheduling blk_… for deletion » de datanode2 entre 19:12 et 19:13 : 1557
+2026-12-06 19:12:23,331 INFO impl.FsDatasetAsyncDiskService: Scheduling blk_1073741828_1004 replica FinalizedReplica, blk_1073741828_1004, FINALIZED
+2026-12-06 19:12:23,334 INFO impl.FsDatasetAsyncDiskService: Scheduling blk_1073741829_1005 replica FinalizedReplica, blk_1073741829_1005, FINALIZED

@@ -11,4 +11,12 @@
   <property><name>dfs.namenode.http-bind-host</name><value>0.0.0.0</value></property>
   <!-- Évite des erreurs de noms d'hôtes dans Docker -->
   <property><name>dfs.namenode.datanode.registration.ip-hostname-check</name><value>false</value></property>
+  <!-- Lot 8, prévention de l'incident « panne d'un DataNode » (docs/lot8/FICHE_INCIDENT_DATANODE.md) :
+       un DataNode muet depuis 30 s est « stale ». Le NameNode le place alors en dernier dans la liste
+       des copies à lire : sans cela, il reste proposé jusqu'à sa déclaration de mort (630 s) et chaque
+       lecture qui tombe dessus attend 60 s. Pour écrire, il l'évite tant qu'il reste assez de nœuds
+       sains ; avec 3 DataNodes et une réplication 3, ce n'est pas le cas, et c'est le client qui l'exclut. -->
+  <property><name>dfs.namenode.stale.datanode.interval</name><value>30000</value></property>
+  <property><name>dfs.namenode.avoid.read.stale.datanode</name><value>true</value></property>
+  <property><name>dfs.namenode.avoid.write.stale.datanode</name><value>true</value></property>
 </configuration>

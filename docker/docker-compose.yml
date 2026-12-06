@@ -10,7 +10,8 @@ services:
       - "9870:9870"   # interface web HDFS
     volumes:
       - namenode:/hadoop/dfs/name
-    networks: [hadoop]
+    networks:
+      hadoop: {ipv4_address: 172.28.0.10}
     mem_limit: 1g
 
   datanode1:
@@ -18,10 +19,13 @@ services:
     container_name: datanode1
     hostname: datanode1
     command: ["datanode"]
+    # Lot 8 (fiche d'incident DataNode) : un DataNode qui plante redémarre seul ; un arrêt volontaire (docker stop) est respecté
+    restart: unless-stopped
     volumes:
       - datanode1:/hadoop/dfs/data
     depends_on: [namenode]
-    networks: [hadoop]
+    networks:
+      hadoop: {ipv4_address: 172.28.0.11}
     mem_limit: 640m
 
   datanode2:
@@ -29,10 +33,12 @@ services:
     container_name: datanode2
     hostname: datanode2
     command: ["datanode"]
+    restart: unless-stopped
     volumes:
       - datanode2:/hadoop/dfs/data
     depends_on: [namenode]
-    networks: [hadoop]
+    networks:
+      hadoop: {ipv4_address: 172.28.0.12}
     mem_limit: 640m
 
   datanode3:
@@ -40,10 +46,12 @@ services:
     container_name: datanode3
     hostname: datanode3
     command: ["datanode"]
+    restart: unless-stopped
     volumes:
       - datanode3:/hadoop/dfs/data
     depends_on: [namenode]
-    networks: [hadoop]
+    networks:
+      hadoop: {ipv4_address: 172.28.0.13}
     mem_limit: 640m
 
   # ---------- YARN ----------
@@ -55,7 +63,8 @@ services:
     ports:
       - "8088:8088"   # interface web YARN
     depends_on: [namenode]
-    networks: [hadoop]
+    networks:
+      hadoop: {ipv4_address: 172.28.0.20}
     mem_limit: 1g
 
   nodemanager1:
@@ -64,7 +73,8 @@ services:
     hostname: nodemanager1
     command: ["nodemanager"]
     depends_on: [resourcemanager]
-    networks: [hadoop]
+    networks:
+      hadoop: {ipv4_address: 172.28.0.21}
     mem_limit: 3g
 
   nodemanager2:
@@ -73,7 +83,8 @@ services:
     hostname: nodemanager2
     command: ["nodemanager"]
     depends_on: [resourcemanager]
-    networks: [hadoop]
+    networks:
+      hadoop: {ipv4_address: 172.28.0.22}
     mem_limit: 3g
 
   # ---------- SPARK ----------
@@ -87,7 +98,8 @@ services:
     ports:
       - "18080:18080" # interface web de l'historique Spark
     depends_on: [namenode, datanode1, datanode2, datanode3]
-    networks: [hadoop]
+    networks:
+      hadoop: {ipv4_address: 172.28.0.30}
     mem_limit: 640m
 
   client:
@@ -101,7 +113,8 @@ services:
     volumes:
       - ..:/workspace # le dossier ~/projet-bigdata est visible dans /workspace
     depends_on: [namenode, resourcemanager]
-    networks: [hadoop]
+    networks:
+      hadoop: {ipv4_address: 172.28.0.40}
     mem_limit: 1536m
 
 volumes:
@@ -113,3 +126,11 @@ volumes:
 networks:
   hadoop:
     name: hadoop
+    # Lot 8 (docs/lot8/FICHE_INCIDENT_DATANODE.md) : sous-réseau fixe et une adresse fixe par conteneur.
+    # Sans cela, Docker attribue les adresses dans l'ordre de démarrage : relancer deux DataNodes dans
+    # un autre ordre échange leurs IP, et le NameNode, qui repère aussi les DataNodes par leur IP,
+    # mélange leurs copies de blocs. Si ce sous-réseau est déjà pris sur la machine (erreur
+    # « Pool overlaps »), en choisir un autre libre et adapter les ipv4_address ci-dessus.
+    ipam:
+      config:
+        - subnet: 172.28.0.0/24

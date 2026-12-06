@@ -1,0 +1,55 @@
+# État après correction, 2026-12-06 21:38 (heure de Paris)
+
+## hdfs fsck / (résumé)
+Status: HEALTHY
+ Number of data-nodes:	3
+ Number of racks:		1
+ Total dirs:			243
+ Total symlinks:		0
+
+Replicated Blocks:
+ Total size:	7463941230 B
+ Total files:	1672
+ Total blocks (validated):	1647 (avg. block size 4531840 B)
+ Minimally replicated blocks:	1647 (100.0 %)
+ Over-replicated blocks:	0 (0.0 %)
+ Under-replicated blocks:	0 (0.0 %)
+ Mis-replicated blocks:		0 (0.0 %)
+ Default replication factor:	3
+ Average block replication:	3.0
+ Missing blocks:		0
+ Corrupt blocks:		0
+ Missing replicas:		0 (0.0 %)
+ Blocks queued for replication:	0
+
+Erasure Coded Block Groups:
+ Total size:	828054063 B
+ Total files:	210
+ Total block groups (validated):	208 (avg. block group size 3981029 B)
+ Minimally erasure-coded block groups:	208 (100.0 %)
+ Over-erasure-coded block groups:	0 (0.0 %)
+ Under-erasure-coded block groups:	0 (0.0 %)
+ Unsatisfactory placement block groups:	0 (0.0 %)
+ Average block group size:	3.0
+ Missing block groups:		0
+ Corrupt block groups:		0
+ Missing internal blocks:	0 (0.0 %)
+ Blocks queued for replication:	0
+FSCK ended at Sun Dec 06 20:38:53 UTC 2026 in 31 milliseconds
+
+## Blocs par DataNode selon le NameNode
+datanode2 : 1855
+datanode1 : 1855
+datanode3 : 1855
+
+## Blocs sur le disque de chaque DataNode
+datanode1 : 1859 blocs, dont 208 EC et 1651 répliqués
+datanode2 : 1858 blocs, dont 208 EC et 1650 répliqués
+datanode3 : 1855 blocs, dont 208 EC et 1647 répliqués
+
+## Blocs dont la liste de copies cite deux fois le même DataNode
+0
+
+## Données de test relues (référence avant l'incident : md5 e29d3b20a0a64f73da3ee1359e200bd3, Spark lignes=6000000 empreinte=3531166057782173163)
+fichier.bin : md5 e29d3b20a0a64f73da3ee1359e200bd3
+LECTURE_SPARK lignes=6000000 empreinte=3531166057782173163 duree=3.7s

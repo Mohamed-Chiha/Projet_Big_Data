@@ -1,0 +1,58 @@
+# hdfs fsck / juste après le redémarrage du NameNode, datanode3 encore arrêté (2026-12-06 21:14)
+# Fichier réduit : les 1 788 lignes « Under replicated » sont résumées, les fichiers à bloc manquant sont gardés.
+FSCK started by root (auth:SIMPLE) from /192.168.148.8 for path / at Sun Dec 06 20:14:16 UTC 2026
+
+Fichiers dont un bloc n'a plus aucune copie vivante :
+/spark-logs/application_1796578829698_0015: MISSING 1 blocks of total size 216511 B.
+/tmp/logs/etl/bucket-logs-tfile/0017/application_1796578829698_0017/nodemanager2_34465: MISSING 1 blocks of total size 48116 B.
+/tmp/lot8_panne/fichier.bin: MISSING 1 blocks of total size 134217728 B.
+/tmp/lot8_panne/parquet/part-00001-8f2b9486-7e8e-48dd-9767-b4a40c30a1d3-c000.snappy.parquet: MISSING 1 blocks of total size 4214572 B.
+/tmp/lot8_panne/parquet/part-00002-8f2b9486-7e8e-48dd-9767-b4a40c30a1d3-c000.snappy.parquet: MISSING 1 blocks of total size 4215073 B.
+
+Blocs sous-répliqués avec 1 copie vivante : 1575 ; avec 2 copies vivantes : 213
+
+Status: CORRUPT
+ Number of data-nodes:	2
+ Number of racks:		1
+ Total dirs:			169
+ Total symlinks:		0
+
+Replicated Blocks:
+ Total size:	7451861811 B
+ Total files:	1594
+ Total blocks (validated):	1585 (avg. block size 4701490 B)
+  ********************************
+  UNDER MIN REPL'D BLOCKS:	5 (0.3154574 %)
+  MINIMAL BLOCK REPLICATION:	1
+  CORRUPT FILES:	5
+  MISSING BLOCKS:	5
+  MISSING SIZE:		142912000 B
+  ********************************
+ Minimally replicated blocks:	1580 (99.68454 %)
+ Over-replicated blocks:	0 (0.0 %)
+ Under-replicated blocks:	1580 (99.68454 %)
+ Mis-replicated blocks:		0 (0.0 %)
+ Default replication factor:	3
+ Average block replication:	1.0
+ Missing blocks:		5
+ Corrupt blocks:		0
+ Missing replicas:		3155 (66.35121 %)
+ Blocks queued for replication:	0
+
+Erasure Coded Block Groups:
+ Total size:	828054063 B
+ Total files:	210
+ Total block groups (validated):	208 (avg. block group size 3981029 B)
+ Minimally erasure-coded block groups:	208 (100.0 %)
+ Over-erasure-coded block groups:	0 (0.0 %)
+ Under-erasure-coded block groups:	208 (100.0 %)
+ Unsatisfactory placement block groups:	0 (0.0 %)
+ Average block group size:	2.0
+ Missing block groups:		0
+ Corrupt block groups:		0
+ Missing internal blocks:	208 (33.333332 %)
+ Blocks queued for replication:	0
+FSCK ended at Sun Dec 06 20:14:16 UTC 2026 in 87 milliseconds
+
+
+The filesystem under path '/' is CORRUPT

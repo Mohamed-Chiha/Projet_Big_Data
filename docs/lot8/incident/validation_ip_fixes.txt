@@ -1,0 +1,19 @@
+# Validation des IP fixes, 2026-12-06 21:40 : la séquence qui a déclenché l'incident, rejouée deux fois
+# (scripts/tester_panne_datanode_ec.sh : docker stop datanode3 datanode2, puis docker start datanode1 datanode2 datanode3)
+avant      : datanode1 172.28.0.11 datanode2 172.28.0.12 datanode3 172.28.0.13 
+relance 1  : datanode1 172.28.0.11 datanode2 172.28.0.12 datanode3 172.28.0.13  ; DataNodes vivants : 3
+relance 2  : datanode1 172.28.0.11 datanode2 172.28.0.12 datanode3 172.28.0.13  ; DataNodes vivants : 3
+
+Lignes « is replaced by » (un DataNode prend l'adresse d'un autre, signature de l'incident) : 0
+Lignes « Removing a node » : 4, chacune suivie de « Adding a new node » à la même adresse (réinscription normale)
+Inscriptions des DataNodes depuis le début du test (adresse, début de l'UUID) :
+  172.28.0.12:9866 uuid 11d6a6d8
+  172.28.0.13:9866 uuid 62968daf
+  172.28.0.12:9866 uuid 11d6a6d8
+  172.28.0.13:9866 uuid 62968daf
+Blocs par DataNode : datanode1 1858, datanode2 1858, datanode3 1858
+Blocs citant deux fois le même DataNode : 0
+fsck : Status: HEALTHY
+fsck : Over-replicated blocks:	0 (0.0 %)
+fsck : Under-replicated blocks:	0 (0.0 %)
+fsck : Average block replication:	3.0

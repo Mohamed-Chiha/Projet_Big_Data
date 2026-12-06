@@ -305,6 +305,8 @@ Les durées en mode dégradé ne mesurent pas le coût du calcul de parité. Le 
 
 Après la relance des DataNodes, fsck revient à « HEALTHY », sans bloc manquant : les DataNodes sont revenus avec leurs disques, il n'y avait rien à reconstruire. Si un DataNode était perdu pour de bon, le NameNode recréerait ce qui manque au bout de ces 10 min 30 s. En réplication, il copie un bloc depuis un survivant. En erasure coding, il doit relire k blocs internes pour recalculer celui qui manque : k fois plus de trafic réseau, plus le calcul.
 
+> **Correction apportée au lot 8** : ce « HEALTHY » était trompeur. En relançant datanode2 et datanode3 ensemble, ce test leur a fait échanger leurs adresses IP, que Docker attribuait alors dans l'ordre de démarrage. À la relance suivante, le NameNode s'est trompé de nœud et a supprimé 1 557 copies réelles sur datanode2 tout en continuant à les compter. fsck a donc annoncé 3 copies là où il n'en restait que 2. Analyse, correction et prévention (adresses IP fixes dans `docker-compose.yml`) : [`lot8/FICHE_INCIDENT_DATANODE.md`](lot8/FICHE_INCIDENT_DATANODE.md). Les lectures du tableau ci-dessus ne sont pas remises en cause : datanode1 restait en ligne dans les deux cas de panne, et il a gardé toutes ses copies.
+
 ### Lecture et écriture
 
 | Lecture par Spark sur YARN (toutes les colonnes, médiane de 3) | Réplication 3 | XOR-2-1 |
