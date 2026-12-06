@@ -65,12 +65,13 @@ docker exec -e HADOOP_USER_NAME=etl client bash /workspace/scripts/charger_donne
 **4. Bronze**
 
 ```bash
-docker exec -e HADOOP_USER_NAME=etl client spark-submit /workspace/src/bronze/ingestion.py --jour J1 2>/dev/null
+docker exec -e HADOOP_USER_NAME=etl client bash /workspace/scripts/lancer_bronze.sh J1 2>/dev/null
 ```
 
 Résultat attendu : 101 200 commandes, 592 produits, 5 127 clients, 50 000 lignes de logs.
 
-Le contrôle « sans perte » s'affiche à la fin : `[OK] commandes : 101200 lignes attendues, 101200 en bronze (dont 56 mal formées)`.
+Le contrôle « sans perte » s'affiche pour chaque table : `commandes : OK en … s (lues 101200, écrites 101200) ; dont 56 mal formées ; …`.
+Chaque job (bronze, silver, gold, streaming) écrit aussi son journal dans `logs/` et une ligne par table dans la table d'audit (lot 8, étape 11).
 
 **5. Tests**
 
@@ -133,6 +134,28 @@ bash scripts/tester_panne_datanode_ec.sh
 Le benchmark doit finir par `[OK] tous les scénarios rendent le même résultat que la version naïve`, la comparaison par `[OK] mesures écrites`.
 Le test de panne écrit `docs/lot7/ec/panne.txt` : la réplication 3 reste lisible avec 1 puis 2 DataNodes arrêtés, XOR-2-1 seulement avec 1 ; les 3 DataNodes sont relancés à la fin.
 
+**11. Industrialisation** (lot 8, détails : [docs/LOT8_INDUSTRIALISATION.md](docs/LOT8_INDUSTRIALISATION.md))
+
+Si le cluster a été préparé avant ce lot : reconstruisez l'image et recréez les conteneurs, pour les adresses IP fixes et les réglages HDFS issus de la [fiche d'incident](docs/lot8/FICHE_INCIDENT_DATANODE.md) (`down` **sans** `-v` garde les données HDFS). Relancez ensuite `init_hdfs.sh`, qui crée `/audit`.
+
+```bash
+cd docker && docker compose build namenode && docker compose down && docker compose up -d --no-build --pull never && cd ..
+docker exec client bash /workspace/scripts/init_hdfs.sh
+```
+
+```bash
+# Le même script en local (Spark local, disque) puis sur le cluster (YARN, HDFS) : seule la configuration change
+docker exec -e PIPELINE_ENV=local client bash /workspace/scripts/lancer_job.sh src/exemple.py --jour J1 2>/dev/null
+docker exec -e HADOOP_USER_NAME=etl client bash /workspace/scripts/lancer_job.sh src/exemple.py --jour J1 2>/dev/null
+# Table d'audit : dernières exécutions, détail par table, échecs, durées
+docker exec client bash /workspace/scripts/lancer_job.sh scripts/consulter_audit.py 2>/dev/null
+# Panne d'un DataNode (depuis la machine hôte, 12 à 18 min) : preuves dans docs/lot8/panne/
+bash scripts/simuler_panne_datanode.sh
+```
+
+L'exemple doit finir par `fin du job exemple … en échec : aucune`, en local comme sur le cluster.
+La simulation de panne doit finir par un bilan « identique » à chaque phase ; analyse dans [la fiche d'incident](docs/lot8/FICHE_INCIDENT_DATANODE.md).
+
 Chaque nouveau lot ajoute ici son étape, avec sa commande et son contrôle.
 
 Colonnes et règles métier : [docs/kit_README.md](docs/kit_README.md).
@@ -141,3 +164,4 @@ Colonnes et règles métier : [docs/kit_README.md](docs/kit_README.md).
 
 - Arrêter : `docker compose stop`. Relancer : `docker compose start`.
 - Ne jamais taper `docker compose down -v` : ça efface HDFS.
+- Après la relance d'un DataNode, les trois comptes de blocs doivent être égaux : `docker exec client hdfs dfsadmin -report 2>/dev/null | grep "Num of Blocks"`. Sinon, `docker restart namenode` ([fiche d'incident](docs/lot8/FICHE_INCIDENT_DATANODE.md)).

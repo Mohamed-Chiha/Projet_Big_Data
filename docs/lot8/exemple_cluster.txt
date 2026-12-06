@@ -1,0 +1,18 @@
+# src/exemple.py sur le cluster (Spark sur YARN, HDFS), 2026-12-06
+# Livraison de démonstration tests/donnees/J1 déposée sous une racine séparée : hdfs://namenode:8020/demo_lot8/raw/J1
+$ docker exec -e HADOOP_USER_NAME=etl -e PIPELINE_STOCKAGE=hdfs://namenode:8020/demo_lot8 client bash /workspace/scripts/lancer_job.sh src/exemple.py --jour J1 2>/dev/null
+2026-12-06 21:21:18 INFO    exemple | environnement cluster : stockage hdfs://namenode:8020/demo_lot8, Spark yarn
+2026-12-06 21:21:24 INFO    exemple | début du job exemple, jour J1, environnement cluster (application application_1796578829698_0022)
+2026-12-06 21:21:24 INFO    exemple | commandes : début
+2026-12-06 21:21:27 INFO    exemple | commandes : OK en 3.2 s (lues 22) ; 2 fichier(s), 1830 octets
+2026-12-06 21:21:27 INFO    exemple | produits : début
+2026-12-06 21:21:27 INFO    exemple | produits : OK en 0.5 s (lues 10) ; 1 fichier(s), 843 octets
+2026-12-06 21:21:27 INFO    exemple | clients : début
+2026-12-06 21:21:28 INFO    exemple | clients : OK en 0.3 s (lues 9) ; 1 fichier(s), 1200 octets
+2026-12-06 21:21:28 INFO    exemple | logs_web : début
+2026-12-06 21:21:28 INFO    exemple | logs_web : OK en 0.2 s (lues 8) ; 1 fichier(s), 903 octets
+2026-12-06 21:21:28 INFO    exemple | ecriture : début
+2026-12-06 21:21:29 INFO    exemple | ecriture : OK en 1.1 s (écrites 4) ; hdfs://namenode:8020/demo_lot8/tmp/exemples/inventaire_livraisons
+2026-12-06 21:21:30 INFO    exemple | audit : 5 ligne(s) ajoutée(s) dans hdfs://namenode:8020/demo_lot8/audit/executions
+2026-12-06 21:21:30 INFO    exemple | fin du job exemple en 6.3 s : 5 étape(s), en échec : aucune
+(code retour : 0)

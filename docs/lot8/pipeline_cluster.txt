@@ -1,0 +1,59 @@
+# Pipeline bronze, silver, gold sur le cluster (YARN, HDFS), livraison de démonstration, 2026-12-06
+# Racine de démonstration hdfs://namenode:8020/demo_lot8 ; sel de pseudonymisation jetable (données synthétiques)
+$ docker exec -e HADOOP_USER_NAME=etl -e PIPELINE_STOCKAGE=hdfs://namenode:8020/demo_lot8 -e PSEUDO_SALT=<jetable> client bash /workspace/scripts/lancer_pipeline.sh J1 2>/dev/null
+2026-12-06 21:21:39 INFO    bronze | environnement cluster : stockage hdfs://namenode:8020/demo_lot8, Spark yarn
+2026-12-06 21:21:46 INFO    bronze | début du job bronze, jour J1, environnement cluster (application application_1796578829698_0023)
+2026-12-06 21:21:46 INFO    bronze | commandes : début
+2026-12-06 21:21:52 INFO    bronze | commandes : OK en 6.1 s (lues 19, écrites 19) ; dont 1 mal formées ; 1 lignes vides ignorées
+2026-12-06 21:21:52 INFO    bronze | produits : début
+2026-12-06 21:21:53 INFO    bronze | produits : OK en 1.1 s (lues 9, écrites 9) ; dont 0 mal formées ; 0 lignes vides ignorées
+2026-12-06 21:21:53 INFO    bronze | clients : début
+2026-12-06 21:21:54 INFO    bronze | clients : OK en 0.9 s (lues 8, écrites 8) ; dont 0 mal formées ; 0 lignes vides ignorées
+2026-12-06 21:21:54 INFO    bronze | logs_web : début
+2026-12-06 21:21:54 INFO    bronze | logs_web : OK en 0.6 s (lues 8, écrites 8)
+2026-12-06 21:21:55 INFO    bronze | audit : 4 ligne(s) ajoutée(s) dans hdfs://namenode:8020/demo_lot8/audit/executions
+2026-12-06 21:21:55 INFO    bronze | fin du job bronze en 9.3 s : 4 étape(s), en échec : aucune
+2026-12-06 21:21:58 INFO    silver | environnement cluster : stockage hdfs://namenode:8020/demo_lot8, Spark yarn
+2026-12-06 21:22:04 INFO    silver | début du job silver, jour J1, environnement cluster (application application_1796578829698_0024)
+2026-12-06 21:22:04 INFO    silver | produits : début
+2026-12-06 21:22:12 INFO    silver | produits : OK en 7.2 s (lues 9, écrites 6, rejetées 2, doublons 1)
+2026-12-06 21:22:12 INFO    silver | clients : début
+2026-12-06 21:22:14 INFO    silver | clients : OK en 1.8 s (lues 8, écrites 6, rejetées 1, doublons 1)
+2026-12-06 21:22:14 INFO    silver | commandes : début
+2026-12-06 21:22:17 INFO    silver | commandes : OK en 3.8 s (lues 19, écrites 12, rejetées 6, doublons 1)
+2026-12-06 21:22:17 INFO    silver | logs_web : début
+2026-12-06 21:22:18 INFO    silver | logs_web : OK en 1.0 s (lues 8, écrites 6, rejetées 2, doublons 0)
+2026-12-06 21:22:19 INFO    silver | audit : 4 ligne(s) ajoutée(s) dans hdfs://namenode:8020/demo_lot8/audit/executions
+2026-12-06 21:22:19 INFO    silver | fin du job silver en 14.4 s : 4 étape(s), en échec : aucune
+2026-12-06 21:22:21 INFO    gold | environnement cluster : stockage hdfs://namenode:8020/demo_lot8, Spark yarn
+2026-12-06 21:22:27 INFO    gold | début du job gold, jour toutes, environnement cluster (application application_1796578829698_0025)
+2026-12-06 21:22:27 INFO    gold | dim_date : début
+2026-12-06 21:22:31 INFO    gold | dim_date : OK en 3.6 s (écrites 457)
+2026-12-06 21:22:31 INFO    gold | dim_produit : début
+2026-12-06 21:22:33 INFO    gold | dim_produit : OK en 2.2 s (écrites 7)
+2026-12-06 21:22:33 INFO    gold | dim_client : début
+2026-12-06 21:22:34 INFO    gold | dim_client : OK en 0.7 s (écrites 6)
+2026-12-06 21:22:34 INFO    gold | dim_pays : début
+2026-12-06 21:22:35 INFO    gold | dim_pays : OK en 0.7 s (écrites 10)
+2026-12-06 21:22:35 INFO    gold | fait_ventes : début
+2026-12-06 21:22:36 INFO    gold | fait_ventes : OK en 1.2 s (lues 12, écrites 12)
+2026-12-06 21:22:36 INFO    gold | kpi_ca_jour_pays : début
+2026-12-06 21:22:37 INFO    gold | kpi_ca_jour_pays : OK en 0.6 s (écrites 11)
+2026-12-06 21:22:37 INFO    gold | kpi_top_produits_pays : début
+2026-12-06 21:22:38 INFO    gold | kpi_top_produits_pays : OK en 0.8 s (écrites 6)
+2026-12-06 21:22:38 INFO    gold | kpi_ca_moyenne_mobile : début
+2026-12-06 21:22:39 INFO    gold | kpi_ca_moyenne_mobile : OK en 1.0 s (écrites 26)
+2026-12-06 21:22:39 INFO    gold | kpi_remise_famille : début
+2026-12-06 21:22:39 INFO    gold | kpi_remise_famille : OK en 0.8 s (écrites 5)
+2026-12-06 21:22:39 INFO    gold | kpi_annulation_canal : début
+2026-12-06 21:22:40 INFO    gold | kpi_annulation_canal : OK en 0.6 s (écrites 4)
+2026-12-06 21:22:40 INFO    gold | kpi_ca_segment : début
+2026-12-06 21:22:41 INFO    gold | kpi_ca_segment : OK en 0.7 s (écrites 5)
+2026-12-06 21:22:41 INFO    gold | kpi_erreurs_web_jour : début
+2026-12-06 21:22:41 INFO    gold | kpi_erreurs_web_jour : OK en 0.8 s (écrites 4)
+2026-12-06 21:22:41 INFO    gold | kpi_incidents_web : début
+2026-12-06 21:22:42 INFO    gold | kpi_incidents_web : OK en 0.9 s (écrites 4)
+2026-12-06 21:22:43 INFO    gold | incidents web détectés : []
+2026-12-06 21:22:43 INFO    gold | audit : 13 ligne(s) ajoutée(s) dans hdfs://namenode:8020/demo_lot8/audit/executions
+2026-12-06 21:22:43 INFO    gold | fin du job gold en 15.3 s : 13 étape(s), en échec : aucune
+(code retour : 0)

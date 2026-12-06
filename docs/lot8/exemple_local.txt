@@ -1,0 +1,18 @@
+# src/exemple.py en environnement local (Spark local[*], disque), dans le conteneur client, 2026-12-06
+# Livraison de démonstration tests/donnees/J1 copiée dans un lac temporaire : /tmp/lac_lot8/raw/J1
+$ docker exec -e PIPELINE_ENV=local -e PIPELINE_STOCKAGE=/tmp/lac_lot8 client bash /workspace/scripts/lancer_job.sh src/exemple.py --jour J1 2>/dev/null
+2026-12-06 21:20:07 INFO    exemple | environnement local : stockage file:///tmp/lac_lot8, Spark local[*]
+2026-12-06 21:20:08 INFO    exemple | début du job exemple, jour J1, environnement local (application local-1796588408122)
+2026-12-06 21:20:08 INFO    exemple | commandes : début
+2026-12-06 21:20:10 INFO    exemple | commandes : OK en 1.9 s (lues 22) ; 2 fichier(s), 1830 octets
+2026-12-06 21:20:10 INFO    exemple | produits : début
+2026-12-06 21:20:10 INFO    exemple | produits : OK en 0.2 s (lues 10) ; 1 fichier(s), 843 octets
+2026-12-06 21:20:10 INFO    exemple | clients : début
+2026-12-06 21:20:10 INFO    exemple | clients : OK en 0.1 s (lues 9) ; 1 fichier(s), 1200 octets
+2026-12-06 21:20:10 INFO    exemple | logs_web : début
+2026-12-06 21:20:10 INFO    exemple | logs_web : OK en 0.2 s (lues 8) ; 1 fichier(s), 903 octets
+2026-12-06 21:20:10 INFO    exemple | ecriture : début
+2026-12-06 21:20:11 INFO    exemple | ecriture : OK en 1.1 s (écrites 4) ; file:///tmp/lac_lot8/tmp/exemples/inventaire_livraisons
+2026-12-06 21:20:12 INFO    exemple | audit : 5 ligne(s) ajoutée(s) dans file:///tmp/lac_lot8/audit/executions
+2026-12-06 21:20:12 INFO    exemple | fin du job exemple en 4.0 s : 5 étape(s), en échec : aucune
+(code retour : 0)
