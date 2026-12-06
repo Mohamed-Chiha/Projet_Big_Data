@@ -19,6 +19,7 @@ from src.common.config import chemin, normaliser_stockage
 from src.common.journal import creer_journal
 from src.gold import run_gold as gold
 from src.silver import run_silver as silver
+from tests import dictionnaire as D
 
 LIVRAISON = Path(__file__).parent / "donnees" / "J1"
 
@@ -168,3 +169,21 @@ def test_exemple_source_absente_tracee_sans_bloquer(spark, lac, tmp_path):
     statuts = {r["etape"]: r["statut"] for r in spark.read.parquet(chemin(conf, "audit")).collect()}
     assert statuts == {**{s: "ERREUR" for s in exemple.SOURCES}, "ecriture": "ECART"}
     assert sorted(suivi.echecs) == sorted([*exemple.SOURCES, "ecriture"])
+
+
+# Tables écrites par le streaming (vérifiées dans tests/test_streaming.py) et par la comparaison du lot 6
+TABLES_HORS_BATCH = {"/silver/capteurs", "/rejects/capteurs", "/gold/capteurs_alertes", "/gold/capteurs_fenetres"}
+
+
+def test_dictionnaire_decrit_chaque_table_produite(spark, lac):
+    """docs/DICTIONNAIRE_DONNEES.md : chaque colonne de chaque table produite, avec son type exact."""
+    produites = D.schemas_du_lac(spark, lac["racine"], ["bronze", "silver", "rejects", "gold", "audit"])
+    assert len(produites) == 29                     # 4 bronze, 4 silver, 7 rejets, 13 gold, 1 audit
+    assert D.ecarts(produites, D.tables_documentees()) == []
+
+
+def test_dictionnaire_sans_table_disparue(spark, lac):
+    """Une table décrite dans le dictionnaire existe encore (hors flux et lot 6, produits ailleurs)."""
+    produites = set(D.schemas_du_lac(spark, lac["racine"], ["bronze", "silver", "rejects", "gold", "audit"]))
+    documentees = {t for t in D.tables_documentees() if not t.startswith("/gold/lot6")}
+    assert documentees - TABLES_HORS_BATCH == produites
