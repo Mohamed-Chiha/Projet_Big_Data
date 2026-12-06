@@ -3,8 +3,7 @@ name: Big_Data
 on:
   push:
     branches: [master, "feat/**", "fix/**"]
-  pull_request:
-    branches: [master]
+  pull_request:               # toute pull request, quelle que soit la branche visée
   workflow_dispatch:          # bouton « Run workflow » dans l'onglet Actions
 
 permissions:
@@ -96,20 +95,20 @@ jobs:
         run: python -m pytest tests/test_normalisation.py -v --junitxml=rapports/2_normalisation.xml
 
       - name: Silver · produits (SCD type 2)
-        if: ${{ !cancelled() && steps.installation.outcome == 'success' && hashFiles('tests/test_produits.py') != '' }}
-        run: python -m pytest tests/test_produits.py -v --junitxml=rapports/3_silver_produits.xml
+        if: ${{ !cancelled() && steps.installation.outcome == 'success' && hashFiles('tests/Silver/test_produits.py') != '' }}
+        run: python -m pytest tests/Silver/test_produits.py -v --junitxml=rapports/3_silver_produits.xml
 
       - name: Silver · clients (pseudonymisation)
-        if: ${{ !cancelled() && steps.installation.outcome == 'success' && hashFiles('tests/test_clients.py') != '' }}
-        run: python -m pytest tests/test_clients.py -v --junitxml=rapports/4_silver_clients.xml
+        if: ${{ !cancelled() && steps.installation.outcome == 'success' && hashFiles('tests/Silver/test_clients.py') != '' }}
+        run: python -m pytest tests/Silver/test_clients.py -v --junitxml=rapports/4_silver_clients.xml
 
       - name: Silver · commandes (qualité, rejets, doublons)
-        if: ${{ !cancelled() && steps.installation.outcome == 'success' && hashFiles('tests/test_commandes.py') != '' }}
-        run: python -m pytest tests/test_commandes.py -v --junitxml=rapports/5_silver_commandes.xml
+        if: ${{ !cancelled() && steps.installation.outcome == 'success' && hashFiles('tests/Silver/test_commandes.py') != '' }}
+        run: python -m pytest tests/Silver/test_commandes.py -v --junitxml=rapports/5_silver_commandes.xml
 
       - name: Silver · logs web
-        if: ${{ !cancelled() && steps.installation.outcome == 'success' && hashFiles('tests/test_logs_web.py') != '' }}
-        run: python -m pytest tests/test_logs_web.py -v --junitxml=rapports/6_silver_logs_web.xml
+        if: ${{ !cancelled() && steps.installation.outcome == 'success' && hashFiles('tests/Silver/test_logs_web.py') != '' }}
+        run: python -m pytest tests/Silver/test_logs_web.py -v --junitxml=rapports/6_silver_logs_web.xml
 
       - name: Gold · modèle en étoile et indicateurs
         if: ${{ !cancelled() && steps.installation.outcome == 'success' && hashFiles('tests/test_gold.py') != '' }}
@@ -130,11 +129,12 @@ jobs:
       - name: Aucun fichier de test oublié
         if: ${{ !cancelled() && steps.installation.outcome == 'success' }}
         run: |
-          # Un nouveau fichier tests/test_*.py doit avoir sa propre étape ci-dessus
-          connus="test_bronze.py test_normalisation.py test_produits.py test_clients.py test_commandes.py test_logs_web.py test_gold.py test_streaming.py test_mapreduce.py test_performance.py"
+          # Chaque fichier test_*.py, sous-dossiers compris, doit avoir sa propre étape ci-dessus.
+          # (Les tests silver de tests/Silver/ ont été sautés sans bruit tant que la CI les cherchait dans tests/.)
+          connus="tests/test_bronze.py tests/test_normalisation.py tests/Silver/test_produits.py tests/Silver/test_clients.py tests/Silver/test_commandes.py tests/Silver/test_logs_web.py tests/test_gold.py tests/test_streaming.py tests/test_mapreduce.py tests/test_performance.py"
           oublies=""
-          for f in tests/test_*.py; do
-            case " $connus " in *" $(basename "$f") "*) ;; *) oublies="$oublies $f" ;; esac
+          for f in $(find tests -name 'test_*.py' | sort); do
+            case " $connus " in *" $f "*) ;; *) oublies="$oublies $f" ;; esac
           done
           if [ -n "$oublies" ]; then
             echo "::error::Fichiers de test sans étape dans ci.yml :$oublies"
