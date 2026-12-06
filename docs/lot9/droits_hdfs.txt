@@ -1,0 +1,36 @@
+# Droits HDFS : un utilisateur autre que etl lit les zones mais ne peut pas y écrire (2026-12-06 22:26)
+# Commandes lancées dans le conteneur client ; HADOOP_USER_NAME choisit l'utilisateur HDFS.
+
+$ HADOOP_USER_NAME=analyste hdfs dfs -mkdir /raw/essai_refus
+  mkdir: Permission denied: user=analyste, access=WRITE, inode="/raw":etl:hadoop:drwxr-xr-x
+  code retour : 1
+$ HADOOP_USER_NAME=analyste hdfs dfs -mkdir /bronze/essai_refus
+  mkdir: Permission denied: user=analyste, access=WRITE, inode="/bronze":etl:hadoop:drwxr-xr-x
+  code retour : 1
+$ HADOOP_USER_NAME=analyste hdfs dfs -mkdir /silver/essai_refus
+  mkdir: Permission denied: user=analyste, access=WRITE, inode="/silver":etl:hadoop:drwxr-xr-x
+  code retour : 1
+$ HADOOP_USER_NAME=analyste hdfs dfs -mkdir /gold/essai_refus
+  mkdir: Permission denied: user=analyste, access=WRITE, inode="/gold":etl:hadoop:drwxr-xr-x
+  code retour : 1
+
+$ HADOOP_USER_NAME=analyste hdfs dfs -ls -d /bronze   (lecture autorisée)
+  drwxr-xr-x   - etl hadoop          0 2026-12-06 17:48 /bronze
+
+$ HADOOP_USER_NAME=etl hdfs dfs -mkdir /bronze/essai_etl && hdfs dfs -rm -r /bronze/essai_etl   (écriture par etl)
+  Deleted /bronze/essai_etl
+
+# Rejets clients (données personnelles en clair) : dossier en 700, préparé comme le fait scripts/lancer_silver.sh
+$ HADOOP_USER_NAME=analyste hdfs dfs -ls /rejects/clients
+  ls: Permission denied: user=analyste, access=READ_EXECUTE, inode="/rejects/clients":etl:hadoop:drwx------
+
+# Quotas et occupation
+       QUOTA       REM_QUOTA     SPACE_QUOTA REM_SPACE_QUOTA    DIR_COUNT   FILE_COUNT       CONTENT_SIZE PATHNAME
+        none             inf            15 G            15 G            1            0                  0 /raw
+        none             inf            15 G            15 G            1            0                  0 /bronze
+        none             inf            15 G            15 G            1            0                  0 /silver
+        none             inf             3 G             3 G            2            0                  0 /rejects
+        none             inf             5 G             5 G            1            0                  0 /gold
+        none             inf            10 G            10 G            1            0                  0 /checkpoints
+        none             inf             2 G             2 G            1            0                  0 /landing
+        none             inf             1 G             1 G            1            0                  0 /audit
