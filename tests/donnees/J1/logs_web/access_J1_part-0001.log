@@ -1,0 +1,8 @@
+203.0.113.12 - - [07/Jan/2026:14:21:03 +0100] "GET /catalogue/produit/P00001 HTTP/1.1" 200 5123 "-" "Mozilla/5.0 (X11; Linux x86_64)" 84
+198.51.100.7 - - [07/Jan/2026:14:22:10 +0100] "GET /catalogue HTTP/1.1" 200 10240 "https://www.example.com/" "Mozilla/5.0 (Macintosh)" 120
+192.0.2.44 - - [08/Jan/2026:09:01:00 +0100] "POST /panier/ajouter HTTP/1.1" 302 0 "-" "Mozilla/5.0 (Windows NT 10.0)" 45
+203.0.113.12 - - [08/Jan/2026:09:05:30 +0100] "GET /commande/confirmer HTTP/1.1" 500 312 "-" "Mozilla/5.0 (X11; Linux x86_64)" 2300
+198.51.100.7 - - [10/Jan/2026:18:30:00 +0100] "GET /catalogue/produit/P00002 HTTP/1.1" 404 - "-" "Mozilla/5.0 (Macintosh)" 30
+ceci n'est pas une ligne de journal Apache
+192.0.2.44 - - [15/Jan/2026:11:00:00 +0100] "GET /catalogue/produit/P00005 HTTP/1.1" 200 4800 "-" "curl/8.5.0" 60
+203.0.113.99 - - [32/Jan/2026:11:00:00 +0100] "GET / HTTP/1.1" 200 100 "-" "curl/8.5.0" 10

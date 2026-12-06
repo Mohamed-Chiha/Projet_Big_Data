@@ -1,0 +1,10 @@
+product_id,product_name,family,category,unit_price_eur,updated_at,extracted_at
+P00001,Interrupteur connecté,domotique,Interrupteurs,49.90,2025-10-01,2026-01-31T23:00:00
+P00002,Disjoncteur 16A,Distribution électrique,Protection,120.00,2025-10-01,2026-01-31T23:00:00
+P00002,Disjoncteur 16A,Distribution électrique,Protection,121.00,2026-01-15,2026-01-31T23:00:00
+P00003,Câble 3G1.5 100 m,CÂBLAGE,Câbles,15.50,2025-10-01,2026-01-31T23:00:00
+P00004,Spot LED encastrable,éclairage,Spots,89.00,2025-10-01,2026-01-31T23:00:00
+P00005,Centrale d'alarme,Sécurité,Alarmes,250.00,2025-10-01,2026-01-31T23:00:00
+P00005,Centrale d'alarme,Sécurité,Alarmes,250.00,2025-10-01,2026-01-30T23:00:00
+P0006,Produit mal codé,Domotique,Divers,10.00,2025-10-01,2026-01-31T23:00:00
+P00007,Prix négatif,Domotique,Divers,-5.00,2025-10-01,2026-01-31T23:00:00

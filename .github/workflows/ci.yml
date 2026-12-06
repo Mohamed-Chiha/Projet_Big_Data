@@ -126,12 +126,20 @@ jobs:
         if: ${{ !cancelled() && steps.installation.outcome == 'success' && hashFiles('tests/test_performance.py') != '' }}
         run: python -m pytest tests/test_performance.py -v --junitxml=rapports/10_performance.xml
 
+      - name: Socle commun · configuration local/cluster, journal, audit
+        if: ${{ !cancelled() && steps.installation.outcome == 'success' && hashFiles('tests/test_common.py') != '' }}
+        run: python -m pytest tests/test_common.py -v --junitxml=rapports/11_common.xml
+
+      - name: Pipeline local · bronze, silver, gold sur la livraison de démonstration
+        if: ${{ !cancelled() && steps.installation.outcome == 'success' && hashFiles('tests/test_pipeline_local.py') != '' }}
+        run: python -m pytest tests/test_pipeline_local.py -v --junitxml=rapports/12_pipeline_local.xml
+
       - name: Aucun fichier de test oublié
         if: ${{ !cancelled() && steps.installation.outcome == 'success' }}
         run: |
           # Chaque fichier test_*.py, sous-dossiers compris, doit avoir sa propre étape ci-dessus.
           # (Les tests silver de tests/Silver/ ont été sautés sans bruit tant que la CI les cherchait dans tests/.)
-          connus="tests/test_bronze.py tests/test_normalisation.py tests/Silver/test_produits.py tests/Silver/test_clients.py tests/Silver/test_commandes.py tests/Silver/test_logs_web.py tests/test_gold.py tests/test_streaming.py tests/test_mapreduce.py tests/test_performance.py"
+          connus="tests/test_bronze.py tests/test_normalisation.py tests/Silver/test_produits.py tests/Silver/test_clients.py tests/Silver/test_commandes.py tests/Silver/test_logs_web.py tests/test_gold.py tests/test_streaming.py tests/test_mapreduce.py tests/test_performance.py tests/test_common.py tests/test_pipeline_local.py"
           oublies=""
           for f in $(find tests -name 'test_*.py' | sort); do
             case " $connus " in *" $f "*) ;; *) oublies="$oublies $f" ;; esac
@@ -152,7 +160,8 @@ jobs:
                   "3_silver_produits": "Silver · produits", "4_silver_clients": "Silver · clients",
                   "5_silver_commandes": "Silver · commandes", "6_silver_logs_web": "Silver · logs web",
                   "7_gold": "Gold", "8_streaming": "Streaming", "9_mapreduce": "MapReduce / Spark",
-                  "10_performance": "Performance"}
+                  "10_performance": "Performance", "11_common": "Socle commun",
+                  "12_pipeline_local": "Pipeline local"}
           lignes = ["| Couche | Tests | Réussis | Échecs | Erreurs | Durée |",
                     "|---|---:|---:|---:|---:|---:|"]
           total = [0, 0, 0, 0]
@@ -177,4 +186,62 @@ jobs:
         with:
           name: rapports-tests
           path: rapports/
+          if-no-files-found: ignore
+
+  # ---------------------------------------------------------------------------
+  # Job 3 : le même code en environnement local (config/local.yaml), sans cluster
+  # ---------------------------------------------------------------------------
+  local:
+    name: 3 · Exemple et pipeline en local
+    needs: verifications
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      PIPELINE_ENV: local
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+
+      - name: Installer Java 11 (même version que le cluster)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "11"
+
+      - name: Installer Python 3.10
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+          cache: pip
+
+      - name: Installer les dépendances (PySpark 3.5.1, pytest)
+        run: pip install -r requirements.txt
+
+      - name: Déposer la livraison de démonstration dans le lac local
+        run: |
+          echo "PIPELINE_STOCKAGE=$RUNNER_TEMP/lac" >> "$GITHUB_ENV"
+          mkdir -p "$RUNNER_TEMP/lac/raw"
+          cp -r tests/donnees/J1 "$RUNNER_TEMP/lac/raw/J1"
+
+      - name: Script exemple (src/exemple.py)
+        run: bash scripts/lancer_job.sh src/exemple.py --jour J1 2>spark_exemple.err
+
+      - name: Pipeline bronze, silver, gold (scripts/lancer_pipeline.sh)
+        run: |
+          # Sel jetable, propre à cette exécution : le vrai sel n'est jamais dans la CI
+          PSEUDO_SALT=$(openssl rand -hex 16) bash scripts/lancer_pipeline.sh J1 2>spark_pipeline.err
+
+      - name: Table d'audit
+        if: ${{ !cancelled() }}
+        run: bash scripts/lancer_job.sh scripts/consulter_audit.py 2>/dev/null | tee audit.txt
+
+      - name: Publier les journaux et l'audit
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: journaux-local
+          path: |
+            logs/
+            audit.txt
+            spark_*.err
           if-no-files-found: ignore
