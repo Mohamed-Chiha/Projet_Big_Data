@@ -96,6 +96,27 @@ docker exec -e HADOOP_USER_NAME=etl client spark-submit /workspace/scripts/verif
 
 Chaque contrôle doit afficher `[OK]`.
 
+**8. Streaming capteurs** (lot 5, détails : [docs/LOT5_STREAMING.md](docs/LOT5_STREAMING.md))
+
+Si le cluster a été préparé avant ce lot, relancez `init_hdfs.sh` (étape 3) : il crée `/landing` et ouvre `/tmp`.
+
+```bash
+docker exec -e HADOOP_USER_NAME=etl client bash /workspace/scripts/reinitialiser_streaming.sh
+docker exec -e HADOOP_USER_NAME=etl client bash /workspace/scripts/rejouer_capteurs.sh J1 --speed 100
+docker exec -e HADOOP_USER_NAME=etl client bash /workspace/scripts/lancer_streaming.sh --une-fois --fichiers-par-lot 6
+docker exec -e HADOOP_USER_NAME=etl client bash /workspace/scripts/verifier_streaming.sh
+```
+
+Chaque contrôle doit afficher `[OK]`. Démonstration de la reprise après panne : `scripts/prouver_reprise_streaming.sh`.
+
+**9. MapReduce contre Spark** (lot 6, détails : [docs/LOT6_MAPREDUCE_SPARK.md](docs/LOT6_MAPREDUCE_SPARK.md))
+
+```bash
+docker exec -e HADOOP_USER_NAME=etl client bash /workspace/scripts/lancer_lot6.sh J1
+```
+
+Doit finir par `[OK] CA par pays identique à MapReduce`, suivi du tableau des durées.
+
 Chaque nouveau lot ajoute ici son étape, avec sa commande et son contrôle.
 
 Colonnes et règles métier : [docs/kit_README.md](docs/kit_README.md).

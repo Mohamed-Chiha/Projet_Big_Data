@@ -109,11 +109,19 @@ jobs:
         if: ${{ !cancelled() && steps.installation.outcome == 'success' && hashFiles('tests/test_gold.py') != '' }}
         run: python -m pytest tests/test_gold.py -v --junitxml=rapports/7_gold.xml
 
+      - name: Streaming · capteurs (watermark, doublons, reprise)
+        if: ${{ !cancelled() && steps.installation.outcome == 'success' && hashFiles('tests/test_streaming.py') != '' }}
+        run: python -m pytest tests/test_streaming.py -v --junitxml=rapports/8_streaming.xml
+
+      - name: MapReduce contre Spark · mêmes résultats
+        if: ${{ !cancelled() && steps.installation.outcome == 'success' && hashFiles('tests/test_mapreduce.py') != '' }}
+        run: python -m pytest tests/test_mapreduce.py -v --junitxml=rapports/9_mapreduce.xml
+
       - name: Aucun fichier de test oublié
         if: ${{ !cancelled() && steps.installation.outcome == 'success' }}
         run: |
           # Un nouveau fichier tests/test_*.py doit avoir sa propre étape ci-dessus
-          connus="test_bronze.py test_normalisation.py test_produits.py test_clients.py test_commandes.py test_logs_web.py test_gold.py"
+          connus="test_bronze.py test_normalisation.py test_produits.py test_clients.py test_commandes.py test_logs_web.py test_gold.py test_streaming.py test_mapreduce.py"
           oublies=""
           for f in tests/test_*.py; do
             case " $connus " in *" $(basename "$f") "*) ;; *) oublies="$oublies $f" ;; esac
@@ -133,7 +141,7 @@ jobs:
           NOMS = {"1_bronze": "Bronze", "2_normalisation": "Socle commun",
                   "3_silver_produits": "Silver · produits", "4_silver_clients": "Silver · clients",
                   "5_silver_commandes": "Silver · commandes", "6_silver_logs_web": "Silver · logs web",
-                  "7_gold": "Gold"}
+                  "7_gold": "Gold", "8_streaming": "Streaming", "9_mapreduce": "MapReduce / Spark"}
           lignes = ["| Couche | Tests | Réussis | Échecs | Erreurs | Durée |",
                     "|---|---:|---:|---:|---:|---:|"]
           total = [0, 0, 0, 0]
