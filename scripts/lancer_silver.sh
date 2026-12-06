@@ -12,12 +12,13 @@ if [ -z "${PSEUDO_SALT:-}" ]; then
   exit 1
 fi
 
-# Les rejets clients contiennent des données personnelles en clair : lecture réservée à etl.
+# Les rejets clients (nom, e-mail, téléphone) et logs web (adresse IP) contiennent des données
+# personnelles en clair : lecture réservée à etl.
 # Chemin lu dans la configuration, pour suivre PIPELINE_STOCKAGE (ex. racine de démonstration).
 if [ "${PIPELINE_ENV:-cluster}" = "cluster" ]; then
   REJETS=$(cd "$(dirname "$0")/.." && python3 -c 'from src.common.config import charger_config, chemin; print(chemin(charger_config(), "rejets"))')
-  hdfs dfs -mkdir -p "$REJETS/clients" "$REJETS/clients_doublons"
-  hdfs dfs -chmod 700 "$REJETS/clients" "$REJETS/clients_doublons"
+  hdfs dfs -mkdir -p "$REJETS/clients" "$REJETS/clients_doublons" "$REJETS/logs_web"
+  hdfs dfs -chmod 700 "$REJETS/clients" "$REJETS/clients_doublons" "$REJETS/logs_web"
 fi
 
 bash "$(dirname "$0")/lancer_job.sh" src/silver/run_silver.py --jour "$JOUR" --tables "$TABLES"
